@@ -1,8 +1,8 @@
 """engine/seed_baseline.py — rule extraction for FIRs that have no extraction yet.
 
 The baseline is a safety net so the engine always has something to link on.
-It does NOT change FIR status: FIRs stay 'awaiting_extraction' until Bob
-reads them, so get_pending_firs always returns the FIRs Bob has not done.
+It does NOT change FIR status: FIRs stay 'awaiting_extraction' until the
+LLM reads them, so get_pending_firs always returns the FIRs it has not done.
 Grounding checks still apply to rule output.
 """
 from src.engine.baseline import classify

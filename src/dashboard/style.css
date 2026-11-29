@@ -108,7 +108,7 @@ tr.click:hover td { background: var(--surface-2); }
 .tag.strong { border: 1px solid var(--text-2); color: var(--text); }
 .tag.review { border: 1px dashed var(--warn); color: var(--warn); }
 .tag.weak { border: 1px dotted var(--muted); color: var(--muted); }
-.tag.bob { background: var(--accent-soft); color: var(--text); }
+.tag.llm { background: var(--accent-soft); color: var(--text); }
 .tag.ok { color: var(--good); } .tag.bad { color: var(--bad); }
 
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }

@@ -6,9 +6,11 @@ to return JSON in the expected shape (Ollama structured outputs).
 """
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 
 class OllamaError(RuntimeError):
@@ -85,3 +87,9 @@ def chat_json(model: str, messages: list[dict], schema: dict, ctx: int | None = 
         return json.loads(raw), raw
     except json.JSONDecodeError as e:
         raise OllamaError(f"model returned invalid JSON: {raw[:200]!r}") from e
+
+
+def load_prompt(name: str) -> str:
+    """Read src/prompts/<name>, dropping the leading <!-- ... --> note for editors."""
+    text = (Path(__file__).resolve().parents[1] / "prompts" / name).read_text(encoding="utf-8")
+    return re.sub(r"\A\s*<!--.*?-->\s*", "", text, flags=re.S).strip()

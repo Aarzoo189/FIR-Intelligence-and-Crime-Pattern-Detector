@@ -1,4 +1,4 @@
-"""End-to-end: baseline numbers, store behaviour, Bob workflow, decisions, summaries."""
+"""End-to-end: baseline numbers, store behaviour, LLM workflow, decisions, summaries."""
 import re
 from pathlib import Path
 
@@ -31,23 +31,23 @@ def test_rerun_keeps_status_and_does_not_reseed(fresh_db, tmp_path):
     assert conn.execute("SELECT COUNT(DISTINCT version) FROM links").fetchone()[0] == 2  # insert-only
 
 
-def test_bob_sees_pending_firs_after_baseline(fresh_db):
+def test_llm_sees_pending_firs_after_baseline(fresh_db):
     conn, _ = fresh_db
     assert len(service.get_pending_firs(conn, 50)) == 50  # old bug: 0 after first run
 
 
-def _bob_payload_for(conn, fir_id):
-    """A correct extraction built from the narrative, as Bob would."""
+def _llm_payload_for(conn, fir_id):
+    """A correct extraction built from the narrative, as the LLM would."""
     raw = db.get_raw_fir(conn, fir_id)
     from src.engine.seed_baseline import baseline_payload
     from src.ingest.normalize import normalize_fir
     return raw, baseline_payload(normalize_fir(raw))
 
 
-def test_bob_extraction_flow(fresh_db):
+def test_llm_extraction_flow(fresh_db):
     conn, _ = fresh_db
     fid = service.get_pending_firs(conn, 1)[0]["fir_id"]
-    raw, payload = _bob_payload_for(conn, fid)
+    raw, payload = _llm_payload_for(conn, fid)
 
     bad = {**payload, "identifiers": {**payload["identifiers"], "phones": ["9999999999"]}}
     r = service.submit_extraction(conn, fid, bad)
@@ -62,12 +62,12 @@ def test_bob_extraction_flow(fresh_db):
     assert service.submit_extraction(conn, fid, good, force=True)["accepted"]
 
     res = service.run_linking(conn)
-    assert res["extraction_stages"].get("bob_v1") == 1
-    assert service.get_fir(conn, fid)["extraction_stage"] == "bob_v1"
+    assert res["extraction_stages"].get(service.LLM_STAGE) == 1
+    assert service.get_fir(conn, fid)["extraction_stage"] == service.LLM_STAGE
 
 
-def test_bob_named_accused_feeds_linking(fresh_db):
-    """A person Bob finds in two narratives links those FIRs (old bug: people were ignored)."""
+def test_llm_named_accused_feeds_linking(fresh_db):
+    """A person the LLM finds in two narratives links those FIRs (old bug: people were ignored)."""
     conn, _ = fresh_db
     snap = service.snapshot(conn)
     # two unclustered FIRs whose narratives open with the same word; use that
@@ -80,7 +80,7 @@ def test_bob_named_accused_feeds_linking(fresh_db):
     word, group = next((w, g) for w, g in by_word.items() if len(g) >= 2 and len(w) > 2)
     a, b = group[0], group[1]
     for f in (a, b):
-        _, p = _bob_payload_for(conn, f["id"])
+        _, p = _llm_payload_for(conn, f["id"])
         quote = " ".join(f["narrative"].split()[0:3])
         p["people"] = [{"name": word, "alias": None, "father_name": None, "role": "accused", "quote": quote}]
         r = service.submit_extraction(conn, f["id"], p)
@@ -120,7 +120,7 @@ def test_summary_number_guard(fresh_db):
     assert ok["accepted"]
     bad = service.submit_summary(conn, s["district"], s["station"], f"{s['station']} logged {s['total'] + 13} FIRs.")
     assert not bad["accepted"] and str(s["total"] + 13) in bad["unmatched_numbers"]
-    assert service.station_fact_sheet(conn, s["district"], s["station"])["summary_source"] == "bob"
+    assert service.station_fact_sheet(conn, s["district"], s["station"])["summary_source"] == "llm"
 
 
 def test_template_summary_uses_real_date_range(fresh_db):

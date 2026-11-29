@@ -1,7 +1,7 @@
 """engine/run.py — one engine run: workset -> MO -> link -> decisions -> clusters
 -> signatures -> analytics, saved as a new insert-only version.
 
-The snapshot it stores is the single read model for the API, MCP server and
+The snapshot it stores is the single read model for the API, the LLM runner and
 eval harness, so all three always see the same run.
 """
 import collections

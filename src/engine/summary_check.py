@@ -1,6 +1,6 @@
 """engine/summary_check.py — reject station summaries with invented numbers.
 
-Every number in a Bob-written summary must be a figure the engine computed
+Every number in an LLM-written summary must be a figure the engine computed
 for that station: a count, a total, a loss, a spike baseline, a month's
 count, a year in the data range, a victim-group count, a crime-mix count, or
 a percentage of the station total that rounds correctly.

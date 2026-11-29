@@ -1,14 +1,14 @@
 """engine/workset.py — rebuild the in-memory FIR list the engine works on.
 
 For every FIR in the store: normalise the raw record, then overlay its most
-trusted accepted extraction (Bob over the rule baseline):
+trusted accepted extraction (the LLM over the rule baseline):
 
   crime_type   from the extraction
   x            identifiers from the extraction
   accused      the FIR's structured accused field, plus every named accused
-               Bob found in the narrative (deduplicated by name)
-  mo_slots     Bob's MO slots, for display
-  evidence     character spans for highlighting: rule spans + Bob quotes
+               the LLM found in the narrative (deduplicated by name)
+  mo_slots     the LLM's MO slots, for display
+  evidence     character spans for highlighting: rule spans + LLM quotes
 """
 from src.engine.baseline import classify
 from src.engine.link import person_key

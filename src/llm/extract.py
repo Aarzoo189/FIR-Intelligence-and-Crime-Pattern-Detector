@@ -1,9 +1,11 @@
-"""llm/extract.py — FIR extraction with a local Ollama model (does Bob's job).
+"""llm/extract.py — FIR extraction with a local Ollama model.
+
+The prompt lives in src/prompts/extraction.md.
 
 For each FIR awaiting extraction:
   1. ask the model for a JSON extraction (schema-constrained output)
   2. normalise formats only (phone digits, UPI case, plate spacing); never invent or drop facts
-  3. submit through service.submit_extraction -> the same validator Bob faces
+  3. submit through service.submit_extraction -> engine.validator
   4. if rejected, send the validator's reasons back and let the model fix it (once by default)
 
 A FIR that stays rejected keeps its rule-baseline extraction and is skipped on
@@ -19,30 +21,8 @@ from src.ingest.normalize import canon_phone
 from src.llm import ollama
 from src.store import db
 
-STAGE = "ollama_v1"
+STAGE = service.LLM_STAGE
 
-SYSTEM = """You are a criminal-intelligence analyst. You read one First Information Report (FIR)
-from Uttar Pradesh police, written in English or Hinglish, and return a structured extraction as JSON.
-
-Hard rules (a validator checks every one; a single violation rejects the whole answer):
-1. crime_type must be exactly one of the allowed ids.
-2. Only use MO slots allowed for the crime_type you chose. Every slot needs "quote": an exact,
-   word-for-word substring copied from the narrative that supports the value. Do not paraphrase,
-   translate or fix spelling inside a quote. Leave a slot out if you cannot quote it.
-3. phones / upis / vehicle_regs / vehicle_last4 must appear in the narrative exactly (phones may also
-   come from the accused field). Never include the complainant's own phone, or helplines (112, 1930, 100, 181, 1098).
-   phones: 10 digits only, e.g. "9876529973". upis: lowercase. vehicle_regs: uppercase without spaces, e.g. "UP80CD2690".
-   vehicle_last4: the 4 digits after "ending". vehicle_desc: colour + vehicle, e.g. "black pulsar motorcycle", or "".
-4. people: only persons whose real name is written in the narrative or the accused field. Never add "Unknown",
-   "unknown person", "N/A" or "not known". role is accused, victim or witness. "quote" must be an exact substring
-   of the narrative that contains the person's name. If no named person appears in the narrative, return [].
-5. crime_type_conf: 0.95 for a clear match, 0.6-0.8 when ambiguous.
-
-Allowed crime types:
-{crime_types}
-
-Allowed MO slots per crime type:
-{slots}"""
 
 
 def _schema(crime_types: list[str]) -> dict:
@@ -76,7 +56,8 @@ def system_prompt() -> str:
     ct_lines = "\n".join(f"- {c['id']}: {c['description']}" for c in ref["taxonomy"]["crime_types"])
     slot_lines = "\n".join(f"- {ct}: " + "; ".join(f"{s['slot']} ({s['description']})" for s in slots)
                            for ct, slots in ref["mo_schema"]["slots_by_crime_type"].items())
-    return SYSTEM.format(crime_types=ct_lines, slots=slot_lines)
+    return (ollama.load_prompt("extraction.md")
+            .replace("{crime_types}", ct_lines).replace("{slots}", slot_lines))
 
 
 def fir_message(f: dict) -> str:

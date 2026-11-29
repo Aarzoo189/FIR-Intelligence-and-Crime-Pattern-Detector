@@ -306,7 +306,7 @@ views.stations = async () => {
     ${st.map((s) => { const [top, n] = Object.entries(s.mix)[0];
       return `<tr><td><b>${esc(s.station)}</b><div class="muted">${esc(s.district)}</div></td><td class="num">${s.total}</td><td>${spark(s.series, s.months, s.spikes)}</td>
       <td>${ct(top)} <span class="muted">(${n})</span></td><td class="num">${inr(s.loss_inr)}</td><td class="num">${s.clustered_firs}</td>
-      <td style="max-width:420px">${esc(s.summary)} <span class="tag ${s.summary_source === "template" ? "" : "bob"}">${s.summary_source === "template" ? "template" : esc(s.summary_source)}</span></td></tr>`; }).join("")}
+      <td style="max-width:420px">${esc(s.summary)} <span class="tag ${s.summary_source === "template" ? "" : "llm"}">${s.summary_source === "template" ? "template" : esc(s.summary_source)}</span></td></tr>`; }).join("")}
     </table></div>`;
 };
 
@@ -334,7 +334,7 @@ views.firs = async (id) => {
     $("#res").innerHTML = `<p class="muted">${r.total} FIR(s)${r.total > r.items.length ? `, showing ${r.items.length}` : ""}</p>
       <div class="card scroll"><table><tr><th>FIR</th><th>Date</th><th>Station</th><th>Crime</th><th>Gang</th><th class="num">Loss</th><th>Narrative</th></tr>
       ${r.items.map((f) => `<tr class="click" data-href="#/firs/${encodeURIComponent(f.id)}"><td class="mono">${esc(f.id)}</td><td>${esc(f.date)}</td><td>${esc(f.station)}<div class="muted">${esc(f.district)}</div></td>
-        <td>${ct(f.crime_type)}${isLLM(f.extraction_stage) ? ' <span class="tag bob">LLM</span>' : ""}</td><td>${f.cluster ? `<b>${f.cluster}</b>` : '<span class="muted">—</span>'}</td><td class="num">${inr(f.loss)}</td>
+        <td>${ct(f.crime_type)}${isLLM(f.extraction_stage) ? ' <span class="tag llm">LLM</span>' : ""}</td><td>${f.cluster ? `<b>${f.cluster}</b>` : '<span class="muted">—</span>'}</td><td class="num">${inr(f.loss)}</td>
         <td class="muted" style="max-width:420px">${esc(f.snippet)}…</td></tr>`).join("")}</table></div>`;
   };
   let t; app.querySelectorAll(".filters input, .filters select").forEach((el) => el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 200); }));
@@ -349,7 +349,7 @@ async function firDetail(id) {
     <div class="rowflex"><div><h1 class="mono" style="font-size:20px">${esc(f.id)}</h1>
       <p class="sub">${ct(f.crime_type)}${f.ct_conf != null ? ` (confidence ${f.ct_conf})` : ""} · ${esc(f.station)}, ${esc(f.district)} · occurred ${esc(f.occurred.replace("T", " "))} · reported after ${f.delay_h} h</p></div>
       <div>${f.cluster ? `<a class="tag strong" href="#/clusters/${encodeURIComponent(f.cluster_key)}">Gang ${esc(f.cluster)}</a>` : '<span class="tag">Not in a gang</span>'}
-        <span class="tag ${isLLM(f.extraction_stage) ? "bob" : ""}">${isLLM(f.extraction_stage) ? "Extracted by " + esc(f.extraction_stage) : "Rule baseline"}</span></div></div>
+        <span class="tag ${isLLM(f.extraction_stage) ? "llm" : ""}">${isLLM(f.extraction_stage) ? "Extracted by " + esc(f.extraction_stage) : "Rule baseline"}</span></div></div>
     <div class="grid two">
       <div class="card"><h2>Narrative</h2><div class="narr">${highlight(f.narrative, f.evidence)}</div>
         <div class="legend"><span><span class="sw" style="background:var(--hl-id)"></span>identifier found by rules</span><span><span class="sw" style="background:var(--hl-quote)"></span>quote cited by the LLM</span></div>

@@ -2,7 +2,7 @@
 
 check(raw_fir, payload, source) -> (ok, reasons)
 
-Returns *all* failures so Bob can fix everything in one resubmission.
+Returns *all* failures so the LLM can fix everything in one resubmission.
 
 What is checked
 ---------------

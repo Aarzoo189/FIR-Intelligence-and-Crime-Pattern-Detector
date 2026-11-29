@@ -8,16 +8,15 @@
    │ firs ─ extractions ─ runs(snapshot) ─ links ─ clusters ─ offenders ─ station_stats          │
    │ summaries ─ decisions ─ eval_runs ─ audit_log                                               │
    └────────────────────────────────────────────────────────────────────────────────────────────┘
-        ▲ rule baseline            ▲ Bob extractions            ▲ decisions          ▲ eval aggregates
+        ▲ rule baseline            ▲ LLM extractions            ▲ decisions          ▲ eval aggregates
         │ engine/seed_baseline     │ (validated)                │                    │
         │                          │                            │                    │
    engine/run.py:  workset → MO similarity → link → apply decisions → clusters → signatures → analytics
         │                                                                             │
         ▼                                                                             ▼
    src/service.py  (the use cases + guardrails)                               src/eval/harness.py
-     ├── mcp_server/server.py  ← IBM Bob (stdio)
-     ├── llm/                  ← local model via Ollama (python -m src.llm)                              (only reader of the
-     └── api/main.py           ← dashboard/ (browser)                          answer key)
+     ├── llm/                  ← local model via Ollama (python -m src.llm)     (only reader of the
+     └── api/main.py           ← dashboard/ (browser)                            answer key)
 ```
 
 ## Layers
@@ -27,9 +26,8 @@
 | Ingest | `src/ingest/` | Load and validate `firs.json`; normalise (Rule 2: unknown accused → `None`); rule extraction of phones, UPI IDs, plates with character spans. |
 | Store | `src/store/` | The only SQL. Result tables are insert-only and versioned (Rule 5). `firs.status` is the one UPDATE, and it is audit-logged. |
 | Engine | `src/engine/` | Validator, workset, MO similarity, linking, decisions, clustering, signatures, analytics, summary checking. Pure Python; reads/writes through `store/`. |
-| Service | `src/service.py` | Use cases shared by Bob and the dashboard, so both get the same guardrails. |
-| MCP | `src/mcp_server/` | Bob's only door. 9 read tools, 4 write tools. |
-| Local LLM | `src/llm/` | Ollama runner doing Bob's job through the same service calls: schema-constrained JSON, validator feedback loop, retry budget. |
+| Service | `src/service.py` | Use cases shared by the LLM runner and the dashboard, so both get the same guardrails. |
+| LLM | `src/llm/`, `src/prompts/` | Ollama runner: prompts loaded from `src/prompts/`, schema-constrained JSON, validator feedback loop, retry budget. |
 | API + dashboard | `src/api/`, `src/dashboard/` | FastAPI JSON + a no-build HTML/JS dashboard. |
 | Eval | `src/eval/` | Scores a run against `data/answer_key/`. Writes aggregates only. |
 
@@ -37,9 +35,9 @@
 
 1. **Ingest** stores the raw record with status `awaiting_extraction`.
 2. **Baseline** writes a `rule_baseline` extraction so the engine always has something to link on. Status is not changed.
-3. **Bob or a local Ollama model** calls `get_pending_firs`, then `submit_extraction`. The validator checks taxonomy, MO slots, quotes (Rule 4), unknown names (Rule 2) and that every identifier is really in the narrative. Accepted → status `extracted`. A Bob extraction outranks the baseline for that FIR.
+3. **The LLM runner** (`python -m src.llm extract`) takes FIRs awaiting extraction and submits the model's answer through `submit_extraction`. The validator checks taxonomy, MO slots, quotes (Rule 4), unknown names (Rule 2) and that every identifier is really in the narrative. Accepted → status `extracted`. An LLM extraction outranks the baseline for that FIR.
    The engine uses the LLM's crime type, named accused and MO slots, and the **union** of the LLM's and the rules' identifiers (both are grounded in the narrative, so a model that skips a phone cannot lose a link).
-4. **Engine run** (`run_linking` or `python -m src.pipeline`) rebuilds the workset from the best extraction per FIR, links, applies investigator decisions, clusters and stores a new versioned snapshot.
+4. **Engine run** (after each LLM batch, from the dashboard, or `python -m src.pipeline`) rebuilds the workset from the best extraction per FIR, links, applies investigator decisions, clusters and stores a new versioned snapshot.
 5. **Investigators** confirm or reject review-tier links and MO suggestions on the dashboard. Decisions are signed, insert-only, and applied on the next run.
 
 ## Linking

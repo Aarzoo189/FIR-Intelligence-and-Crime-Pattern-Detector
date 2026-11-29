@@ -10,7 +10,7 @@ from pathlib import Path
 
 _SCHEMA = Path(__file__).with_name("schema.sql")
 
-# Extraction stages ranked by trust. A Bob extraction always beats the rule
+# Extraction stages ranked by trust. An LLM extraction always beats the rule
 # baseline for the same FIR; within a stage the newest version wins.
 STAGE_RANK = {"rule_baseline": 0}
 DEFAULT_LLM_RANK = 10
@@ -146,7 +146,7 @@ def save_extraction(conn, fir_id: str, payload: dict, stage: str, produced_by: s
 
 
 def best_extractions(conn) -> dict[str, dict]:
-    """fir_id -> the most trusted accepted extraction (Bob over baseline, newest first)."""
+    """fir_id -> the most trusted accepted extraction (LLM over baseline, newest first)."""
     rows = conn.execute(
         "SELECT fir_id, version, stage, payload_json, produced_by, created_at "
         "FROM extractions WHERE accepted=1"

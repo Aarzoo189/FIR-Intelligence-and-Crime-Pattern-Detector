@@ -1,6 +1,6 @@
 """engine/baseline.py — rule-based crime-type classifier.
 
-This is the stand-in for Bob's LLM extraction stage. It is used only for
+This is the fallback for FIRs the LLM has not (successfully) read. It is used for
 testing and the initial baseline seed run. Logic is intentionally kept
 identical to the original pipeline.py implementation so the acceptance
 numbers remain stable.

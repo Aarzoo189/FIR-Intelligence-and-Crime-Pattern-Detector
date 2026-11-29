@@ -1,6 +1,4 @@
-"""Transport smoke tests: FastAPI endpoints and MCP tools."""
-import asyncio
-
+"""API smoke tests."""
 import pytest
 from fastapi.testclient import TestClient
 
@@ -38,14 +36,3 @@ def test_api_decision_requires_analyst(client):
                                             "decision": "confirmed", "analyst": "SI Test"})
     assert r.status_code == 200 and r.json()["run"]["version"] == 2
 
-
-def test_mcp_tools(fresh_db):
-    from src.mcp_server import server
-    names = {t.name for t in asyncio.run(server.mcp.list_tools())}
-    assert {"get_reference", "get_pending_firs", "submit_extraction", "run_linking",
-            "submit_summary", "review_suggestion", "explain_link"} <= names
-    assert "taxonomy" in server.get_reference()
-    assert len(server.get_pending_firs(3)) == 3
-    assert server.get_fir("NOPE") == {"error": "FIR 'NOPE' not found"}
-    r = server.submit_extraction("NOPE", {})
-    assert "error" in r

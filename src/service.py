@@ -1,11 +1,11 @@
-"""src/service.py — use cases shared by the MCP server (Bob), the Ollama runner and the API (dashboard).
+"""src/service.py — use cases shared by the Ollama runner (src/llm) and the API (dashboard).
 
 Every function takes an open connection and returns JSON-safe data.
 Errors are raised as ServiceError with a message meant for the caller.
 Every write is audit-logged.
 
 Guardrails live here, not in the transports:
-  - every LLM extraction (Bob or Ollama) goes through engine.validator before it is stored
+  - every LLM extraction goes through engine.validator before it is stored
   - every LLM station summary goes through engine.summary_check
   - decisions are insert-only and take effect on the next engine run
   - nothing here reads the sealed evaluation files (Rule 1)
@@ -20,7 +20,7 @@ from src.ingest.normalize import normalize_fir
 from src.settings import data_dir
 from src.store import db
 
-BOB_STAGE = "bob_v1"
+LLM_STAGE = "ollama_v1"
 
 
 class ServiceError(Exception):
@@ -44,10 +44,10 @@ def snapshot(conn) -> dict:
 
 
 def _summaries_applied(conn, snap: dict) -> list[dict]:
-    bob = db.latest_summaries(conn, snap["version"])
+    written = db.latest_summaries(conn, snap["version"])
     out = []
     for s in snap["stations"]:
-        b = bob.get((s["district"], s["station"]))
+        b = written.get((s["district"], s["station"]))
         out.append({**s, "summary": b["text"], "summary_source": b["produced_by"]} if b else s)
     return out
 
@@ -267,8 +267,8 @@ def activity(conn, limit: int = 50) -> dict:
 
 # ------------------------------------------------------------------ write
 
-def submit_extraction(conn, fir_id: str, payload: dict, actor: str = "bob", force: bool = False,
-                      stage: str = BOB_STAGE) -> dict:
+def submit_extraction(conn, fir_id: str, payload: dict, actor: str = "llm", force: bool = False,
+                      stage: str = LLM_STAGE) -> dict:
     raw = db.get_raw_fir(conn, fir_id)
     if raw is None:
         raise ServiceError(f"FIR {fir_id!r} not found")
@@ -285,7 +285,7 @@ def submit_extraction(conn, fir_id: str, payload: dict, actor: str = "bob", forc
             "next": "call run_linking() once a batch is done" if ok else "fix every reason and resubmit"}
 
 
-def run_linking(conn, actor: str = "bob") -> dict:
+def run_linking(conn, actor: str = "engine") -> dict:
     snap = run_engine(conn, actor=actor)
     return {
         "version": snap["version"], **snap["summary"],
@@ -296,7 +296,7 @@ def run_linking(conn, actor: str = "bob") -> dict:
     }
 
 
-def submit_summary(conn, district: str, station: str, text: str, actor: str = "bob") -> dict:
+def submit_summary(conn, district: str, station: str, text: str, actor: str = "llm") -> dict:
     snap = snapshot(conn)
     sheet = next((s for s in snap["stations"] if s["district"] == district and s["station"] == station), None)
     if sheet is None:

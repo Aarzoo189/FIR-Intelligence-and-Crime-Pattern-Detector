@@ -12,8 +12,8 @@ CREATE TABLE IF NOT EXISTS firs (
     raw_json          TEXT NOT NULL,      -- the record exactly as it arrived
     narrative         TEXT NOT NULL,
     language          TEXT,
-    -- awaiting_extraction -> extracted (by Bob). The rule baseline never
-    -- changes status, so Bob always sees the FIRs he has not read yet.
+    -- awaiting_extraction -> extracted (by the LLM). The rule baseline never
+    -- changes status, so the LLM always gets the FIRs it has not read yet.
     status            TEXT NOT NULL DEFAULT 'awaiting_extraction',
     ingested_at       TEXT NOT NULL
 );
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS extractions (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     fir_id           TEXT NOT NULL REFERENCES firs(fir_id),
     version          INTEGER NOT NULL,
-    stage            TEXT NOT NULL,       -- 'rule_baseline' | 'bob_v1' | ...
+    stage            TEXT NOT NULL,       -- 'rule_baseline' | 'ollama_v1' | ...
     payload_json     TEXT NOT NULL,       -- full validated payload
     accepted         INTEGER NOT NULL,
     reasons_json     TEXT,                -- validator reasons when rejected
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS extractions (
 );
 CREATE INDEX IF NOT EXISTS ix_ext_fir ON extractions(fir_id, accepted);
 
--- One row per engine run; the snapshot is what the API, MCP and eval read.
+-- One row per engine run; the snapshot is what the API, LLM runner and eval read.
 CREATE TABLE IF NOT EXISTS runs (
     version        INTEGER PRIMARY KEY,
     produced_by    TEXT NOT NULL,
@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS station_stats (
     created_at     TEXT NOT NULL
 );
 
--- Bob-written station summaries, accepted only when every number checks out.
+-- LLM-written station summaries, accepted only when every number checks out.
 CREATE TABLE IF NOT EXISTS summaries (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     district       TEXT NOT NULL,

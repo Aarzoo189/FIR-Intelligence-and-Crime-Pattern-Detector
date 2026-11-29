@@ -3,7 +3,7 @@
     python -m src.pipeline [--db PATH] [--firs PATH] [--out results.json] [--no-eval]
 
 ingest firs.json -> seed rule baseline (only FIRs with no extraction yet)
--> engine run (applies Bob's extractions and investigator decisions)
+-> engine run (applies LLM extractions and investigator decisions)
 -> eval against the answer key -> optional results.json export.
 """
 import argparse

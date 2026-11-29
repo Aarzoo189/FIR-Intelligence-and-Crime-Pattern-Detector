@@ -1,5 +1,7 @@
 """llm/summarize.py — station summaries with a local Ollama model.
 
+The prompt lives in src/prompts/station_summary.md.
+
 The model only sees the station's computed fact sheet. service.submit_summary
 rejects any number not in that sheet; the model then gets the offending
 numbers back and one chance to fix them. If it still fails, the template
@@ -10,16 +12,6 @@ import json
 from src import service
 from src.llm import ollama
 
-SYSTEM = """You write a 2-4 sentence briefing for the Station House Officer of one police station,
-using ONLY the fact sheet you are given.
-
-Cover, in order: total FIRs and the most common crime type (with its count); the spike month with its
-count and baseline, only if "spikes" is not empty; how many FIRs belong to a cross-FIR gang
-("clustered_firs"), only if it is above 0; total reported loss.
-
-Number rule: every number you write must appear in the fact sheet exactly. Do not round, estimate,
-convert to lakh/crore, add up, or compare. Write money like "Rs 1,284,000". Spell months out ("March 2025").
-Write crime types in plain words ("vehicle theft", not "vehicle_theft")."""
 
 SCHEMA = {"type": "object", "properties": {"summary": {"type": "string"}}, "required": ["summary"]}
 
@@ -37,7 +29,7 @@ def summarize_station(conn, district: str, station: str, model: str | None = Non
     model = model or ollama.default_model()
     actor = f"ollama:{model}"
     sheet = service.station_fact_sheet(conn, district, station)
-    messages = [{"role": "system", "content": SYSTEM},
+    messages = [{"role": "system", "content": ollama.load_prompt("station_summary.md")},
                 {"role": "user", "content": json.dumps(_sheet_for_model(sheet), ensure_ascii=False)}]
     res = {"district": district, "station": station, "accepted": False, "attempts": 0}
     for attempt in range(1, max_attempts + 1):

@@ -1,4 +1,4 @@
-"""Run a local Ollama model in place of Bob.
+"""Run a local Ollama model over the FIRs.
 
     python -m src.llm status
     python -m src.llm extract   [--n 20] [--model qwen2.5:7b] [--attempts 2] [--retry-failed] [--no-link]

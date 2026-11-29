@@ -1,5 +1,8 @@
 # Analysis of the original repository (commit ba11c84)
 
+> This describes the first prototype, which used IBM Bob through an MCP server. Bob and the MCP
+> server have since been removed; a local Ollama model now does the extraction (see `src/llm/`).
+
 This is what was found before the rebuild, and what was done about each point.
 
 ## What already worked

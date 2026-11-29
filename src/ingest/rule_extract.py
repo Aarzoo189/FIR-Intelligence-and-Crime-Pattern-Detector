@@ -1,4 +1,4 @@
-"""ingest/rule_extract.py — rule-based identifier extraction (baseline for Bob).
+"""ingest/rule_extract.py — rule-based identifier extraction (baseline, and the source of truth for identifiers).
 
 Every identifier comes with a character span so the dashboard can highlight
 it and the validator can prove it is really in the narrative.

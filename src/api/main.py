@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -219,6 +219,12 @@ def health(conn=Depends(get_conn)):
 
 
 app.mount("/static", StaticFiles(directory=DASH), name="static")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    # The page declares an inline icon; answer browsers that still ask for /favicon.ico.
+    return Response(status_code=204)
 
 
 @app.get("/", include_in_schema=False)

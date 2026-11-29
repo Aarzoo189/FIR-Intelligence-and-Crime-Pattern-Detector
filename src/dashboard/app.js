@@ -485,7 +485,7 @@ views.model = async () => {
 
   const start = async (url, body, btn) => {
     btn.disabled = true;
-    try { await post(url, body); toast("Job started"); views.model(); }
+    try { await post(url, body); toast("Job started"); refreshStatusDot(); views.model(); }
     catch (e) { toast("Could not start: " + e.message, 6000); btn.disabled = false; }
   };
   $("#x-go").onclick = (e) => start("/api/jobs/extract", { n: +$("#x-n").value || 1, model: $("#x-model").value,
@@ -508,7 +508,7 @@ views.model = async () => {
       try {
         const cur = await api(`/api/jobs/${j.id}`);
         if (jobRunning(cur)) { $("#job-panel").innerHTML = jobPanel(cur); wireCancel(); pollTimer = setTimeout(tick, 2000); }
-        else { toast(`${cur.kind === "extract" ? "Extraction" : "Summaries"} ${cur.status}: ${cur.accepted} accepted, ${cur.rejected} rejected`, 5000); views.model(); }
+        else { toast(`${cur.kind === "extract" ? "Extraction" : "Summaries"} ${cur.status}: ${cur.accepted} accepted, ${cur.rejected} rejected`, 5000); refreshStatusDot(); views.model(); }
       } catch { pollTimer = setTimeout(tick, 4000); }
     };
     pollTimer = setTimeout(tick, 1500);

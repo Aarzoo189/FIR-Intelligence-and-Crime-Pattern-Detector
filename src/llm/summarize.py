@@ -46,11 +46,15 @@ def summarize_station(conn, district: str, station: str, model: str | None = Non
     return res
 
 
-def summarize_all(conn, district: str | None = None, model: str | None = None, on_result=None) -> dict:
+def summarize_all(conn, district: str | None = None, model: str | None = None, on_result=None,
+                  on_batch=None, should_stop=None) -> dict:
+    stations = [s for s in service.list_stations(conn) if not district or s["district"] == district]
+    if on_batch:
+        on_batch(len(stations))
     results = []
-    for s in service.list_stations(conn):
-        if district and s["district"] != district:
-            continue
+    for s in stations:
+        if should_stop and should_stop():
+            break
         r = summarize_station(conn, s["district"], s["station"], model)
         results.append(r)
         if on_result:

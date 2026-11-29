@@ -392,6 +392,252 @@ views.activity = async () => {
     </table></div></div>`;
 };
 
+// ---------------------------------------------------------------- model page (status + jobs)
+let pollTimer = null;
+const stopPolling = () => { clearTimeout(pollTimer); pollTimer = null; };
+const fmtSecs = (s) => s == null ? "—" : s < 90 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`;
+const jobRunning = (j) => j && (j.status === "starting" || j.status === "running");
+
+function jobPanel(j) {
+  if (!j) return `<p class="muted">No model job has run since the server started.</p>`;
+  const total = j.total ?? 0, done = j.processed;
+  const pct = total ? Math.round((100 * done) / total) : 0;
+  const times = j.log.map((l) => l.seconds).filter((x) => x != null);
+  const avg = times.length ? times.reduce((a, b) => a + b, 0) / times.length : null;
+  const eta = jobRunning(j) && avg && total ? avg * (total - done) : null;
+  const title = j.kind === "extract" ? "Extraction" : "Station summaries";
+  const statusTag = { running: "review", starting: "review", done: "ok", failed: "bad", cancelled: "" }[j.status] || "";
+  return `
+    <div class="rowflex"><div><b>${title}</b> <span class="muted">with ${esc(j.params.model)}</span></div>
+      <span class="tag ${statusTag}">${esc(j.status)}${j.status_note && jobRunning(j) ? " · " + esc(j.status_note) : ""}</span></div>
+    <div class="meter" style="height:10px;margin:12px 0 6px" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+    <div class="rowflex" style="font-size:13px"><span><b>${done}</b> of ${j.total ?? "…"} done · <span class="tag ok">${j.accepted} accepted</span> <span class="tag bad">${j.rejected} rejected</span></span>
+      <span class="muted">${jobRunning(j) ? (eta != null ? "about " + fmtSecs(eta) + " left" : "estimating…") : "took " + fmtSecs(j.seconds)}</span></div>
+    ${jobRunning(j) && j.current ? `<p class="muted" style="margin:8px 0 0">Working on <span class="mono">${esc(j.current)}</span></p>` : ""}
+    ${j.error ? `<p class="err">${esc(j.error)}</p>` : ""}
+    ${j.result && j.result.relinked ? `<p>Re-linked: run v${j.result.relinked.version}, ${j.result.relinked.clusters} gangs, ${j.result.relinked.links.total} links.</p>` : ""}
+    ${j.result && j.result.skipped_after_failures ? `<p class="muted">${j.result.skipped_after_failures} FIR(s) skipped because the model already failed them; tick "retry failed FIRs" to try again.</p>` : ""}
+    ${jobRunning(j) ? `<div class="actions"><button class="reject" id="cancel-job">Cancel after current item</button></div>` : ""}
+    ${j.log.length ? `<h3>Recent items</h3><div class="scroll"><table><tr><th>Item</th><th>Result</th><th class="num">Time</th><th>Note</th></tr>
+      ${[...j.log].reverse().map((l) => `<tr><td class="mono">${j.kind === "extract" ? firLink(l.item) : esc(l.item)}</td>
+        <td>${l.ok ? '<span class="tag ok">accepted</span>' : '<span class="tag bad">rejected</span>'}</td>
+        <td class="num">${l.seconds != null ? Math.round(l.seconds) + " s" : ""}</td><td class="muted" style="max-width:460px">${esc(l.note)}</td></tr>`).join("")}</table></div>` : ""}`;
+}
+
+views.model = async () => {
+  const [s, hist, ref] = await Promise.all([api("/api/system"), api("/api/jobs"), api("/api/form-reference")]);
+  const o = s.ollama, j = s.job, running = jobRunning(j);
+  const models = o.models || [];
+  const districts = Object.keys(ref.districts);
+  const modelSelect = (id) => `<select id="${id}">${(models.length ? models : [o.model]).map((m) => `<option ${m === o.model ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>`;
+  app.innerHTML = `
+    <h1>Language model</h1>
+    <p class="sub">The model reads FIR narratives and extracts the crime type and MO details. Every answer is checked by the validator; rejected answers go back to the model once with the reasons. FIRs it cannot do keep the rule-based extraction.</p>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="l">Ollama</div><div class="v" style="font-size:20px">${o.reachable ? '<span class="tag ok">● running</span>' : '<span class="tag bad">● not running</span>'}</div>
+        <div class="s">${o.reachable ? esc(o.host) : "Start the Ollama app or run <code>ollama serve</code>"}</div></div>
+      <div class="card kpi"><div class="l">Model</div><div class="v" style="font-size:20px">${esc(o.model)}</div>
+        <div class="s">${o.reachable ? (o.model_available ? "downloaded" : `not downloaded: <code>ollama pull ${esc(o.model)}</code>`) : "—"} · context ${s.num_ctx}</div></div>
+      <div class="card kpi"><div class="l">Extracted by the model</div><div class="v">${s.firs.extracted}<span class="muted" style="font-size:16px"> / ${s.firs.total}</span></div></div>
+      <div class="card kpi"><div class="l">Waiting for the model</div><div class="v">${s.firs.ready_for_llm}</div><div class="s">${s.firs.failed_llm} more failed twice (rule baseline kept)</div></div>
+      <div class="card kpi"><div class="l">Last engine run</div><div class="v">${s.last_run ? "v" + s.last_run.version : "—"}</div>
+        <div class="s">${s.last_run ? esc(new Date(s.last_run.created_at).toLocaleString()) : ""}${s.pending_rerun ? ` · ${s.pending_rerun} decision(s) not applied yet` : ""}</div></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h2>Run extraction</h2>
+        <div class="filters" style="margin-bottom:8px">
+          <label>FIRs <input type="number" id="x-n" min="1" max="5000" value="${Math.max(1, Math.min(20, s.firs.ready_for_llm || 20))}" style="width:90px"></label>
+          <label>Model ${modelSelect("x-model")}</label>
+          <label>Tries <select id="x-att"><option>1</option><option selected>2</option><option>3</option></select></label>
+          <label><input type="checkbox" id="x-retry"> retry failed FIRs</label>
+        </div>
+        <p class="muted" style="margin:0 0 10px">About 25–60 s per FIR on a laptop GPU. Linking re-runs automatically when the batch ends.</p>
+        <div class="actions"><button id="x-go" ${running || !o.reachable ? "disabled" : ""}>Start extraction</button>
+          <button class="ghost" id="relink" ${running ? "disabled" : ""}>Re-run linking only</button></div>
+      </div>
+      <div class="card"><h2>Write station summaries</h2>
+        <div class="filters" style="margin-bottom:8px">
+          <label>District <select id="s-d"><option value="">All districts</option>${districts.map((d) => `<option>${esc(d)}</option>`).join("")}</select></label>
+          <label>Model ${modelSelect("s-model")}</label>
+        </div>
+        <p class="muted" style="margin:0 0 10px">A summary is rejected if it contains any number the engine did not compute.</p>
+        <div class="actions"><button id="s-go" ${running || !o.reachable ? "disabled" : ""}>Write summaries</button></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>${running ? "Running job" : "Latest job"}</h2><div id="job-panel">${jobPanel(j)}</div></div>
+    ${hist.length > 1 ? `<div class="card" style="margin-top:16px"><h2>Jobs since the server started</h2><div class="scroll"><table>
+      <tr><th>Started</th><th>Job</th><th>Model</th><th>Status</th><th class="num">Done</th><th class="num">Accepted</th><th class="num">Time</th></tr>
+      ${hist.map((h) => `<tr><td class="muted">${esc(new Date(h.started_at).toLocaleTimeString())}</td><td>${h.kind}</td><td>${esc(h.params.model)}</td><td>${esc(h.status)}</td>
+        <td class="num">${h.processed}/${h.total ?? "?"}</td><td class="num">${h.accepted}</td><td class="num">${fmtSecs(h.seconds)}</td></tr>`).join("")}</table></div></div>` : ""}`;
+
+  const start = async (url, body, btn) => {
+    btn.disabled = true;
+    try { await post(url, body); toast("Job started"); views.model(); }
+    catch (e) { toast("Could not start: " + e.message, 6000); btn.disabled = false; }
+  };
+  $("#x-go").onclick = (e) => start("/api/jobs/extract", { n: +$("#x-n").value || 1, model: $("#x-model").value,
+    attempts: +$("#x-att").value, retry_failed: $("#x-retry").checked }, e.target);
+  $("#s-go").onclick = (e) => start("/api/jobs/summarize", { district: $("#s-d").value || null, model: $("#s-model").value }, e.target);
+  $("#relink").onclick = async (e) => {
+    e.target.disabled = true;
+    try { const r = await post("/api/run", {}); toast(`Re-linked: run v${r.version}, ${r.clusters.length} gangs`); views.model(); }
+    catch (err) { toast("Error: " + err.message); e.target.disabled = false; }
+  };
+  const wireCancel = () => {
+    const b = $("#cancel-job");
+    if (b) b.onclick = async () => { b.disabled = true; try { await post(`/api/jobs/${j.id}/cancel`, {}); toast("Cancelling after the current item"); } catch (err) { toast(err.message); } };
+  };
+  wireCancel();
+
+  if (running) {
+    const tick = async () => {
+      if (location.hash.split("/")[1] !== "model") return;
+      try {
+        const cur = await api(`/api/jobs/${j.id}`);
+        if (jobRunning(cur)) { $("#job-panel").innerHTML = jobPanel(cur); wireCancel(); pollTimer = setTimeout(tick, 2000); }
+        else { toast(`${cur.kind === "extract" ? "Extraction" : "Summaries"} ${cur.status}: ${cur.accepted} accepted, ${cur.rejected} rejected`, 5000); views.model(); }
+      } catch { pollTimer = setTimeout(tick, 4000); }
+    };
+    pollTimer = setTimeout(tick, 1500);
+  }
+};
+
+// ---------------------------------------------------------------- add FIRs page
+views.add = async () => {
+  const ref = await api("/api/form-reference");
+  const dists = Object.keys(ref.districts);
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); // local date
+  const field =(label, html, hint = "") => `<label class="fld"><span>${label}</span>${html}${hint ? `<small class="muted">${hint}</small>` : ""}</label>`;
+  app.innerHTML = `
+    <h1>Add FIRs</h1>
+    <p class="sub">New FIRs are validated, stored, rule-extracted and linked straight away. Run the language model on them from the <a href="#/model">Model</a> page. Use only fictional data.</p>
+    <div class="grid two">
+      <div class="card"><h2>Upload a file</h2>
+        <p class="muted" style="margin-top:0">A JSON array of FIR records in the same format as <code>src/data/firs.json</code>. Existing FIR ids are never overwritten.</p>
+        <input type="file" id="file" accept=".json,application/json">
+        <p id="file-info" class="muted"></p>
+        <div class="actions"><button id="upload" disabled>Validate and add</button></div>
+      </div>
+      <div class="card"><h2>What gets checked</h2><ul class="ev" style="font-size:13px">
+        <li>Required fields, valid dates (not in the future, reported after occurred) and HH:MM times</li>
+        <li>District and police station exist in the gazetteer</li>
+        <li>Complainant name, sensible age, property type and value</li>
+        <li>Narrative of at least 30 characters; FIR id not already used</li>
+        <li>Accused names like "Unknown" are stored as unknown and never used for linking</li></ul></div>
+    </div>
+    <div id="import-result"></div>
+    <div class="card" style="margin-top:16px"><h2>Enter one FIR</h2>
+      <form id="fir-form" class="form-grid" autocomplete="off">
+        ${field("District", `<select name="district" required>${dists.map((d) => `<option>${esc(d)}</option>`).join("")}</select>`)}
+        ${field("Police station", `<select name="police_station" required></select>`)}
+        ${field("Date occurred", `<input type="date" name="date_occurred" max="${today}" required>`)}
+        ${field("Time occurred", `<input type="time" name="time_occurred">`)}
+        ${field("Date reported", `<input type="date" name="date_reported" max="${today}" value="${today}" required>`)}
+        ${field("Time reported", `<input type="time" name="time_reported">`)}
+        ${field("FIR id", `<input name="fir_id" required maxlength="40" class="mono">`, "suggested automatically; you can change it")}
+        ${field("Language", `<select name="language">${ref.languages.map((l) => `<option ${l === "en" ? "selected" : ""}>${l}</option>`).join("")}</select>`)}
+        <fieldset class="span2"><legend>Sections</legend><div class="checks">${ref.sections.map((s) => `<label title="${esc(s.description)}"><input type="checkbox" name="sections" value="${esc(s.section)}"> ${esc(s.section)}</label>`).join("")}</div></fieldset>
+        <fieldset class="span2"><legend>Complainant</legend><div class="form-grid">
+          ${field("Name", `<input name="c_name" required>`)}
+          ${field("Age", `<input type="number" name="c_age" min="1" max="119">`)}
+          ${field("Gender", `<select name="c_gender"><option value="F">F</option><option value="M">M</option><option value="O">Other</option></select>`)}
+          ${field("Occupation", `<input name="c_occupation">`)}
+          ${field("Address", `<input name="c_address">`)}
+          ${field("Phone", `<input name="c_phone" inputmode="tel">`)}</div></fieldset>
+        <fieldset class="span2"><legend>Accused (leave the name empty if unknown)</legend><div class="form-grid">
+          ${field("Name", `<input name="a_name">`)}
+          ${field("Alias", `<input name="a_alias">`)}
+          ${field("Father's name", `<input name="a_father">`)}
+          ${field("Phone", `<input name="a_phone" inputmode="tel">`)}
+          ${field("Status", `<select name="a_status">${ref.accused_status.map((s) => `<option ${s === "unknown" ? "selected" : ""}>${s}</option>`).join("")}</select>`)}</div></fieldset>
+        ${field("Property", `<input name="p_type" required placeholder="e.g. cash (online transfer)">`)}
+        ${field("Value (Rs)", `<input type="number" name="p_value" min="0" step="1">`)}
+        <label class="fld span2"><span>Narrative</span><textarea name="narrative" rows="5" required minlength="30" placeholder="What happened, in English or Hinglish. Include any phone numbers, UPI IDs and vehicle numbers mentioned."></textarea><small class="muted" id="narr-count">0 characters</small></label>
+        <div class="actions span2"><button type="submit" id="add-one">Add FIR</button><button type="reset" class="ghost">Clear</button></div>
+      </form>
+    </div>`;
+
+  // ---- file upload
+  let fileRecords = null;
+  $("#file").onchange = async (e) => {
+    const f = e.target.files[0]; fileRecords = null; $("#upload").disabled = true;
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      fileRecords = Array.isArray(data) ? data : Array.isArray(data.firs) ? data.firs : null;
+      if (!fileRecords) throw new Error("expected a JSON array of FIRs");
+      $("#file-info").textContent = `${f.name}: ${fileRecords.length} record(s) ready to validate`;
+      $("#upload").disabled = !fileRecords.length;
+    } catch (err) { $("#file-info").innerHTML = `<span class="err">Could not read ${esc(f.name)}: ${esc(err.message)}</span>`; }
+  };
+  const showResult = (r) => {
+    const bad = r.results.filter((x) => !x.ok), good = r.results.filter((x) => x.ok);
+    $("#import-result").innerHTML = `<div class="card" style="margin-top:16px"><h2>Result</h2>
+      <p><span class="tag ok">${r.accepted} added</span> <span class="tag bad">${r.rejected} rejected</span>
+      ${r.run_version ? ` · linked in run v${r.run_version}` : ""}${r.accepted ? ` · <a href="#/model">run the model on them →</a>` : ""}</p>
+      ${good.length ? `<p>${good.slice(0, 40).map((x) => firLink(x.fir_id)).join(" ")}${good.length > 40 ? " …" : ""}</p>` : ""}
+      ${bad.length ? `<div class="scroll"><table><tr><th>FIR id</th><th>Problems</th></tr>${bad.map((x) => `<tr><td class="mono">${esc(x.fir_id ?? "(none)")}</td><td>${x.reasons.map(esc).join("<br>")}</td></tr>`).join("")}</table></div>` : ""}</div>`;
+    $("#import-result").scrollIntoView({ behavior: "smooth" });
+  };
+  const send = async (records, btn) => {
+    btn.disabled = true;
+    try { const r = await post("/api/firs/import", { firs: records, relink: true, analyst: analystInput.value.trim() || "analyst" }); showResult(r); return r; }
+    catch (err) { toast("Error: " + err.message, 6000); }
+    finally { btn.disabled = false; }
+  };
+  $("#upload").onclick = (e) => fileRecords && send(fileRecords, e.target);
+
+  // ---- single FIR form
+  const form = $("#fir-form");
+  const stationSel = form.elements.police_station;
+  const fillStations = () => { stationSel.innerHTML = ref.districts[form.elements.district.value].map((s) => `<option>${esc(s)}</option>`).join(""); };
+  let idTouched = false;
+  form.elements.fir_id.addEventListener("input", () => (idTouched = true));
+  const suggestId = async () => {
+    if (idTouched) return;
+    const q = new URLSearchParams({ district: form.elements.district.value, station: stationSel.value, date: form.elements.date_occurred.value || today });
+    try { form.elements.fir_id.value = (await api("/api/firs-next-id?" + q)).fir_id; } catch { /* leave empty */ }
+  };
+  form.elements.district.onchange = () => { fillStations(); suggestId(); };
+  stationSel.onchange = suggestId;
+  form.elements.date_occurred.onchange = suggestId;
+  form.elements.narrative.oninput = (e) => ($("#narr-count").textContent = `${e.target.value.trim().length} characters`);
+  form.addEventListener("reset", () => setTimeout(() => { idTouched = false; fillStations(); suggestId(); }, 0));
+  fillStations(); suggestId();
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const v = (n) => form.elements[n].value.trim();
+    const num = (n) => (v(n) === "" ? null : Number(v(n)));
+    const rec = {
+      fir_id: v("fir_id"), district: v("district"), police_station: v("police_station"),
+      date_occurred: v("date_occurred"), time_occurred: v("time_occurred") || null,
+      date_reported: v("date_reported"), time_reported: v("time_reported") || null,
+      sections: [...form.querySelectorAll('input[name="sections"]:checked')].map((x) => x.value),
+      complainant: { name: v("c_name"), age: num("c_age"), gender: v("c_gender"), occupation: v("c_occupation") || null,
+                     address: v("c_address") || null, phone: v("c_phone") || null },
+      accused: [{ name: v("a_name") || "Unknown", alias: v("a_alias") || null, father_name: v("a_father") || null,
+                  phone: v("a_phone") || null, status: v("a_name") ? v("a_status") : "unknown" }],
+      property: { type: v("p_type"), value_inr: num("p_value") },
+      language: v("language"), narrative: v("narrative"),
+    };
+    const r = await send([rec], $("#add-one"));
+    if (r && r.accepted) { toast(`${rec.fir_id} added`); form.reset(); }
+  };
+};
+
+// ---------------------------------------------------------------- header status
+async function refreshStatusDot() {
+  try {
+    const s = await api("/api/system");
+    const el = $("#model-dot"), j = s.job;
+    if (jobRunning(j)) { el.className = "dot busy"; el.title = `Model job running: ${j.processed}/${j.total ?? "?"}`; }
+    else if (s.ollama.reachable) { el.className = "dot on"; el.title = `Ollama running (${s.ollama.model})`; }
+    else { el.className = "dot off"; el.title = "Ollama is not running"; }
+  } catch { /* ignore */ }
+}
+setInterval(refreshStatusDot, 15000);
+
 // ---------------------------------------------------------------- router
 document.addEventListener("click", (e) => {
   const row = e.target.closest("[data-href]");
@@ -407,6 +653,7 @@ async function refreshBadge() {
 }
 
 async function route() {
+  stopPolling();
   const [, name = "overview", arg] = location.hash.split("/").map(decodeURIComponent);
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === name));
   const view = views[name] || views.overview;
@@ -417,6 +664,7 @@ async function route() {
       <p class="muted">If the store is empty, run <code>python -m src.pipeline</code> first.</p></div>`;
   }
   refreshBadge();
+  refreshStatusDot();
   scrollTo(0, 0);
 }
 addEventListener("hashchange", route);

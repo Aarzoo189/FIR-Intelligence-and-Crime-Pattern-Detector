@@ -111,6 +111,108 @@ def llm_status():
     return ollama.status()
 
 
+# ---------------------------------------------------------------- tool operations
+
+@app.get("/api/system")
+def system(conn=Depends(get_conn)):
+    from src.jobs import manager
+    return {**call(service.system_status, conn), "job": manager.running() or manager.latest()}
+
+
+class ExtractJob(BaseModel):
+    n: int = Field(10, ge=1, le=5000)
+    model: str | None = None
+    attempts: int = Field(2, ge=1, le=3)
+    retry_failed: bool = False
+
+
+class SummaryJob(BaseModel):
+    district: str | None = None
+    model: str | None = None
+
+
+def _require_model(model: str | None) -> str:
+    from src.llm import ollama
+    st = ollama.status()
+    model = model or st["model"]
+    if not st["reachable"]:
+        raise HTTPException(503, detail="Ollama is not running. Start the Ollama app (or run `ollama serve`) and try again.")
+    if model not in st["models"] and f"{model}:latest" not in st["models"]:
+        raise HTTPException(400, detail=f"Model {model!r} is not downloaded. Run: ollama pull {model}")
+    return model
+
+
+def _start(kind: str, params: dict, target):
+    from src.jobs import JobError, manager
+    try:
+        return manager.start(kind, params, target)
+    except JobError as e:
+        raise HTTPException(409, detail=str(e))
+
+
+@app.post("/api/jobs/extract")
+def start_extract(j: ExtractJob):
+    from src.jobs import extraction_job
+    model = _require_model(j.model)
+    return _start("extract", {**j.model_dump(), "model": model},
+                  extraction_job(j.n, model, j.attempts, j.retry_failed))
+
+
+@app.post("/api/jobs/summarize")
+def start_summarize(j: SummaryJob):
+    from src.jobs import summary_job
+    model = _require_model(j.model)
+    return _start("summarize", {**j.model_dump(), "model": model}, summary_job(j.district or None, model))
+
+
+@app.get("/api/jobs")
+def jobs():
+    from src.jobs import manager
+    return manager.history()
+
+
+@app.get("/api/jobs/{job_id}")
+def job(job_id: str):
+    from src.jobs import manager
+    j = manager.get(job_id)
+    if not j:
+        raise HTTPException(404, detail=f"job {job_id!r} not found")
+    return j
+
+
+@app.post("/api/jobs/{job_id}/cancel")
+def cancel_job(job_id: str):
+    from src.jobs import JobError, manager
+    try:
+        return manager.cancel(job_id)
+    except JobError as e:
+        raise HTTPException(409, detail=str(e))
+
+
+@app.get("/api/form-reference")
+def form_reference():
+    return service.form_reference()
+
+
+@app.get("/api/firs-next-id")
+def next_id(district: str, station: str, date: str = "", conn=Depends(get_conn)):
+    return {"fir_id": service.next_fir_id(conn, district, station, date)}
+
+
+class FirImport(BaseModel):
+    firs: list
+    relink: bool = True
+    analyst: str = Field("analyst", max_length=80)
+
+
+@app.post("/api/firs/import")
+def import_firs(body: FirImport, conn=Depends(get_conn)):
+    from src.jobs import manager
+    if manager.running():
+        raise HTTPException(409, detail="A model job is running; add FIRs after it finishes.")
+    return call(service.import_firs, conn, body.firs, body.relink, body.analyst or "analyst")
+
+
 @app.get("/api/health")
 def health(conn=Depends(get_conn)):
     return {"ok": True, "firs": db.count_firs(conn), "db": str(settings.db_path())}

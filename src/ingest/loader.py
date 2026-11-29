@@ -38,6 +38,87 @@ def _check(r: dict, gazetteer: dict | None) -> str | None:
     return None
 
 
+LANGUAGES = {"en", "hinglish", "hi"}
+ACCUSED_STATUS = {"known", "suspected", "unknown"}
+MIN_NARRATIVE = 30
+
+
+def record_problems(r, gazetteer: dict | None) -> list[str]:
+    """Every problem with one raw FIR record (stricter than the bulk loader; used for new FIRs)."""
+    if not isinstance(r, dict):
+        return ["record must be a JSON object"]
+    first = _check(r, gazetteer)
+    if first and first.startswith("missing"):
+        return [first]
+    out = [first] if first else []
+    if not str(r["fir_id"]).strip() or len(str(r["fir_id"])) > 40:
+        out.append("fir_id must be 1-40 characters")
+    if not isinstance(r["sections"], list) or not r["sections"] or not all(isinstance(s, str) and s.strip() for s in r["sections"]):
+        out.append("sections must be a non-empty list of section strings, e.g. [\"BNS 303(2)\"]")
+    c = r["complainant"]
+    if not isinstance(c, dict) or not str(c.get("name") or "").strip():
+        out.append("complainant.name is required")
+    elif c.get("age") not in (None, "") and not (isinstance(c["age"], int) and 0 < c["age"] < 120):
+        out.append("complainant.age must be a whole number between 1 and 119")
+    if not isinstance(r["accused"], list):
+        out.append("accused must be a list (use [] if nobody is named)")
+    else:
+        for i, a in enumerate(r["accused"]):
+            if not isinstance(a, dict):
+                out.append(f"accused[{i}] must be an object")
+            elif a.get("status", "unknown") not in ACCUSED_STATUS:
+                out.append(f"accused[{i}].status must be one of {sorted(ACCUSED_STATUS)}")
+    p = r["property"]
+    if not isinstance(p, dict) or not str(p.get("type") or "").strip():
+        out.append("property.type is required")
+    elif p.get("value_inr") is not None and not (isinstance(p["value_inr"], int) and p["value_inr"] >= 0):
+        out.append("property.value_inr must be a whole number of rupees (0 or more)")
+    if len(str(r["narrative"]).strip()) < MIN_NARRATIVE:
+        out.append(f"narrative is too short (at least {MIN_NARRATIVE} characters)")
+    if r.get("language") not in (None, "") and r["language"] not in LANGUAGES:
+        out.append(f"language must be one of {sorted(LANGUAGES)}")
+    today = datetime.now().date().isoformat()
+    for k in ("date_reported", "date_occurred"):
+        if isinstance(r.get(k), str) and len(r[k]) == 10 and r[k] > today:
+            out.append(f"{k} is in the future")
+    for k in ("time_reported", "time_occurred"):
+        v = r.get(k)
+        if v not in (None, ""):
+            try:
+                datetime.strptime(v, "%H:%M")
+            except (TypeError, ValueError):
+                out.append(f"{k} must be HH:MM")
+    if not out and r["date_reported"] < r["date_occurred"]:
+        out.append("date_reported is before date_occurred")
+    return out
+
+
+def ingest_records(conn, records: list, data_dir: Path) -> list[dict]:
+    """Add new FIR records (from the dashboard). Existing FIR ids are never overwritten.
+
+    Returns one result per record: {fir_id, ok, reasons}.
+    """
+    from src.store import db
+
+    gaz = load_gazetteer(data_dir)
+    results, seen = [], set()
+    for r in records:
+        fid = r.get("fir_id") if isinstance(r, dict) else None
+        reasons = record_problems(r, gaz)
+        if not reasons and fid in seen:
+            reasons = ["duplicate fir_id in this upload"]
+        if not reasons and db.get_raw_fir(conn, fid) is not None:
+            reasons = ["a FIR with this fir_id already exists"]
+        if not reasons:
+            r = {**r, "fir_id": fid.strip(), "accused": r["accused"] or
+                 [{"name": "Unknown", "alias": None, "father_name": None, "phone": None, "status": "unknown"}]}
+            db.upsert_fir(conn, r)
+            seen.add(r["fir_id"])
+        results.append({"fir_id": fid, "ok": not reasons, "reasons": reasons})
+    conn.commit()
+    return results
+
+
 def load_gazetteer(data_dir: Path) -> dict | None:
     p = Path(data_dir) / "gazetteer.json"
     if not p.is_file():

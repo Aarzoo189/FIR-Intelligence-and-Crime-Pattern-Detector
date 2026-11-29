@@ -136,27 +136,37 @@ def extract_one(conn, fir: dict, model: str, max_attempts: int = 2, actor: str |
     return result
 
 
-def extract_pending(conn, n: int = 10, model: str | None = None, max_attempts: int = 2,
-                    retry_failed: bool = False, on_result=None) -> dict:
-    model = model or ollama.default_model()
+def pending_batch(conn, n: int, max_attempts: int = 2, retry_failed: bool = False) -> tuple[list[str], int]:
+    """FIR ids to extract next, and how many pending FIRs are skipped after earlier failures."""
     failed_before = {} if retry_failed else db.rejected_attempts(conn, STAGE)
-    # pending FIRs, skipping ones that already used up their retry budget
-    batch = []
+    batch, skipped = [], 0
     for raw in db.firs_by_status(conn, "awaiting_extraction"):
         if failed_before.get(raw["fir_id"], 0) >= max_attempts:
+            skipped += 1
             continue
-        batch.append(raw["fir_id"])
-        if len(batch) >= n:
-            break
+        if len(batch) < n:
+            batch.append(raw["fir_id"])
+    return batch, skipped
+
+
+def extract_pending(conn, n: int = 10, model: str | None = None, max_attempts: int = 2,
+                    retry_failed: bool = False, on_result=None, on_batch=None, should_stop=None) -> dict:
+    """on_batch(total) is called once with the batch size; should_stop() is checked between FIRs."""
+    model = model or ollama.default_model()
+    batch, skipped = pending_batch(conn, n, max_attempts, retry_failed)
+    if on_batch:
+        on_batch(len(batch))
     results = []
     for fid in batch:
+        if should_stop and should_stop():
+            break
         res = extract_one(conn, _pending_view(conn, fid), model, max_attempts)
         results.append(res)
         if on_result:
             on_result(res)
     acc = sum(r["accepted"] for r in results)
     return {"model": model, "processed": len(results), "accepted": acc, "rejected": len(results) - acc,
-            "skipped_after_failures": sum(1 for v in failed_before.values() if v >= max_attempts),
+            "skipped_after_failures": skipped,
             "results": results}
 
 

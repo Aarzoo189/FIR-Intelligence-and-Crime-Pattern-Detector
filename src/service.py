@@ -354,3 +354,79 @@ def decide(conn, entity_type: str, a: str, b: str, decision: str, reason: str = 
         out["run"] = run_linking(conn, actor=analyst)
         out["takes_effect"] = f"applied in run v{out['run']['version']}"
     return out
+
+
+# ------------------------------------------------------------------ tool operations
+
+def system_status(conn) -> dict:
+    """Everything the status panel shows: model server, FIR backlog, last engine run."""
+    from src import settings
+    from src.llm import ollama
+    st = ollama.status()
+    awaiting = [r["fir_id"] for r in db.firs_by_status(conn, "awaiting_extraction")]
+    failed = db.rejected_attempts(conn, LLM_STAGE)
+    exhausted = sum(1 for f in awaiting if failed.get(f, 0) >= 2)
+    run = conn.execute("SELECT version, created_at FROM runs ORDER BY version DESC LIMIT 1").fetchone()
+    counts = db.status_counts(conn)
+    return {
+        "ollama": st,
+        "num_ctx": ollama.num_ctx(),
+        "firs": {"total": db.count_firs(conn), "extracted": counts.get("extracted", 0),
+                 "awaiting": len(awaiting), "ready_for_llm": len(awaiting) - exhausted,
+                 "failed_llm": exhausted},
+        "last_run": {"version": run["version"], "created_at": run["created_at"]} if run else None,
+        "pending_rerun": conn.execute(
+            "SELECT COUNT(*) FROM decisions WHERE created_at > ?", (run["created_at"],)).fetchone()[0] if run else 0,
+        "db": str(settings.db_path()),
+    }
+
+
+def form_reference() -> dict:
+    """Districts/stations and choices for the Add FIR form."""
+    from src.ingest.loader import ACCUSED_STATUS, LANGUAGES, load_gazetteer
+    from src.settings import data_dir
+    gaz = load_gazetteer(data_dir()) or {}
+    sections = json.loads((data_dir() / "sections.json").read_text(encoding="utf-8"))["sections"]
+    return {
+        "districts": {d: sorted(s) for d, s in sorted(gaz.items())},
+        "languages": sorted(LANGUAGES),
+        "accused_status": sorted(ACCUSED_STATUS),
+        "sections": [{"section": s["section"], "description": s["description"]} for s in sections],
+    }
+
+
+def next_fir_id(conn, district: str, station: str, date: str) -> str:
+    """Suggest the next FIR id in the dataset's style, e.g. AGR-SIK-0014-2025."""
+    import re
+    year = (date or "")[:4] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or "") else "0000"
+    prefix = None
+    for r in conn.execute("SELECT fir_id FROM firs WHERE district=? AND police_station=? LIMIT 1", (district, station)):
+        m = re.match(r"^([A-Z]+-[A-Z]+)-", r[0])
+        prefix = m.group(1) if m else None
+    if not prefix:
+        clean = lambda s: re.sub(r"[^A-Za-z]", "", s).upper()[:3] or "X"  # noqa: E731
+        prefix = f"{clean(district)}-{clean(station)}"
+    serials = [int(m.group(1)) for (fid,) in conn.execute("SELECT fir_id FROM firs WHERE fir_id LIKE ?", (f"{prefix}-%-{year}",))
+               if (m := re.match(rf"^{re.escape(prefix)}-(\d+)-{year}$", fid))]
+    return f"{prefix}-{(max(serials) + 1) if serials else 1:04d}-{year}"
+
+
+def import_firs(conn, records: list, relink: bool = True, actor: str = "analyst") -> dict:
+    """Add new FIRs: validate, store, rule-extract, and (optionally) re-link so they show up."""
+    from src.engine.seed_baseline import seed_baseline
+    from src.ingest.loader import ingest_records
+    from src.settings import data_dir
+    if not isinstance(records, list) or not records:
+        raise ServiceError("send a non-empty list of FIR records")
+    if len(records) > 5000:
+        raise ServiceError("at most 5000 FIRs per upload")
+    results = ingest_records(conn, records, data_dir())
+    ok = [r["fir_id"] for r in results if r["ok"]]
+    db.audit(conn, "import_firs", f"{len(ok)} new", True,
+             {"accepted": ok[:50], "rejected": [r for r in results if not r["ok"]][:50]}, actor)
+    out = {"accepted": len(ok), "rejected": len(results) - len(ok), "results": results, "run_version": None}
+    if ok:
+        seed_baseline(conn)
+        if relink:
+            out["run_version"] = run_linking(conn, actor=actor)["version"]
+    return out

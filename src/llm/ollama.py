@@ -18,7 +18,12 @@ class OllamaError(RuntimeError):
 
 
 def host() -> str:
-    return os.environ.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
+    h = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+    if "://" not in h:                      # Ollama also accepts a bare "host:port"
+        h = "http://" + h
+    # On Windows "localhost" tries IPv6 (::1) first; Ollama listens on IPv4 only,
+    # so every request waited ~2 s for the fallback. Use the IPv4 address directly.
+    return h.replace("://localhost", "://127.0.0.1")
 
 
 def default_model() -> str:

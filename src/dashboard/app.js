@@ -665,16 +665,29 @@ async function refreshBadge() {
   } catch { /* ignore */ }
 }
 
+let routeSeq = 0;
 async function route() {
   stopPolling();
   const [, name = "overview", arg] = location.hash.split("/").map(decodeURIComponent);
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === name));
   const view = views[name] || views.overview;
+  // Replace the previous page with a loading note if this one takes a moment,
+  // so a slow page never looks like a click that did nothing.
+  const seq = ++routeSeq;
+  const pending = setTimeout(() => {
+    if (seq === routeSeq) {
+      app.setAttribute("aria-busy", "true");
+      app.innerHTML = `<p class="muted loading">Loading…</p>`;
+    }
+  }, 200);
   try {
     await view(arg);
   } catch (e) {
     app.innerHTML = `<div class="card"><h2 class="err">Could not load this page</h2><p>${esc(e.message)}</p>
       <p class="muted">If the store is empty, run <code>python -m src.pipeline</code> first.</p></div>`;
+  } finally {
+    clearTimeout(pending);
+    app.removeAttribute("aria-busy");
   }
   refreshBadge();
   refreshStatusDot();

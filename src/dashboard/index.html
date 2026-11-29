@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIR Intelligence</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">◆</span>
+      <div>
+        <div class="brand-name">FIR Intelligence</div>
+        <div class="brand-sub">Crime pattern detector</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#/overview" data-r="overview">Overview</a>
+      <a href="#/clusters" data-r="clusters">Gangs</a>
+      <a href="#/review" data-r="review">Review <span id="review-count" class="pill" hidden></span></a>
+      <a href="#/offenders" data-r="offenders">Offenders</a>
+      <a href="#/stations" data-r="stations">Stations</a>
+      <a href="#/firs" data-r="firs">FIRs</a>
+      <a href="#/activity" data-r="activity">Activity</a>
+    </nav>
+    <div class="top-right">
+      <label class="analyst">Analyst <input id="analyst" maxlength="80" placeholder="your name"></label>
+      <button id="theme" class="ghost" title="Toggle light/dark">◐</button>
+    </div>
+  </header>
+  <main id="app"><p class="muted">Loading…</p></main>
+  <div id="tip" role="tooltip" hidden></div>
+  <div id="toast" hidden></div>
+  <footer class="foot">An LLM reads. Code checks and connects. A person decides. · Synthetic data only.</footer>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

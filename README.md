@@ -13,95 +13,75 @@
 
 ## 🎯 Problem Statement
 
-UP Police's CCTNS holds over 3 crore digitized FIRs, but no language-analysis layer reads them, so pattern analysis is done by hand, one station at a time. Serial offenders such as the Jamtara gangs evade detection for years because a case in one district is never connected to a case in another. Crime analysts and investigating officers have the data, but no way to see the links hidden inside free-text FIR narratives.
+UP Police's CCTNS holds over 3 crore digitized FIRs, but no language-analysis layer reads them, so pattern analysis is done by hand, one station at a time. Serial offenders evade detection for years because a case in one district is never connected to a case in another. Analysts have the data, but no way to see the links hidden inside free-text FIR narratives.
 
 ## 💡 Solution
 
-We built a tool where IBM Bob reads each FIR, classifies the crime and extracts the accused, victim profile and modus operandi, while Python code validates Bob's work and links FIRs that share hard evidence: phone numbers, UPI IDs, vehicles or named accused. Linked FIRs form gang clusters with a flagged repeat-offender list and station-level crime trends. Bob reaches the data only through our own MCP server, which checks every submission, and uncertain links go to an investigator to confirm or reject.
+IBM Bob reads each FIR, classifies the crime and extracts the accused, identifiers and modus operandi, quoting the narrative for every field. Python code validates Bob's work, then links FIRs that share hard evidence: phone numbers, UPI IDs, vehicles or named accused. Linked FIRs form gang clusters with repeat-offender signatures and station-level trends. Bob reaches the data only through our MCP server, which checks every submission. Uncertain links and wording-based suggestions go to an investigator, whose signed decision is applied on the next run.
 
 **Design in one line:** Bob reads. Code checks and connects. A person decides.
 
 ## ✨ Key Features
 
-- **Feature 1: Bob-powered FIR extraction.** Bob classifies each FIR into one of 7 crime types and extracts roles and MO slots from English and Hinglish narratives, quoting the exact words that support every field.
-- **Feature 2: Evidence-based gang detection.** FIR pairs are scored from shared evidence (noisy-OR over weighted clues) and joined into clusters. Every link shows why it exists, e.g. "0.97: same phone 9123465423, same accused Naveen Verma".
-- **Feature 3: Repeat-offender signatures.** Phones, UPI IDs, vehicles and persons seen in 2 or more FIRs of a gang, ranked by FIR count, districts spanned, recency and total loss.
-- **Feature 4: Station crime trends.** Monthly counts per station with Poisson-tested spike detection, crime mix and victim profiles, turned into summaries Bob writes from computed figures only.
-- **Feature 5: FIR Intelligence MCP server with guardrails.** A controlled door for Bob: read tools are open, write tools are validated, approved and audit-logged, and no tool can reach the answer key.
+- **Bob-powered extraction with grounding.** Every MO slot and person carries a word-for-word quote, and every phone, UPI ID and plate must really appear in the narrative, so Bob cannot invent a link.
+- **Evidence-based gang detection.** Noisy-OR over weighted hard evidence; MO wording only supports. Every link explains itself, e.g. `0.93: same phone 9123465423, similar MO wording (0.62)`.
+- **Investigator in the loop.** A review queue for review-tier links and MO suggestions. Confirm/reject decisions are signed, insert-only, survive re-runs (stable cluster keys) and change the next run's clusters.
+- **Repeat-offender signatures.** Phones, UPI IDs, vehicles and persons seen in 2+ FIRs of a gang, ranked by FIR count, districts and recency.
+- **Station trends.** Monthly series with Poisson spike detection; summaries are rejected if they contain any number the engine did not compute.
+- **Bob or a local model.** The same extraction and summary jobs run on a local Ollama model (`python -m src.llm`), through the same validator and feedback loop. No cloud and no API key: FIR data never leaves the machine.
+- **Dashboard.** Overview, gang network graphs, review queue, offenders, stations, FIR search with highlighted evidence, and a full activity/audit view.
 
 ## 🛠️ Tech Stack
 
 | Category | Technologies |
 | --- | --- |
 | Languages | Python, HTML/JavaScript |
-| Frameworks | FastAPI, Model Context Protocol (MCP) Python SDK, networkx, scikit-learn, SciPy, rapidfuzz |
-| IBM Technologies | IBM Bob (development and runtime extraction via MCP); IBM Granite on watsonx.ai planned for scaled deployment |
-| Databases | SQLite (PostgreSQL planned for deployment) |
-| Other | Git, [Docker if used] |
+| Frameworks | FastAPI, Model Context Protocol Python SDK, networkx, scikit-learn, SciPy, rapidfuzz |
+| IBM Technologies | IBM Bob (extraction and summaries via MCP); IBM Granite on watsonx.ai planned for scale |
+| Database | SQLite (PostgreSQL planned for deployment) |
 
 ## 📁 Repository Structure
 
 ```
-├── src/                      # All source code
-│   ├── ingest/               # Loader, normalizer, rule extractors (phones, UPI IDs, vehicles)
-│   ├── store/                # SQLite schema and database access
-│   ├── engine/               # Validator, entity resolution, linker, clustering, analytics
-│   ├── mcp_server/           # FIR Intelligence MCP server (read and write tools, audit log)
-│   ├── prompts/              # Versioned Bob prompts (extraction, station summary)
-│   ├── api/                  # FastAPI backend for the dashboard
-│   ├── dashboard/            # Investigator dashboard
-│   ├── eval/                 # Evaluation harness (only code that reads the answer key)
-│   └── data/                 # firs.json, reference files, answer_key/
-├── docs/                     # Written documentation
-│   ├── problem-statement.md
-│   ├── solution-overview.md
-│   ├── architecture.md
-│   └── setup-guide.md
-├── demo/                     # Demo artifacts
-│   ├── screenshots/          # App screenshots
-│   └── demo-video-link.txt   # Link to demo video
-├── presentation/             # Slide deck
-└── submission.yaml           # Structured submission metadata
+├── src/
+│   ├── ingest/          # loader, normaliser, rule extractors (phones, UPI IDs, vehicles)
+│   ├── store/           # SQLite schema + the only SQL in the project
+│   ├── engine/          # validator, workset, MO similarity, linking, clustering, analytics
+│   ├── service.py       # use cases + guardrails shared by MCP and API
+│   ├── mcp_server/      # FIR Intelligence MCP server (Bob's only door)
+│   ├── llm/             # local LLM runner via Ollama (alternative to Bob)
+│   ├── api/             # FastAPI backend
+│   ├── dashboard/       # investigator dashboard (no build step)
+│   ├── eval/            # evaluation harness (only code that reads the answer key)
+│   ├── prompts/         # Bob prompts: extraction, station summary
+│   ├── pipeline.py      # one-command offline run
+│   └── data/            # firs.json, reference files, answer_key/
+├── tests/               # 46 tests: validator, linking, pipeline, decisions, API, MCP, Ollama
+├── docs/                # analysis, architecture, setup guide
+├── .bob/                # Bob MCP config + project rules
+└── requirements.txt
 ```
 
 ## ⚡ How to Run
 
-Copy these exact steps from your docs/setup-guide.md.
-
-```bash
-# 1. Clone the repo
-git clone https://github.com/[your-repo].git
-cd [your-repo]
-
-# 2. Install dependencies
+```powershell
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+.venv\Scripts\activate                     # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+copy .env.example .env                     # macOS/Linux: cp
 
-# 3. Configure environment
-cp .env.example .env
-# Edit .env with your values (database path; no API key is needed for the demo)
-
-# 4. Run the project
-python -m src.ingest.loader src/data/firs.json    # load and clean the 200 FIRs
-python -m src.mcp_server.server                   # start the MCP server, then connect it in Bob
-                                                  # and ask Bob to process pending FIRs
-python -m src.eval.harness                        # score the run against the answer key
-uvicorn src.api.main:app --reload                 # dashboard at http://localhost:8000
+python -m src.pipeline                     # ingest, baseline, engine run, score
+uvicorn src.api.main:app --reload          # dashboard at http://localhost:8000
+python -m src.mcp_server.server            # MCP server for Bob (.bob/mcp.json starts it for you)
+python -m src.llm extract --n 20           # ...or use a local Ollama model instead of Bob
+python -m pytest -q                        # tests
 ```
 
-> [Check these commands against the final code before submission.]
+Details: [docs/setup-guide.md](docs/setup-guide.md).
 
-## 🖥️ Demo
+## 📊 Results
 
-| Artifact | Link |
-| --- | --- |
-| 📹 Demo Video | See demo/demo-video-link.txt |
-| 🌐 Live Demo | See demo/live-demo-url.txt |
-| 🖼️ Screenshots | See demo/screenshots/ |
-| 📊 Presentation | See presentation/slides.pdf |
-
-**Results on our 200-FIR synthetic dataset** (5 UP districts, 20 police stations, 10 planted gangs, 126 unrelated FIRs including decoys), from our prototype run with rules standing in for Bob's extraction:
+On the 200-FIR synthetic dataset (5 UP districts, 20 police stations, 10 planted gangs, 126 unrelated FIRs including decoys), with the rule baseline standing in for Bob:
 
 | Measure | Result |
 | --- | --- |
@@ -112,18 +92,23 @@ uvicorn src.api.main:app --reload                 # dashboard at http://localhos
 | Review suggestions that were correct | 10 of 17 |
 | Crime type correct | 199 of 200 |
 
-[Update this table with the numbers from your Bob extraction run.]
+**With a local LLM** (`qwen2.5:7b` via Ollama on an RTX 4050, all 200 FIRs): 162 extractions passed the validator (81%; 51 of them only after the model fixed a rejected first answer). The other 38 keep the rule baseline. Crime type became 200 of 200 correct (the model fixed the one Hinglish FIR the rules got wrong). Gangs, links and precision stayed identical: hard identifiers drive linking, and the model skipped 36 identifiers that the rules found, which the identifier union covered. The model also filled 907 MO slots, every one quoted from the narrative. Most rejections were invented or partial number plates and quotes that were not word-for-word. Median time about 30 s per FIR.
+
+The rule-baseline numbers match the original prototype exactly; `tests/test_pipeline.py` pins them. Each confirmed correct suggestion raises gang recall further. Update this table after a Bob extraction run.
 
 ## ⚠️ Known Limitations
 
-- **Synthetic data only.** Tested on 200 synthetic FIRs; real FIRs are messier (Devanagari script, spelling errors, scanned documents) and would need OCR and a larger station list.
-- **Recall is limited by design.** 30 of 74 gang FIRs share no phone, UPI ID, vehicle or named accused with their gang. We send those to human review instead of guessing, because matching on MO wording alone gave only 24% precision against the decoys.
-- **Prototype rules were tuned on the same data.** Crime-type rules were written with this dataset in view, so we report scores on a fresh test batch as well: [add fresh-batch results].
-- **Bob processes FIRs in batches through the IDE.** This suits a demo, not 3 crore FIRs; scaled extraction would run the same prompt and validator behind a model API such as IBM Granite on watsonx.
-- **No production authentication.** The dashboard runs locally for one team; role-based logins per district are future work.
+- **Synthetic data only.** Real FIRs bring Devanagari, spelling errors and scans; that needs OCR and a larger gazetteer.
+- **Recall is limited by design.** 30 of 74 gang FIRs share no hard evidence with their gang. They go to human review instead of being guessed, because wording alone gave 24% precision against the decoys.
+- **Baseline rules were tuned on this data.** A fresh test batch is still needed.
+- **A local 7B model is slow on a laptop GPU** (about 25–60 s per FIR on an RTX 4050). Fine for a demo batch; scale needs a bigger GPU or a hosted model behind the same validator.
+- **Bob works in batches through the IDE.** Scale would run the same prompt and validator behind a model API (Granite on watsonx).
+- **No authentication.** Analyst names are self-declared; role-based district logins are future work.
 
 ## 🏅 What We're Most Proud Of
 
-**Links that can be trusted and explained.** Our first attempt linked FIRs by similar crime wording and reached only 24% precision, because the dataset's decoy FIRs copy gang wording on purpose. We redesigned the system so only hard evidence creates links, and wording only adds support. The result: all 10 gangs found, 0 of 126 unrelated FIRs pulled in, and every link shows the exact evidence behind it.
+**Links that can be trusted and explained.** Our first attempt linked FIRs by similar wording and reached 24% precision, because decoy FIRs copy gang wording on purpose. Now only hard evidence creates links. All 10 gangs are found, 0 of 126 unrelated FIRs are pulled in, and every link shows its evidence.
 
-We are equally proud of the guardrails around Bob. Every fact Bob extracts must quote words that really exist in the FIR, crime types come from a fixed list, station summaries are rejected if they contain a number the code did not compute, and every write is approved and audit-logged. Bob's mistakes cannot reach the database.
+**Guardrails around Bob.** Every fact Bob extracts must quote the FIR. Every identifier must be in the narrative. Crime types come from a fixed list. Summaries with an uncomputed number are rejected. Every write is versioned and audit-logged. Bob's mistakes cannot reach the database.
+
+See [docs/analysis.md](docs/analysis.md) for what changed from the first prototype and why.

@@ -1,0 +1,423 @@
+/* FIR Intelligence dashboard — vanilla JS, hash routing, no build step. */
+"use strict";
+
+const $ = (s, el = document) => el.querySelector(s);
+const app = $("#app");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const inr = (n) => "Rs " + Number(n || 0).toLocaleString("en-IN");
+const ct = (s) => String(s || "").replace(/_/g, " ");
+const monthLabel = (m) => new Date(m + "-01T00:00").toLocaleString("en", { month: "short", year: "2-digit" });
+
+// ---------------------------------------------------------------- prefs
+function pref(k, v) {
+  try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; }
+}
+const analystInput = $("#analyst");
+analystInput.value = pref("fir.analyst") || "";
+analystInput.addEventListener("change", () => pref("fir.analyst", analystInput.value.trim()));
+const savedTheme = pref("fir.theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  pref("fir.theme", next);
+};
+
+// ---------------------------------------------------------------- api
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail ? (typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail)) : r.statusText);
+  return body;
+}
+const post = (path, data) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+
+function toast(msg, ms = 3200) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), ms);
+}
+
+// ---------------------------------------------------------------- tooltip
+const tip = $("#tip");
+document.addEventListener("mousemove", (e) => {
+  const el = e.target.closest("[data-tip]");
+  if (!el) { tip.hidden = true; return; }
+  tip.innerHTML = el.getAttribute("data-tip");
+  tip.hidden = false;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  const y = e.clientY + 16 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+});
+
+// ---------------------------------------------------------------- charts
+function lineChart(labels, values, { h = 220, title = "FIRs" } = {}) {
+  const W = 640, H = h, L = 36, R = 12, T = 12, B = 28;
+  const max = Math.max(1, ...values);
+  const nice = Math.ceil(max / 5) * 5 || 5;
+  const x = (i) => L + (labels.length === 1 ? 0 : (i * (W - L - R)) / (labels.length - 1));
+  const y = (v) => T + (H - T - B) * (1 - v / nice);
+  const ticks = [0, nice / 2, nice];
+  const pts = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const step = (W - L - R) / Math.max(1, labels.length - 1);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)} per month">
+    ${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join("")}
+    ${labels.map((m, i) => (i % 2 === 0 || labels.length < 8) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(monthLabel(m))}</text>` : "").join("")}
+    <polyline points="${pts}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round"/>
+    ${values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--series)" stroke="var(--surface)" stroke-width="2"/>`).join("")}
+    ${values.map((v, i) => `<rect x="${x(i) - step / 2}" y="${T}" width="${step}" height="${H - T - B}" fill="transparent" data-tip="<b>${esc(monthLabel(labels[i]))}</b><br>${v} ${esc(title)}"/>`).join("")}
+  </svg>`;
+}
+
+function hbars(entries, { fmt = (v) => v, label = (k) => k } = {}) {
+  const max = Math.max(1, ...entries.map((e) => e[1]));
+  const rowH = 26, W = 520, LW = 150, H = entries.length * rowH;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">
+    ${entries.map(([k, v], i) => {
+      const w = Math.max(2, ((W - LW - 60) * v) / max);
+      return `<g data-tip="<b>${esc(label(k))}</b><br>${esc(fmt(v))}">
+        <text x="${LW - 8}" y="${i * rowH + 17}" text-anchor="end">${esc(label(k))}</text>
+        <rect x="${LW}" y="${i * rowH + 5}" width="${w}" height="16" rx="4" fill="var(--series)"/>
+        <text x="${LW + w + 6}" y="${i * rowH + 17}">${esc(fmt(v))}</text>
+        <rect x="0" y="${i * rowH}" width="${W}" height="${rowH}" fill="transparent"/></g>`;
+    }).join("")}
+  </svg>`;
+}
+
+function spark(values, months, spikes = []) {
+  const W = 140, H = 32, max = Math.max(1, ...values);
+  const x = (i) => 2 + (i * (W - 4)) / Math.max(1, values.length - 1);
+  const y = (v) => H - 3 - ((H - 6) * v) / max;
+  const sp = new Set(spikes.map((s) => s.month));
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
+    <polyline points="${values.map((v, i) => `${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="var(--series)" stroke-width="1.5"/>
+    ${values.map((v, i) => sp.has(months[i]) ? `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--warn)" stroke="var(--surface)" stroke-width="1.5"/>` : "").join("")}
+    ${values.map((v, i) => `<rect x="${x(i) - W / values.length / 2}" y="0" width="${W / values.length}" height="${H}" fill="transparent" data-tip="${esc(monthLabel(months[i]))}: ${v}${sp.has(months[i]) ? " (spike)" : ""}"/>`).join("")}
+  </svg>`;
+}
+
+function network(c) {
+  // Nodes on a circle, ordered by date; edges styled by tier (solid=strong, dashed=review).
+  const n = c.nodes.length, W = 560, H = 380, cx = W / 2, cy = H / 2, r = Math.min(150, 40 + n * 14);
+  const pos = {};
+  c.nodes.forEach((d, i) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+    pos[d.id] = [cx + r * Math.cos(a), cy + r * Math.sin(a), a];
+  });
+  const edges = c.edges.map((e) => {
+    const [x1, y1] = pos[e.a], [x2, y2] = pos[e.b];
+    const ev = e.evidence.map((v) => esc(v.detail)).join("<br>");
+    const confirmed = e.evidence.some((v) => v.feature === "analyst_confirmed");
+    return `<g data-tip="<b>${e.score.toFixed(2)} · ${e.tier}${confirmed ? " · analyst-confirmed" : ""}</b><br>${esc(e.a)} ↔ ${esc(e.b)}<br>${ev}">
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="12"/>
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--text-2)" stroke-width="${1 + e.score * 1.5}" ${e.tier === "review" ? 'stroke-dasharray="5 4"' : ""} opacity=".75"/></g>`;
+  }).join("");
+  const nodes = c.nodes.map((d) => {
+    const [x, y, a] = pos[d.id];
+    const lx = x + 16 * Math.cos(a), ly = y + 16 * Math.sin(a) + 4;
+    const anchor = Math.cos(a) > 0.3 ? "start" : Math.cos(a) < -0.3 ? "end" : "middle";
+    return `<g class="node" data-id="${esc(d.id)}" style="cursor:pointer" data-tip="<b>${esc(d.id)}</b><br>${esc(d.station)}, ${esc(d.district)}<br>${esc(d.date)} · ${inr(d.loss)}${d.accused.length ? "<br>Accused: " + esc(d.accused.join(", ")) : ""}">
+      <circle cx="${x}" cy="${y}" r="9" fill="var(--series)" stroke="var(--surface)" stroke-width="2"/>
+      <text x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(d.id.replace(/-20\d\d$/, ""))}</text></g>`;
+  }).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Link network for ${esc(c.label)}">${edges}${nodes}</svg>
+    <div class="legend"><span><i></i>strong link (≥ 0.80)</span><span><i class="dash"></i>review link (0.50–0.80)</span><span>line width = score · hover for evidence</span></div>`;
+}
+
+function highlight(text, spans) {
+  const sorted = [...spans].filter((s) => s.start != null).sort((a, b) => a.start - b.start || b.end - a.end);
+  let out = "", pos = 0;
+  for (const s of sorted) {
+    if (s.start < pos) continue;
+    out += esc(text.slice(pos, s.start));
+    const isQ = s.kind.startsWith("mo:") || s.kind.startsWith("person:");
+    out += `<mark class="${isQ ? "q" : ""}" data-tip="${esc(s.kind.replace(":", ": "))}${isQ ? "" : " · " + esc(s.value)}">${esc(text.slice(s.start, s.end))}</mark>`;
+    pos = s.end;
+  }
+  return out + esc(text.slice(pos));
+}
+
+const isLLM = (stage) => stage && stage !== "rule_baseline" && stage !== "unseeded_rules";
+const tierTag = (t) => `<span class="tag ${t}">${t}</span>`;
+const evList = (ev) => `<ul class="ev">${ev.map((v) => `<li>${esc(v.detail)} <span class="muted">(${v.weight})</span></li>`).join("")}</ul>`;
+const firLink = (id) => `<a href="#/firs/${encodeURIComponent(id)}" class="mono">${esc(id)}</a>`;
+
+function analyst() {
+  const a = analystInput.value.trim();
+  if (!a) { analystInput.focus(); toast("Enter your name in the Analyst box first — every decision is signed."); return null; }
+  pref("fir.analyst", a);
+  return a;
+}
+
+async function decide(payload, btn) {
+  const a = analyst(); if (!a) return;
+  btn && (btn.disabled = true);
+  try {
+    const r = await post("/api/decisions", { ...payload, analyst: a, rerun: true });
+    toast(`${payload.decision === "confirmed" ? "Confirmed" : "Rejected"} — ${r.takes_effect}`);
+    route();
+  } catch (e) { toast("Error: " + e.message); btn && (btn.disabled = false); }
+}
+
+// ---------------------------------------------------------------- views
+const views = {};
+
+views.overview = async () => {
+  const [o, st] = await Promise.all([api("/api/overview"), api("/api/stations")]);
+  const monthly = o.months.map((_, i) => st.reduce((s, x) => s + x.series[i], 0));
+  const ev = o.eval;
+  const gangF = ev ? `${ev.gang_firs_linked}/${ev.gang_firs_total}` : "—";
+  app.innerHTML = `
+    <h1>Overview</h1>
+    <p class="sub">Engine run v${o.run_version} · ${esc(new Date(o.run_at).toLocaleString())} · ${o.n_firs} FIRs across ${o.districts.length} districts and ${o.stations.length} police stations</p>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="l">Gang clusters</div><div class="v">${o.clusters}</div><div class="s">${o.clustered_firs} FIRs linked by hard evidence</div></div>
+      <div class="card kpi"><div class="l">Repeat-offender signals</div><div class="v">${o.offenders}</div><div class="s">phones, UPI IDs, vehicles, persons</div></div>
+      <div class="card kpi"><div class="l">Loss across gangs</div><div class="v">${inr(o.gang_loss_inr)}</div><div class="s">sum over clustered FIRs</div></div>
+      <div class="card kpi"><div class="l">Links</div><div class="v">${o.link_counts.total}</div><div class="s">${o.link_counts.strong} strong · ${o.link_counts.review} review · ${o.link_counts.weak} weak</div></div>
+      <div class="card kpi"><div class="l">Awaiting investigator</div><div class="v">${o.suggestions}</div><div class="s"><a href="#/review">open review queue →</a></div></div>
+      <div class="card kpi"><div class="l">LLM extractions</div><div class="v">${o.status_counts.extracted || 0}<span class="muted" style="font-size:16px"> / ${o.n_firs}</span></div><div class="s">${o.status_counts.awaiting_extraction || 0} still on rule baseline</div></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h2>FIRs registered per month</h2>${lineChart(o.months, monthly)}</div>
+      <div class="card"><h2>Crime mix</h2>${hbars(Object.entries(o.crime_counts), { label: ct, fmt: (v) => v + " FIRs" })}</div>
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><h2>Largest gangs</h2><div class="scroll"><table>
+        <tr><th>Gang</th><th>Crime</th><th class="num">FIRs</th><th>Districts</th><th class="num">Loss</th></tr>
+        ${o.top_clusters.map((c) => `<tr class="click" data-href="#/clusters/${encodeURIComponent(c.key)}"><td><b>${c.label}</b></td><td>${ct(c.crime_type)}</td><td class="num">${c.size}</td><td>${c.districts.map((d) => `<span class="tag">${esc(d)}</span>`).join("")}</td><td class="num">${inr(c.loss_inr)}</td></tr>`).join("")}
+      </table></div></div>
+      <div class="card"><h2>Station spikes <span class="muted" style="font-weight:400">(Poisson p &lt; 0.05)</span></h2>
+        ${o.spikes.length ? `<table><tr><th>Station</th><th>Month</th><th class="num">FIRs</th><th class="num">Baseline</th></tr>
+        ${o.spikes.map((s) => `<tr><td>${esc(s.station)}<div class="muted">${esc(s.district)}</div></td><td>${esc(monthLabel(s.month))}</td><td class="num">${s.count}</td><td class="num">${s.baseline}</td></tr>`).join("")}</table>` : `<p class="muted">No significant spikes.</p>`}
+      </div>
+    </div>
+    ${ev ? `<div class="card" style="margin-top:16px"><h2>Evaluation against the sealed answer key <span class="muted" style="font-weight:400">(run v${ev.run_version}, synthetic data)</span></h2>
+      <div class="grid kpis" style="margin:0">
+        <div class="kpi"><div class="l">Gangs recovered, no impurity</div><div class="v">${ev.gangs_recovered}/${ev.gangs_total}</div></div>
+        <div class="kpi"><div class="l">Unrelated FIRs wrongly clustered</div><div class="v">${ev.none_in_clusters}</div></div>
+        <div class="kpi"><div class="l">Link precision</div><div class="v">${Math.round(ev.auto.precision * 100)}%</div></div>
+        <div class="kpi"><div class="l">Gang FIRs auto-linked</div><div class="v">${gangF}</div></div>
+        <div class="kpi"><div class="l">Suggestions correct</div><div class="v">${ev.suggestions_correct}/${ev.suggestions_total}</div></div>
+        <div class="kpi"><div class="l">Crime type correct</div><div class="v">${ev.crime_type_correct}/${ev.n}</div></div>
+      </div></div>` : ""}`;
+};
+
+views.clusters = async (key) => {
+  if (key) return clusterDetail(key);
+  const cs = await api("/api/clusters");
+  const maxLoss = Math.max(1, ...cs.map((c) => c.loss_inr));
+  app.innerHTML = `<h1>Gang clusters</h1>
+    <p class="sub">FIRs joined by shared phones, UPI IDs, vehicles or named accused. MO wording alone never links two FIRs.</p>
+    <div class="cards">${cs.map((c) => `
+      <div class="card ccard" data-href="#/clusters/${encodeURIComponent(c.key)}">
+        <div class="t"><span class="lab">${c.label}</span><span class="muted">${c.size} FIRs</span></div>
+        <div>${ct(c.crime_type)}</div>
+        <div class="muted" style="font-size:12.5px">${esc(c.first)} → ${esc(c.last)}</div>
+        <div class="meter" data-tip="Loss ${inr(c.loss_inr)}"><i style="width:${(100 * c.loss_inr) / maxLoss}%"></i></div>
+        <div class="rowflex" style="font-size:12.5px"><span>${inr(c.loss_inr)}</span><span class="muted">strength ${c.strength.toFixed(2)}</span></div>
+        <div style="margin-top:6px">${c.districts.map((d) => `<span class="tag">${esc(d)}</span>`).join("")}</div>
+        ${c.suggested.length || c.review_links ? `<div style="margin-top:6px">${c.review_links ? `<span class="tag review">${c.review_links} review links</span>` : ""}${c.suggested.length ? `<span class="tag">${c.suggested.length} suggested</span>` : ""}</div>` : ""}
+      </div>`).join("")}</div>`;
+};
+
+async function clusterDetail(key) {
+  const c = await api("/api/clusters/" + encodeURIComponent(key));
+  app.innerHTML = `<p><a href="#/clusters">← all gangs</a></p>
+    <div class="rowflex"><div><h1>${c.label} · ${ct(c.crime_type)}</h1>
+      <p class="sub">${c.size} FIRs · ${esc(c.first)} → ${esc(c.last)} · ${c.districts.length} district(s) · ${inr(c.loss_inr)} lost · key <code>${esc(c.key)}</code></p></div></div>
+    <div class="grid two">
+      <div class="card"><h2>Link network</h2>${network(c)}</div>
+      <div class="card"><h2>Offender signatures</h2>
+        ${c.signatures.length ? `<table><tr><th>Kind</th><th>Value</th><th class="num">FIRs</th></tr>${c.signatures.map((s) => `<tr><td>${esc(s.kind)}</td><td class="mono">${esc(s.value)}</td><td class="num">${s.fir_count}</td></tr>`).join("")}</table>` : `<p class="muted">No identifier repeats inside this gang.</p>`}
+        <h3>Suggested additions (review only)</h3>
+        ${c.suggested.length ? c.suggested.map((s) => `<div class="firbox" style="margin-bottom:8px">${firLink(s.fir)} <span class="muted">MO similarity ${s.mo_sim} to ${esc(s.closest)}</span>
+          <div class="muted" style="font-size:12.5px">${s.reasons.map(esc).join(" · ")}</div>
+          <div class="actions"><button class="confirm" data-sugg="${esc(s.fir)}" data-d="confirmed">Confirm</button><button class="reject" data-sugg="${esc(s.fir)}" data-d="rejected">Reject</button></div></div>`).join("") : `<p class="muted">None.</p>`}
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Evidence for every link</h2><div class="scroll"><table>
+      <tr><th>FIR A</th><th>FIR B</th><th class="num">Score</th><th>Tier</th><th>Evidence</th><th></th></tr>
+      ${c.edges.sort((a, b) => b.score - a.score).map((e) => `<tr><td>${firLink(e.a)}</td><td>${firLink(e.b)}</td><td class="num">${e.score.toFixed(2)}</td><td>${tierTag(e.tier)}</td><td>${evList(e.evidence)}</td>
+        <td>${e.tier === "review" && !e.evidence.some((v) => v.feature === "analyst_confirmed") ? `<button class="ghost" data-link="${esc(e.a)}|${esc(e.b)}" data-d="confirmed">Confirm</button> <button class="reject" data-link="${esc(e.a)}|${esc(e.b)}" data-d="rejected">Reject</button>` : ""}</td></tr>`).join("")}
+    </table></div></div>
+    <div class="card" style="margin-top:16px"><h2>Victims</h2><div class="scroll"><table>
+      <tr><th>FIR</th><th>Date</th><th>Victim</th><th>Station</th><th class="num">Loss</th></tr>
+      ${c.victims.map((v) => `<tr><td>${firLink(v.fir)}</td><td>${esc(v.date)}</td><td>${esc(v.name)} <span class="muted">${esc(v.gender)} ${v.age ?? ""} · ${esc(v.occupation)}</span></td><td>${esc(v.station)}, ${esc(v.district)}</td><td class="num">${inr(v.loss)}</td></tr>`).join("")}
+    </table></div></div>`;
+  app.querySelectorAll(".node").forEach((n) => n.addEventListener("click", () => (location.hash = "#/firs/" + n.dataset.id)));
+  app.querySelectorAll("[data-sugg]").forEach((b) => b.addEventListener("click", () =>
+    decide({ entity_type: "suggestion", a: c.key, b: b.dataset.sugg, decision: b.dataset.d, reason: "from gang view" }, b)));
+  app.querySelectorAll("[data-link]").forEach((b) => b.addEventListener("click", () => {
+    const [x, y] = b.dataset.link.split("|");
+    decide({ entity_type: "link", a: x, b: y, decision: b.dataset.d, reason: "from gang view" }, b);
+  }));
+}
+
+views.review = async () => {
+  const q = await api("/api/review");
+  const item = (kind, i, body, a, b) => `<div class="card" style="margin-bottom:12px">${body}
+    <div class="actions"><input placeholder="Reason (recorded with your decision)" id="r-${kind}-${i}">
+      <button class="confirm" data-k="${kind}" data-i="${i}" data-a="${esc(a)}" data-b="${esc(b)}" data-d="confirmed">Confirm</button>
+      <button class="reject" data-k="${kind}" data-i="${i}" data-a="${esc(a)}" data-b="${esc(b)}" data-d="rejected">Reject</button></div></div>`;
+  const box = (f) => `<div class="firbox">${firLink(f.id)} <span class="muted">${esc(f.station)}, ${esc(f.district)} · ${esc(f.date)}</span><div style="margin-top:4px">${esc(f.snippet)}…</div></div>`;
+  app.innerHTML = `<h1>Review queue</h1>
+    <p class="sub">Uncertain links and MO-based suggestions wait here for a person to decide. Decisions are signed, never overwrite earlier ones, and are applied by re-running the engine. ${q.decided} decision(s) recorded so far.</p>
+    <h2>Suggested cluster additions (${q.suggestions.length})</h2>
+    ${q.suggestions.length ? q.suggestions.map((s, i) => item("s", i, `
+      <div class="rowflex"><div><b>Add ${esc(s.fir)} to <a href="#/clusters/${encodeURIComponent(s.cluster_key)}">${s.cluster}</a></b> <span class="muted">· ${ct(s.crime_type)} gang of ${s.cluster_size}</span></div><span class="tag">MO similarity ${s.mo_sim}</span></div>
+      <p class="muted" style="margin:6px 0">${s.reasons.map(esc).join(" · ")}. No shared phone, UPI, vehicle or accused, so this is not linked automatically.</p>
+      <div class="qitem">${box(s.fir_brief)}${box(s.closest_brief)}</div>`, s.cluster_key, s.fir)).join("") : `<p class="muted">Nothing waiting.</p>`}
+    <h2 style="margin-top:24px">Review-tier links (${q.links.length})</h2>
+    ${q.links.length ? q.links.map((l, i) => item("l", i, `
+      <div class="rowflex"><div><b>${esc(l.a)} ↔ ${esc(l.b)}</b> <span class="muted">in ${esc(l.cluster || "—")}</span></div><span>${tierTag(l.tier)} <b>${l.score.toFixed(2)}</b></span></div>
+      ${evList(l.evidence)}<div class="qitem" style="margin-top:8px">${box(l.fir_a)}${box(l.fir_b)}</div>`, l.a, l.b)).join("") : `<p class="muted">Nothing waiting.</p>`}`;
+  app.querySelectorAll("button[data-k]").forEach((b) => b.addEventListener("click", () => {
+    const reason = $("#r-" + b.dataset.k + "-" + b.dataset.i).value.trim();
+    decide({ entity_type: b.dataset.k === "s" ? "suggestion" : "link", a: b.dataset.a, b: b.dataset.b, decision: b.dataset.d, reason }, b);
+  }));
+};
+
+views.offenders = async () => {
+  const rows = await api("/api/offenders?limit=500");
+  const kinds = [...new Set(rows.map((r) => r.kind))];
+  const render = (k, t) => {
+    const f = rows.filter((r) => (!k || r.kind === k) && (!t || r.value.toLowerCase().includes(t)));
+    $("#off-body").innerHTML = f.map((o) => `<tr><td>${esc(o.kind)}</td><td class="mono">${esc(o.value)}</td>
+      <td><a href="#/clusters/${encodeURIComponent(o.cluster_key)}">${esc(o.cluster)}</a></td><td class="num">${o.fir_count}</td>
+      <td>${o.districts.map((d) => `<span class="tag">${esc(d)}</span>`).join("")}</td><td>${esc(o.last_seen)}</td><td class="num">${inr(o.loss_inr)}</td>
+      <td>${o.firs.map(firLink).join(" ")}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">No matches.</td></tr>`;
+  };
+  app.innerHTML = `<h1>Repeat-offender signals</h1>
+    <p class="sub">Identifiers seen in two or more FIRs of the same gang, ranked by FIR count, districts spanned and recency.</p>
+    <div class="filters"><select id="kind"><option value="">All kinds</option>${kinds.map((k) => `<option>${esc(k)}</option>`).join("")}</select>
+      <input type="search" id="otext" placeholder="Filter by value"></div>
+    <div class="card scroll"><table><thead><tr><th>Kind</th><th>Value</th><th>Gang</th><th class="num">FIRs</th><th>Districts</th><th>Last seen</th><th class="num">Loss</th><th>FIRs</th></tr></thead><tbody id="off-body"></tbody></table></div>`;
+  const go = () => render($("#kind").value, $("#otext").value.trim().toLowerCase());
+  $("#kind").onchange = go; $("#otext").oninput = go; go();
+};
+
+views.stations = async () => {
+  const st = await api("/api/stations");
+  app.innerHTML = `<h1>Police stations</h1>
+    <p class="sub">Monthly FIR counts with Poisson spike detection (marked points). Summaries use only figures the engine computed — LLM-written summaries are rejected if they contain any other number.</p>
+    <div class="card scroll"><table><tr><th>Station</th><th class="num">FIRs</th><th>Trend</th><th>Top crime</th><th class="num">Loss</th><th class="num">In gangs</th><th>Summary</th></tr>
+    ${st.map((s) => { const [top, n] = Object.entries(s.mix)[0];
+      return `<tr><td><b>${esc(s.station)}</b><div class="muted">${esc(s.district)}</div></td><td class="num">${s.total}</td><td>${spark(s.series, s.months, s.spikes)}</td>
+      <td>${ct(top)} <span class="muted">(${n})</span></td><td class="num">${inr(s.loss_inr)}</td><td class="num">${s.clustered_firs}</td>
+      <td style="max-width:420px">${esc(s.summary)} <span class="tag ${s.summary_source === "template" ? "" : "bob"}">${s.summary_source === "template" ? "template" : esc(s.summary_source)}</span></td></tr>`; }).join("")}
+    </table></div>`;
+};
+
+views.firs = async (id) => {
+  if (id) return firDetail(id);
+  const o = await api("/api/overview");
+  const p = new URLSearchParams(pref("fir.search") || "");
+  app.innerHTML = `<h1>FIRs</h1>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search narrative, FIR id, phone or UPI" value="${esc(p.get("q") || "")}">
+      <select id="district"><option value="">All districts</option>${o.districts.map((d) => `<option ${p.get("district") === d ? "selected" : ""}>${esc(d)}</option>`).join("")}</select>
+      <select id="crime"><option value="">All crime types</option>${o.crime_types.map((c) => `<option value="${esc(c)}" ${p.get("crime_type") === c ? "selected" : ""}>${ct(c)}</option>`).join("")}</select>
+      <select id="cl"><option value="">Clustered or not</option><option value="any" ${p.get("cluster") === "any" ? "selected" : ""}>In a gang</option><option value="none" ${p.get("cluster") === "none" ? "selected" : ""}>Not in a gang</option></select>
+      <input type="date" id="from" value="${esc(p.get("date_from") || "")}" title="From"><input type="date" id="to" value="${esc(p.get("date_to") || "")}" title="To">
+    </div>
+    <div id="res"></div>`;
+  const run = async () => {
+    const qs = new URLSearchParams();
+    const set = (k, v) => v && qs.set(k, v);
+    set("q", $("#q").value.trim()); set("district", $("#district").value); set("crime_type", $("#crime").value);
+    set("cluster", $("#cl").value); set("date_from", $("#from").value); set("date_to", $("#to").value);
+    pref("fir.search", qs.toString());
+    qs.set("limit", "200");
+    const r = await api("/api/firs?" + qs);
+    $("#res").innerHTML = `<p class="muted">${r.total} FIR(s)${r.total > r.items.length ? `, showing ${r.items.length}` : ""}</p>
+      <div class="card scroll"><table><tr><th>FIR</th><th>Date</th><th>Station</th><th>Crime</th><th>Gang</th><th class="num">Loss</th><th>Narrative</th></tr>
+      ${r.items.map((f) => `<tr class="click" data-href="#/firs/${encodeURIComponent(f.id)}"><td class="mono">${esc(f.id)}</td><td>${esc(f.date)}</td><td>${esc(f.station)}<div class="muted">${esc(f.district)}</div></td>
+        <td>${ct(f.crime_type)}${isLLM(f.extraction_stage) ? ' <span class="tag bob">LLM</span>' : ""}</td><td>${f.cluster ? `<b>${f.cluster}</b>` : '<span class="muted">—</span>'}</td><td class="num">${inr(f.loss)}</td>
+        <td class="muted" style="max-width:420px">${esc(f.snippet)}…</td></tr>`).join("")}</table></div>`;
+  };
+  let t; app.querySelectorAll(".filters input, .filters select").forEach((el) => el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 200); }));
+  run();
+};
+
+async function firDetail(id) {
+  const f = await api("/api/firs/" + encodeURIComponent(id));
+  const ids = f.identifiers;
+  const accused = f.accused.filter((a) => a.name);
+  app.innerHTML = `<p><a href="#/firs">← all FIRs</a></p>
+    <div class="rowflex"><div><h1 class="mono" style="font-size:20px">${esc(f.id)}</h1>
+      <p class="sub">${ct(f.crime_type)}${f.ct_conf != null ? ` (confidence ${f.ct_conf})` : ""} · ${esc(f.station)}, ${esc(f.district)} · occurred ${esc(f.occurred.replace("T", " "))} · reported after ${f.delay_h} h</p></div>
+      <div>${f.cluster ? `<a class="tag strong" href="#/clusters/${encodeURIComponent(f.cluster_key)}">Gang ${esc(f.cluster)}</a>` : '<span class="tag">Not in a gang</span>'}
+        <span class="tag ${isLLM(f.extraction_stage) ? "bob" : ""}">${isLLM(f.extraction_stage) ? "Extracted by " + esc(f.extraction_stage) : "Rule baseline"}</span></div></div>
+    <div class="grid two">
+      <div class="card"><h2>Narrative</h2><div class="narr">${highlight(f.narrative, f.evidence)}</div>
+        <div class="legend"><span><span class="sw" style="background:var(--hl-id)"></span>identifier found by rules</span><span><span class="sw" style="background:var(--hl-quote)"></span>quote cited by the LLM</span></div>
+        ${Object.keys(f.mo_slots).length ? `<h3>MO slots (LLM)</h3><table>${Object.entries(f.mo_slots).map(([k, v]) => `<tr><td class="muted">${esc(k.replace(/_/g, " "))}</td><td>${esc(v.value)}</td></tr>`).join("")}</table>` : ""}
+      </div>
+      <div class="card"><h2>Facts</h2><dl class="kv">
+        <dt>Sections</dt><dd>${f.sections.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</dd>
+        <dt>Victim</dt><dd>${esc(f.victim.name)} · ${esc(f.victim.gender)} ${f.victim.age ?? ""} · ${esc(f.victim.occupation)}<div class="muted">${esc(f.victim.area)}</div></dd>
+        <dt>Accused</dt><dd>${accused.length ? accused.map((a) => `${esc(a.name)}${a.alias ? ` urf ${esc(a.alias)}` : ""}${a.father ? `, s/o ${esc(a.father)}` : ""} <span class="muted">(${esc(a.status)})</span>`).join("<br>") : '<span class="muted">Unknown</span>'}</dd>
+        <dt>Property</dt><dd>${esc(f.property.type)} · ${inr(f.property.value_inr)}</dd>
+        <dt>Phones</dt><dd class="mono">${ids.phones.join(", ") || "—"}</dd>
+        <dt>UPI IDs</dt><dd class="mono">${ids.upis.join(", ") || "—"}</dd>
+        <dt>Vehicles</dt><dd class="mono">${[...ids.vehicle_regs, ...ids.vehicle_last4.map((v) => "…" + v)].join(", ") || "—"}${ids.vehicle_desc ? ` <span class="muted">${esc(ids.vehicle_desc)}</span>` : ""}</dd>
+        <dt>Language</dt><dd>${esc(f.language)}</dd>
+        <dt>Officer</dt><dd>${esc(f.investigating_officer || "—")}</dd>
+        <dt>Status</dt><dd>${esc(f.status.replace(/_/g, " "))}</dd></dl>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Linked FIRs (${f.links.length})</h2>
+      ${f.links.length ? `<table><tr><th>FIR</th><th class="num">Score</th><th>Tier</th><th>Evidence</th></tr>${f.links.map((l) => { const o = l.a === f.id ? l.b : l.a;
+        return `<tr><td>${firLink(o)}</td><td class="num">${l.score.toFixed(2)}</td><td>${tierTag(l.tier)}</td><td>${evList(l.evidence)}</td></tr>`; }).join("")}</table>` : `<p class="muted">No other FIR shares hard evidence with this one.</p>`}
+      ${f.suggested_for.length ? `<p>Suggested for gang ${f.suggested_for.map((s) => `<a href="#/clusters/${encodeURIComponent(s.cluster_key)}">${esc(s.cluster)}</a> (MO ${s.mo_sim})`).join(", ")} — waiting in the <a href="#/review">review queue</a>.</p>` : ""}
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Extraction history</h2><table><tr><th>#</th><th>Stage</th><th>By</th><th>Result</th><th>When</th></tr>
+      ${f.extraction_history.map((e) => `<tr><td>${e.version}</td><td>${esc(e.stage)}</td><td>${esc(e.produced_by)}</td><td>${e.accepted ? '<span class="tag ok">accepted</span>' : `<span class="tag bad">rejected</span><div class="muted" style="font-size:12px">${e.reasons_json.map(esc).join("<br>")}</div>`}</td><td class="muted">${esc(new Date(e.created_at).toLocaleString())}</td></tr>`).join("")}
+    </table></div>`;
+}
+
+views.activity = async () => {
+  const a = await api("/api/activity");
+  app.innerHTML = `<h1>Activity</h1><p class="sub">Every write is audit-logged. Results are versioned and never edited in place.</p>
+    <div class="grid two">
+      <div class="card"><h2>Engine runs</h2><div class="scroll"><table><tr><th>Run</th><th>When</th><th class="num">Gangs</th><th class="num">Links</th><th>Extractions</th><th class="num">Decisions</th></tr>
+        ${a.runs.map((r) => `<tr><td>v${r.version}</td><td class="muted">${esc(new Date(r.created_at).toLocaleString())}</td><td class="num">${r.clusters}</td><td class="num">${r.links.total}</td><td>${Object.entries(r.extraction_stages).map(([k, v]) => `<span class="tag">${esc(k)} ${v}</span>`).join("")}</td><td class="num">${r.decisions_applied}</td></tr>`).join("")}</table></div></div>
+      <div class="card"><h2>Investigator decisions</h2>${a.decisions.length ? `<table><tr><th>What</th><th>Decision</th><th>By</th><th>Reason</th></tr>
+        ${a.decisions.map((d) => `<tr><td>${esc(d.entity_type)}<div class="mono" style="font-size:11.5px">${esc(d.entity_id)}</div></td><td><span class="tag ${d.decision === "confirmed" ? "ok" : "bad"}">${esc(d.decision)}</span></td><td>${esc(d.analyst)}</td><td class="muted">${esc(d.reason)}</td></tr>`).join("")}</table>` : '<p class="muted">No decisions yet.</p>'}</div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Audit log (latest 50)</h2><div class="scroll"><table><tr><th>When</th><th>Action</th><th>Target</th><th>OK</th><th>Actor</th><th>Details</th></tr>
+      ${a.audit.map((r) => `<tr><td class="muted">${esc(new Date(r.created_at).toLocaleString())}</td><td>${esc(r.action)}</td><td class="mono">${esc(r.target)}</td><td>${r.ok ? "✓" : '<span class="err">✗</span>'}</td><td>${esc(r.actor)}</td><td class="muted mono" style="font-size:11.5px;max-width:380px;word-break:break-word">${esc(r.details ? JSON.stringify(r.details).slice(0, 220) : "")}</td></tr>`).join("")}
+    </table></div></div>`;
+};
+
+// ---------------------------------------------------------------- router
+document.addEventListener("click", (e) => {
+  const row = e.target.closest("[data-href]");
+  if (row && !e.target.closest("a, button, input")) location.hash = row.dataset.href;
+});
+
+async function refreshBadge() {
+  try {
+    const q = await api("/api/review");
+    const n = q.links.length + q.suggestions.length, b = $("#review-count");
+    b.textContent = n; b.hidden = n === 0;
+  } catch { /* ignore */ }
+}
+
+async function route() {
+  const [, name = "overview", arg] = location.hash.split("/").map(decodeURIComponent);
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === name));
+  const view = views[name] || views.overview;
+  try {
+    await view(arg);
+  } catch (e) {
+    app.innerHTML = `<div class="card"><h2 class="err">Could not load this page</h2><p>${esc(e.message)}</p>
+      <p class="muted">If the store is empty, run <code>python -m src.pipeline</code> first.</p></div>`;
+  }
+  refreshBadge();
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();

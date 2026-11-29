@@ -1,10 +1,11 @@
 {
   "mcpServers": {
     "fir-intel": {
-      "command": "C:\\Users\\bhard\\OneDrive\\Desktop\\IBM_HACKATHON\\fir-intel\\.venv\\Scripts\\python.exe",
-      "args": ["mcp_server/server.py"],
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "src.mcp_server.server"],
+      "cwd": "${workspaceFolder}",
       "env": {
-        "FIR_INTEL_DB": "${workspaceFolder}/fir-intel/fir_intel.db"
+        "FIR_INTEL_DB": "${workspaceFolder}/fir_intel.db"
       }
     }
   }

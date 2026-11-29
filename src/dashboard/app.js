@@ -178,6 +178,12 @@ views.overview = async () => {
       <div class="card kpi"><div class="l">Awaiting investigator</div><div class="v">${o.suggestions}</div><div class="s"><a href="#/review">open review queue →</a></div></div>
       <div class="card kpi"><div class="l">LLM extractions</div><div class="v">${o.status_counts.extracted || 0}<span class="muted" style="font-size:16px"> / ${o.n_firs}</span></div><div class="s">${o.status_counts.awaiting_extraction || 0} still on rule baseline</div></div>
     </div>
+    ${o.top_review.length ? `<div class="card" style="margin-bottom:16px"><div class="rowflex"><h2>Top ${o.top_review.length} to review</h2><a href="#/review">full queue (${o.suggestions + o.link_counts.review}) →</a></div>
+      <div class="scroll"><table><tr><th class="num">Priority</th><th>Item</th><th class="num">Model</th><th>Why it ranks high</th></tr>
+      ${o.top_review.map((t) => `<tr class="click" data-href="#/review"><td class="num">${prioTag(t.priority)}</td>
+        <td>${t.type === "suggestion" ? `Add ${firLink(t.fir)} to <b>${esc(t.cluster)}</b>` : `${firLink(t.a)} ↔ ${firLink(t.b)} <span class="muted">in ${esc(t.cluster || "—")}</span>`}</td>
+        <td class="num">${pct(t.ml_prob)}</td><td>${t.priority_why.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</td></tr>`).join("")}
+      </table></div></div>` : ""}
     <div class="grid two">
       <div class="card"><h2>FIRs registered per month</h2>${lineChart(o.months, monthly)}</div>
       <div class="card"><h2>Crime mix</h2>${hbars(Object.entries(o.crime_counts), { label: ct, fmt: (v) => v + " FIRs" })}</div>
@@ -245,14 +251,14 @@ async function clusterDetail(key) {
       <div class="card"><h2>Offender signatures</h2>
         ${c.signatures.length ? `<table><tr><th>Kind</th><th>Value</th><th class="num">FIRs</th></tr>${c.signatures.map((s) => `<tr><td>${esc(s.kind)}</td><td class="mono">${esc(s.value)}</td><td class="num">${s.fir_count}</td></tr>`).join("")}</table>` : `<p class="muted">No identifier repeats inside this gang.</p>`}
         <h3>Suggested additions (review only)</h3>
-        ${c.suggested.length ? c.suggested.map((s) => `<div class="firbox" style="margin-bottom:8px">${firLink(s.fir)} <span class="muted">MO similarity ${s.mo_sim} to ${esc(s.closest)}</span>
+        ${c.suggested.length ? c.suggested.map((s) => `<div class="firbox" style="margin-bottom:8px">${firLink(s.fir)} <span class="muted">MO similarity ${s.mo_sim} to ${esc(s.closest)}</span>${s.ml_prob != null ? ` <span class="tag">model: ${pct(s.ml_prob)} same gang</span>` : ""}
           <div class="muted" style="font-size:12.5px">${s.reasons.map(esc).join(" · ")}</div>
           <div class="actions"><button class="confirm" data-sugg="${esc(s.fir)}" data-d="confirmed">Confirm</button><button class="reject" data-sugg="${esc(s.fir)}" data-d="rejected">Reject</button></div></div>`).join("") : `<p class="muted">None.</p>`}
       </div>
     </div>
     <div class="card" style="margin-top:16px"><h2>Evidence for every link</h2><div class="scroll"><table>
-      <tr><th>FIR A</th><th>FIR B</th><th class="num">Score</th><th>Tier</th><th>Evidence</th><th></th></tr>
-      ${c.edges.sort((a, b) => b.score - a.score).map((e) => `<tr><td>${firLink(e.a)}</td><td>${firLink(e.b)}</td><td class="num">${e.score.toFixed(2)}</td><td>${tierTag(e.tier)}</td><td>${evList(e.evidence)}</td>
+      <tr><th>FIR A</th><th>FIR B</th><th class="num">Score</th><th>Tier</th><th class="num" title="Trained link model: probability the two FIRs are the same gang">Model</th><th>Evidence</th><th></th></tr>
+      ${c.edges.sort((a, b) => b.score - a.score).map((e) => `<tr><td>${firLink(e.a)}</td><td>${firLink(e.b)}</td><td class="num">${e.score.toFixed(2)}</td><td>${tierTag(e.tier)}</td><td class="num" ${e.ml_why && e.ml_why.length ? `data-tip="${esc(e.ml_why.map((w) => esc(w.label)).join("<br>"))}"` : ""}>${pct(e.ml_prob)}</td><td>${evList(e.evidence)}</td>
         <td>${e.tier === "review" && !e.evidence.some((v) => v.feature === "analyst_confirmed") ? `<button class="ghost" data-link="${esc(e.a)}|${esc(e.b)}" data-d="confirmed">Confirm</button> <button class="reject" data-link="${esc(e.a)}|${esc(e.b)}" data-d="rejected">Reject</button>` : ""}</td></tr>`).join("")}
     </table></div></div>
     <div class="card" style="margin-top:16px"><h2>Victims</h2><div class="scroll"><table>
@@ -268,24 +274,46 @@ async function clusterDetail(key) {
   }));
 }
 
+const pct = (p) => p == null ? "—" : p > 0.99 ? ">99%" : p < 0.01 ? "<1%" : `${Math.round(p * 100)}%`;
+const prioTag = (p) => `<span class="prio ${p >= 75 ? "hi" : p >= 55 ? "mid" : "lo"}" title="Priority score 0-100">${p}</span>`;
+const mlLine = (it) => it.ml_prob == null ? "" :
+  `<p class="ml-line"><b>Model: ${pct(it.ml_prob)} likely the same gang</b>${it.ml_why && it.ml_why.length ? ` <span class="muted">because ${it.ml_why.map((w) => esc(w.label) + (w.effect < 0 ? " (−)" : "")).join(", ")}</span>` : ""}</p>`;
+
 views.review = async () => {
   const q = await api("/api/review");
-  const item = (kind, i, body, a, b) => `<div class="card" style="margin-bottom:12px">${body}
-    <div class="actions"><input placeholder="Reason (recorded with your decision)" id="r-${kind}-${i}">
-      <button class="confirm" data-k="${kind}" data-i="${i}" data-a="${esc(a)}" data-b="${esc(b)}" data-d="confirmed">Confirm</button>
-      <button class="reject" data-k="${kind}" data-i="${i}" data-a="${esc(a)}" data-b="${esc(b)}" data-d="rejected">Reject</button></div></div>`;
+  const show = pref("fir.reviewFilter") || "all";
+  const items = q.items.filter((it) => show === "all" || it.type === show);
   const box = (f) => `<div class="firbox">${firLink(f.id)} <span class="muted">${esc(f.station)}, ${esc(f.district)} · ${esc(f.date)}</span><div style="margin-top:4px">${esc(f.snippet)}…</div></div>`;
+  const body = (it) => it.type === "suggestion" ? `
+      <div class="rowflex"><div>${prioTag(it.priority)} <b>Add ${esc(it.fir)} to <a href="#/clusters/${encodeURIComponent(it.cluster_key)}">${it.cluster}</a></b> <span class="muted">· suggested member · ${ct(it.crime_type)} gang of ${it.cluster_size}</span></div><span class="tag">MO similarity ${it.mo_sim}</span></div>
+      <p class="why">${it.priority_why.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</p>
+      ${mlLine(it)}
+      <p class="muted" style="margin:6px 0">${it.reasons.map(esc).join(" · ")}. No shared phone, UPI, vehicle or accused, so this is not linked automatically.</p>
+      <div class="qitem">${box(it.fir_brief)}${box(it.closest_brief)}</div>` : `
+      <div class="rowflex"><div>${prioTag(it.priority)} <b>${esc(it.a)} ↔ ${esc(it.b)}</b> <span class="muted">· uncertain link in ${esc(it.cluster || "—")}</span></div><span>${tierTag(it.tier)} <b>${it.score.toFixed(2)}</b></span></div>
+      <p class="why">${it.priority_why.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</p>
+      ${mlLine(it)}
+      ${evList(it.evidence)}<div class="qitem" style="margin-top:8px">${box(it.fir_a)}${box(it.fir_b)}</div>`;
+  const count = (k) => q.items.filter((it) => k === "all" || it.type === k).length;
+  const w = q.priority_weights;
   app.innerHTML = `<h1>Review queue</h1>
-    <p class="sub">Uncertain links and MO-based suggestions wait here for a person to decide. Decisions are signed, never overwrite earlier ones, and are applied by re-running the engine. ${q.decided} decision(s) recorded so far.</p>
-    <h2>Suggested cluster additions (${q.suggestions.length})</h2>
-    ${q.suggestions.length ? q.suggestions.map((s, i) => item("s", i, `
-      <div class="rowflex"><div><b>Add ${esc(s.fir)} to <a href="#/clusters/${encodeURIComponent(s.cluster_key)}">${s.cluster}</a></b> <span class="muted">· ${ct(s.crime_type)} gang of ${s.cluster_size}</span></div><span class="tag">MO similarity ${s.mo_sim}</span></div>
-      <p class="muted" style="margin:6px 0">${s.reasons.map(esc).join(" · ")}. No shared phone, UPI, vehicle or accused, so this is not linked automatically.</p>
-      <div class="qitem">${box(s.fir_brief)}${box(s.closest_brief)}</div>`, s.cluster_key, s.fir)).join("") : `<p class="muted">Nothing waiting.</p>`}
-    <h2 style="margin-top:24px">Review-tier links (${q.links.length})</h2>
-    ${q.links.length ? q.links.map((l, i) => item("l", i, `
-      <div class="rowflex"><div><b>${esc(l.a)} ↔ ${esc(l.b)}</b> <span class="muted">in ${esc(l.cluster || "—")}</span></div><span>${tierTag(l.tier)} <b>${l.score.toFixed(2)}</b></span></div>
-      ${evList(l.evidence)}<div class="qitem" style="margin-top:8px">${box(l.fir_a)}${box(l.fir_b)}</div>`, l.a, l.b)).join("") : `<p class="muted">Nothing waiting.</p>`}`;
+    <p class="sub">Uncertain links and wording-based suggestions, most important first. Decisions are signed, never overwrite earlier ones, and are applied by re-running the engine. ${q.decided} decision(s) recorded so far.</p>
+    <details class="card" style="margin-bottom:16px"><summary><b>How items are ranked</b></summary>
+      <p style="margin-bottom:0">Priority (0–100) = ${w.likelihood}% <b>model likelihood</b> that the pair is the same gang
+      + ${w.money}% <b>money involved</b> + ${w.gang_size}% <b>gang size</b> + ${w.spread}% <b>districts spanned</b> + ${w.recency}% <b>recency</b>.
+      ${q.model ? `The likelihood comes from a logistic-regression model trained on the development set (held-out AUC ${q.model.heldout.auc_model} vs ${q.model.heldout.auc_handset} for the hand-set scores).` : "No trained model found, so likelihood counts as 50%."}</p></details>
+    <div class="filters" role="group" aria-label="Show">
+      ${[["all", "All"], ["suggestion", "Suggested members"], ["link", "Uncertain links"]].map(([k, l]) =>
+        `<button class="${show === k ? "" : "ghost"}" data-filter="${k}" aria-pressed="${show === k}">${l} (${count(k)})</button>`).join("")}
+    </div>
+    ${items.length ? items.map((it, i) => {
+      const k = it.type === "suggestion" ? "s" : "l", a = it.type === "suggestion" ? it.cluster_key : it.a, b = it.type === "suggestion" ? it.fir : it.b;
+      return `<div class="card" style="margin-bottom:12px">${body(it)}
+        <div class="actions"><input placeholder="Reason (recorded with your decision)" id="r-${k}-${i}">
+          <button class="confirm" data-k="${k}" data-i="${i}" data-a="${esc(a)}" data-b="${esc(b)}" data-d="confirmed">Confirm</button>
+          <button class="reject" data-k="${k}" data-i="${i}" data-a="${esc(a)}" data-b="${esc(b)}" data-d="rejected">Reject</button></div></div>`;
+    }).join("") : `<p class="muted">Nothing waiting.</p>`}`;
+  app.querySelectorAll("button[data-filter]").forEach((b) => b.addEventListener("click", () => { pref("fir.reviewFilter", b.dataset.filter); views.review(); }));
   app.querySelectorAll("button[data-k]").forEach((b) => b.addEventListener("click", () => {
     const reason = $("#r-" + b.dataset.k + "-" + b.dataset.i).value.trim();
     decide({ entity_type: b.dataset.k === "s" ? "suggestion" : "link", a: b.dataset.a, b: b.dataset.b, decision: b.dataset.d, reason }, b);
@@ -360,7 +388,7 @@ async function firDetail(id) {
   const accused = f.accused.filter((a) => a.name);
   app.innerHTML = `<p><a href="#/firs">← all FIRs</a></p>
     <div class="rowflex"><div><h1 class="mono" style="font-size:20px">${esc(f.id)}</h1>
-      <p class="sub">${ct(f.crime_type)}${f.ct_conf != null ? ` (confidence ${f.ct_conf})` : ""} · ${esc(f.station)}, ${esc(f.district)} · occurred ${esc(f.occurred.replace("T", " "))} · reported after ${f.delay_h} h</p></div>
+      <p class="sub">${ct(f.crime_type)}${f.ct_conf != null ? ` (${{ml_classifier: "trained classifier", llm: "LLM", rules: "keyword rules"}[f.ct_source] || "confidence"} ${f.ct_conf})` : ""} · ${esc(f.station)}, ${esc(f.district)} · occurred ${esc(f.occurred.replace("T", " "))} · reported after ${f.delay_h} h</p></div>
       <div>${f.cluster ? `<a class="tag strong" href="#/clusters/${encodeURIComponent(f.cluster_key)}">Gang ${esc(f.cluster)}</a>` : '<span class="tag">Not in a gang</span>'}
         <span class="tag ${isLLM(f.extraction_stage) ? "llm" : ""}">${isLLM(f.extraction_stage) ? "Extracted by " + esc(f.extraction_stage) : "Rule baseline"}</span></div></div>
     <div class="grid two">
@@ -438,7 +466,7 @@ function jobPanel(j) {
 }
 
 views.model = async () => {
-  const [s, hist, ref] = await Promise.all([api("/api/system"), api("/api/jobs"), api("/api/form-reference")]);
+  const [s, hist, ref, mdl] = await Promise.all([api("/api/system"), api("/api/jobs"), api("/api/form-reference"), api("/api/models")]);
   const o = s.ollama, j = s.job, running = jobRunning(j);
   const models = o.models || [];
   const districts = Object.keys(ref.districts);
@@ -478,6 +506,7 @@ views.model = async () => {
       </div>
     </div>
     <div class="card" style="margin-top:16px"><h2>${running ? "Running job" : "Latest job"}</h2><div id="job-panel">${jobPanel(j)}</div></div>
+    ${modelsCard(mdl)}
     ${hist.length > 1 ? `<div class="card" style="margin-top:16px"><h2>Jobs since the server started</h2><div class="scroll"><table>
       <tr><th>Started</th><th>Job</th><th>Model</th><th>Status</th><th class="num">Done</th><th class="num">Accepted</th><th class="num">Time</th></tr>
       ${hist.map((h) => `<tr><td class="muted">${esc(new Date(h.started_at).toLocaleTimeString())}</td><td>${h.kind}</td><td>${esc(h.params.model)}</td><td>${esc(h.status)}</td>
@@ -514,6 +543,56 @@ views.model = async () => {
     pollTimer = setTimeout(tick, 1500);
   }
 };
+
+function weightsChart(weights) {
+  const ws = weights.filter((w) => Math.abs(w.coef) >= 0.005);
+  const max = Math.max(...ws.map((w) => Math.abs(w.coef)), 0.01);
+  const rowH = 24, W = 560, LW = 230, mid = LW + (W - LW) / 2, half = (W - LW) / 2 - 44, H = ws.length * rowH + 8;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Learned weights of the link model">
+    <line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="var(--grid)"/>
+    ${ws.map((w, i) => {
+      const len = Math.max(2, (half * Math.abs(w.coef)) / max), y = i * rowH + 6, pos = w.coef > 0;
+      const x = pos ? mid : mid - len;
+      return `<g data-tip="<b>${esc(w.label)}</b><br>weight ${w.coef > 0 ? "+" : ""}${w.coef.toFixed(2)} (${pos ? "raises" : "lowers"} the probability)">
+        <text x="${LW - 8}" y="${y + 12}" text-anchor="end">${esc(w.label)}</text>
+        <rect x="${x}" y="${y}" width="${len}" height="14" rx="4" fill="${pos ? "var(--series)" : "var(--warn)"}"/>
+        <text x="${pos ? mid + len + 6 : mid - len - 6}" y="${y + 12}" text-anchor="${pos ? "start" : "end"}">${w.coef > 0 ? "+" : "−"}${Math.abs(w.coef).toFixed(2)}</text>
+        <rect x="0" y="${y - 4}" width="${W}" height="${rowH}" fill="transparent"/></g>`;
+    }).join("")}
+  </svg>`;
+}
+
+function modelsCard(m) {
+  const lm = m.link_model, cc = m.crime_classifier;
+  if (!lm.active && !cc.metrics) return `<div class="card" style="margin-top:16px"><h2>Trained models</h2><p class="muted">No trained models yet. Run <code>python -m src.eval.train_models</code>.</p></div>`;
+  const a = lm.metrics && lm.metrics.heldout_all_pairs, nh = lm.metrics && lm.metrics.heldout_no_hard_evidence_pairs;
+  const p10 = nh ? Object.keys(nh).find((k) => k.startsWith("precision_top") && k.endsWith("_model")) : null;
+  const cm = cc.metrics;
+  return `<div class="card" style="margin-top:16px"><h2>Trained models</h2>
+    <p class="muted" style="margin-top:0">Both are trained on the development set only and tested once on the held-out set they never saw. Retrain with <code>python -m src.eval.train_models</code>.</p>
+    <div class="grid two">
+      <div><h3>Link model: logistic regression</h3>
+        <p style="font-size:13px;margin-top:0">Estimates how likely two FIRs are the same gang, from ${lm.weights.length} pair features. It <b>ranks and explains</b> review items; it never creates a link on its own. Trained on ${lm.metrics.dev_pairs} pairs (${lm.metrics.dev_positive} same-gang).</p>
+        <table><tr><th>Held-out test (${lm.metrics.heldout_pairs} pairs)</th><th class="num">Trained model</th><th class="num">Hand-set weights</th></tr>
+          <tr><td>Ranking quality (AUC)</td><td class="num"><b>${a.auc_model}</b></td><td class="num">${a.auc_handset}</td></tr>
+          <tr><td>Average precision</td><td class="num"><b>${a.ap_model}</b></td><td class="num">${a.ap_handset}</td></tr>
+          ${nh ? `<tr><td>Pairs with no hard evidence: AUC</td><td class="num"><b>${nh.auc_model}</b></td><td class="num">${nh.auc_mo_similarity} <span class="muted">(MO only)</span></td></tr>
+          <tr><td>…correct in the top ${p10.match(/\d+/)[0]}</td><td class="num"><b>${pct(nh[p10])}</b></td><td class="num">${pct(nh[p10.replace("_model", "_mo_similarity")])}</td></tr>` : ""}
+        </table>
+        <h3>What it learned</h3>${weightsChart(lm.weights)}
+        <p class="legend" style="margin-top:4px"><span><span class="sw" style="background:var(--series)"></span>raises the probability</span><span><span class="sw" style="background:var(--warn)"></span>lowers it</span><span>features scaled; 0 = no examples in training data</span></p>
+      </div>
+      <div><h3>Crime classifier: TF-IDF + logistic regression</h3>
+        <p style="font-size:13px;margin-top:0">Reads sections, property and narrative (character n-grams, so it copes with Hinglish and spelling). ${cc.active ? "In use for every FIR the LLM has not read." : "Not in use (keyword rules active)."}</p>
+        ${cm ? `<table><tr><th>Held-out crime type (${cm.n} FIRs)</th><th class="num">Accuracy</th></tr>
+          <tr><td><b>Trained classifier</b></td><td class="num"><b>${pct(cm.heldout_accuracy_classifier)}</b></td></tr>
+          <tr><td>Same model, narrative only</td><td class="num">${pct(cm.heldout_accuracy_narrative_only)}</td></tr>
+          <tr><td>Keyword rules</td><td class="num">${pct(cm.heldout_accuracy_rules)}</td></tr>
+          ${Object.entries(cm.by_language).map(([k, v]) => `<tr><td class="muted">${esc(k)} (${v.n} FIRs): classifier vs rules</td><td class="num">${pct(v.classifier)} vs ${pct(v.rules)}</td></tr>`).join("")}
+        </table>` : ""}
+      </div>
+    </div></div>`;
+}
 
 // ---------------------------------------------------------------- add FIRs page
 views.add = async () => {

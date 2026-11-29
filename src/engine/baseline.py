@@ -1,4 +1,4 @@
-"""engine/baseline.py — rule-based crime-type classifier.
+"""engine/baseline.py — baseline crime-type classification (trained classifier, or keyword rules).
 
 This is the fallback for FIRs the LLM has not (successfully) read. It is used for
 testing and the initial baseline seed run. Logic is intentionally kept
@@ -55,3 +55,32 @@ def classify(fir: dict) -> tuple[str, float, bool]:
     confidence = round(n / sum(v.values()), 2)
     conflict = bool(rest) and rest[0][1] == n
     return top, confidence, conflict
+
+
+def classifier_mode() -> str:
+    """'ml' (default): trained classifier if its model file exists, else rules. 'rules': keyword rules only."""
+    import os
+    return os.environ.get("FIR_INTEL_CRIME_CLASSIFIER", "ml").strip().lower()
+
+
+def classify_many(firs: list[dict]) -> list[tuple[str, float, str]]:
+    """Crime type for many FIRs at once -> [(crime_type, confidence, source)].
+
+    source is 'ml_classifier' (TF-IDF + logistic regression, trained by
+    src/eval/train_models.py) or 'rules' (the keyword rules above).
+    """
+    if not firs:
+        return []
+    clf = None
+    if classifier_mode() == "ml":
+        from src.engine.ml import crime_text, load_crime_classifier
+        clf = load_crime_classifier()
+    if clf is None:
+        return [(ct, conf, "rules") for ct, conf, _ in (classify(f) for f in firs)]
+    probs = clf.predict_proba([crime_text(f) for f in firs])
+    classes = list(clf.classes_)
+    out = []
+    for p in probs:
+        i = int(p.argmax())
+        out.append((classes[i], round(float(p[i]), 2), "ml_classifier"))
+    return out

@@ -230,8 +230,81 @@ def review_queue(conn) -> dict:
             sugg.append({**s, "cluster": c["label"], "cluster_key": c["key"], "crime_type": c["crime_type"],
                          "cluster_size": c["size"], "fir_brief": brief(s["fir"]),
                          "closest_brief": brief(s["closest"])})
-    return {"run_version": snap["version"], "links": links, "suggestions": sugg,
-            "decided": len(dec), "pending_rerun": _decisions_since_run(conn, snap)}
+
+    # ---- priority: what should an investigator look at first?
+    gangs = {c["key"]: c for c in snap["clusters"]}
+    gang_of = {f: c["key"] for c in snap["clusters"] for f in c["firs"]}
+    ctx = _priority_context(snap)
+    for l in links:
+        g = gangs.get(gang_of.get(l["a"]))
+        l.update(_priority(l.get("ml_prob"), g, [], ctx))
+    for s in sugg:
+        g = gangs[s["cluster_key"]]
+        l_ = idx[s["fir"]]
+        s.update(_priority(s.get("ml_prob"), g, [l_], ctx))
+    links.sort(key=lambda x: -x["priority"])
+    sugg.sort(key=lambda x: -x["priority"])
+    items = sorted([{"type": "link", **l} for l in links] + [{"type": "suggestion", **s} for s in sugg],
+                   key=lambda x: -x["priority"])
+    return {"run_version": snap["version"], "items": items, "links": links, "suggestions": sugg,
+            "decided": len(dec), "pending_rerun": _decisions_since_run(conn, snap),
+            "priority_weights": PRIORITY_WEIGHTS, "model": _model_note()}
+
+
+# What makes a review item urgent. Weights sum to 100; each factor is scaled to 0-1.
+PRIORITY_WEIGHTS = {"likelihood": 35, "money": 20, "gang_size": 15, "spread": 15, "recency": 15}
+
+
+def _priority_context(snap) -> dict:
+    from datetime import date
+    latest = max(date.fromisoformat(f["date"]) for f in snap["firs"])
+    max_loss = max([c["loss_inr"] for c in snap["clusters"]] + [1])
+    return {"latest": latest, "max_loss": max_loss}
+
+
+def _priority(p_ml, gang, extra_firs, ctx) -> dict:
+    """0-100 priority for one review item, with the reasons behind it.
+
+    likelihood  the trained link model's probability that the pair is the same gang
+    money       total loss of the gang (plus the suggested FIR), log-scaled
+    gang_size   FIRs in the gang (10 or more = full)
+    spread      districts the gang spans (3 or more = full)
+    recency     how recent the gang's latest FIR is, relative to the newest FIR
+    """
+    import math
+    from datetime import date
+    loss = (gang["loss_inr"] if gang else 0) + sum(f.get("loss") or 0 for f in extra_firs)
+    size = (gang["size"] if gang else 2) + len(extra_firs)
+    districts = set(gang["districts"] if gang else []) | {f["district"] for f in extra_firs}
+    dates = ([date.fromisoformat(gang["last"])] if gang else []) + [date.fromisoformat(f["date"]) for f in extra_firs]
+    last = max(dates) if dates else ctx["latest"]
+    days_old = (ctx["latest"] - last).days
+    parts = {
+        "likelihood": p_ml if p_ml is not None else 0.5,
+        "money": min(math.log1p(loss) / math.log1p(ctx["max_loss"]), 1.0) if loss else 0.0,
+        "gang_size": min(size / 10, 1.0),
+        "spread": min((len(districts) - 1) / 2, 1.0) if districts else 0.0,
+        "recency": 1 - min(max(days_old, 0) / 365, 1.0),
+    }
+    score = round(sum(PRIORITY_WEIGHTS[k] * v for k, v in parts.items()))
+    text = {
+        "likelihood": (">99%" if parts["likelihood"] > 0.99 else "<1%" if parts["likelihood"] < 0.01
+                       else f"{round(100 * parts['likelihood'])}%") + " likely same gang"
+                      + ("" if p_ml is not None else " (no model)"),
+        "money": f"Rs {loss:,} involved",
+        "gang_size": f"{size} FIRs",
+        "spread": f"{len(districts)} district{'s' if len(districts) != 1 else ''}",
+        "recency": "latest FIR " + ("is the newest" if days_old <= 0 else f"{days_old} days before the newest"),
+    }
+    ranked = sorted(parts, key=lambda k: -PRIORITY_WEIGHTS[k] * parts[k])
+    return {"priority": score, "priority_parts": {k: round(v, 2) for k, v in parts.items()},
+            "priority_why": [text[k] for k in ranked[:3]]}
+
+
+def _model_note() -> dict | None:
+    from src.engine import ml
+    info = ml.model_info()["link_model"]
+    return {"trained_on": info["trained_on"], "heldout": info["metrics"]["heldout_all_pairs"]} if info else None
 
 
 def _decisions_since_run(conn, snap) -> int:
@@ -255,6 +328,10 @@ def overview(conn) -> dict:
         "stations": sorted({(f["district"], f["station"]) for f in snap["firs"]}),
         "crime_types": sorted(snap["crime_counts"]),
         "eval": db.latest_eval(conn),
+        "top_review": [{k: it[k] for k in ("type", "a", "b", "fir", "cluster", "cluster_key", "priority", "priority_why",
+                                           "ml_prob", "score") if k in it}
+                       for it in review_queue(conn)["items"][:5]],
+        "models": _models_summary(),
         "eval_heldout": {"rules": db.latest_eval(conn, "heldout", "rules"),
                          "llm": db.latest_eval(conn, "heldout", "rules+llm*")},
         "pending_rerun": _decisions_since_run(conn, snap),
@@ -432,3 +509,17 @@ def import_firs(conn, records: list, relink: bool = True, actor: str = "analyst"
         if relink:
             out["run_version"] = run_linking(conn, actor=actor)["version"]
     return out
+
+
+def _models_summary() -> dict:
+    from src.engine import ml
+    from src.engine.baseline import classifier_mode
+    info = ml.model_info()
+    lm = info["link_model"]
+    spec = ml.load_link_model().spec if lm else {}
+    return {
+        "crime_classifier": {"active": info["crime_classifier"] and classifier_mode() == "ml",
+                             "metrics": spec.get("crime_classifier_metrics")},
+        "link_model": {"active": bool(lm), "metrics": lm["metrics"] if lm else None,
+                       "weights": lm["weights"] if lm else []},
+    }

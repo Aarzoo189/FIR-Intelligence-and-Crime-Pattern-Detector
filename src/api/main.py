@@ -189,6 +189,11 @@ def cancel_job(job_id: str):
         raise HTTPException(409, detail=str(e))
 
 
+@app.get("/api/models")
+def models():
+    return service._models_summary()
+
+
 @app.get("/api/form-reference")
 def form_reference():
     return service.form_reference()

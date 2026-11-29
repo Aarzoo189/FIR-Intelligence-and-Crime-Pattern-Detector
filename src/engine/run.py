@@ -20,7 +20,7 @@ def _fir_view(f: dict, where: dict) -> dict:
         "id": f["id"], "district": f["district"], "station": f["station"],
         "date": f["occurred"][:10], "occurred": f["occurred"], "reported": f["reported"],
         "delay_h": f["delay_h"], "sections": f["sections"], "place": f["place"],
-        "crime_type": f["crime_type"], "ct_conf": f["ct_conf"], "language": f["language"],
+        "crime_type": f["crime_type"], "ct_conf": f["ct_conf"], "ct_source": f.get("ct_source"), "language": f["language"],
         "accused": f["accused"], "victim": f["victim"],
         "property": f["property"], "loss": f["property"].get("value_inr"),
         "narrative": f["narrative"], "evidence": f["evidence"], "mo_slots": f["mo_slots"],
@@ -29,6 +29,27 @@ def _fir_view(f: dict, where: dict) -> dict:
         "cluster": where.get(f["id"], (None, None))[1],
         "cluster_key": where.get(f["id"], (None, None))[0],
     }
+
+
+def _score_with_link_model(firs, pairs, sim, links, clusters) -> None:
+    """Attach the trained link model's probability (and its top reasons) to every
+    link and suggestion. The model ranks and explains; it never creates a link."""
+    from src.engine import ml
+    model = ml.load_link_model()
+    if model is None:
+        return
+    idx = {f["id"]: f for f in firs}
+
+    def score(a, b):
+        hard = {k: v for k, v in (pairs.get(tuple(sorted((a, b)))) or {}).items() if k in ml.EVIDENCE}
+        x = ml.pair_features(idx[a], idx[b], hard, sim)
+        return round(model.prob(x), 3), model.explain(x)
+
+    for lnk in links:
+        lnk["ml_prob"], lnk["ml_why"] = score(lnk["a"], lnk["b"])
+    for cl in clusters:
+        for s in cl["suggested"]:
+            s["ml_prob"], s["ml_why"] = score(s["fir"], s["closest"])
 
 
 def run_engine(conn, actor: str = ENGINE_VERSION) -> dict:
@@ -48,7 +69,9 @@ def run_engine(conn, actor: str = ENGINE_VERSION) -> dict:
             anchor, _, fid = eid.partition("|")
             rejected_sugg.add((anchor, fid))
 
+    _score_with_link_model(firs, pairs, sim, links, [])        # before clustering: edges copy link data
     clusters = build_clusters(firs, links, sim, rejected_sugg)
+    _score_with_link_model(firs, pairs, sim, [], clusters)     # suggestions exist only after clustering
     offenders = [o for c in clusters for o in signatures(c, idx)]
     offenders.sort(key=lambda o: (-o["fir_count"], -len(o["districts"]), o["last_seen"]))
 
@@ -70,7 +93,7 @@ def run_engine(conn, actor: str = ENGINE_VERSION) -> dict:
             "strength": round(sum(e["score"] for e in c["edges"]) / len(c["edges"]), 2),
             "loss_inr": sum(idx[n]["property"].get("value_inr") or 0 for n in m),
             "firs": m,
-            "edges": [{"a": e["a"], "b": e["b"], "score": e["score"], "tier": e["tier"], "evidence": e["evidence"]}
+            "edges": [{"a": e["a"], "b": e["b"], "score": e["score"], "tier": e["tier"], "evidence": e["evidence"], "ml_prob": e.get("ml_prob"), "ml_why": e.get("ml_why")}
                       for e in c["edges"]],
             "suggested": c["suggested"],
             "victims": [{"fir": n, "name": idx[n]["victim"]["name"], "age": idx[n]["victim"]["age"],

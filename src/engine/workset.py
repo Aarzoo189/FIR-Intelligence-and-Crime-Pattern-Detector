@@ -10,7 +10,7 @@ trusted accepted extraction (the LLM over the rule baseline):
   mo_slots     the LLM's MO slots, for display
   evidence     character spans for highlighting: rule spans + LLM quotes
 """
-from src.engine.baseline import classify
+from src.engine.baseline import classify, classify_many
 from src.engine.link import person_key
 from src.engine.validator import norm
 from src.ingest.normalize import normalize_fir, normalize_person
@@ -45,6 +45,7 @@ def build_workset(conn) -> list[dict]:
         ids = p.get("identifiers") or {}
         f["crime_type"] = p.get("crime_type") or "other"
         f["ct_conf"] = p.get("crime_type_conf")
+        f["ct_source"] = p.get("crime_type_source") or ("llm" if ext["stage"] not in ("rule_baseline", "unseeded_rules") else "rules")
         f["extraction_stage"] = ext["stage"]
         f["extraction_version"] = ext["version"]
         f["mo_slots"] = p.get("mo_slots") or {}
@@ -81,4 +82,11 @@ def build_workset(conn) -> list[dict]:
                 spans.append({"kind": kind, "value": q, "start": sp[0], "end": sp[1]})
         f["evidence"] = spans
         firs.append(f)
+
+    # FIRs still on the baseline get their crime type from the current baseline
+    # classifier (trained model if available), so a newly trained model applies to
+    # existing databases without rewriting stored extractions (Rule 5).
+    base = [f for f in firs if f["extraction_stage"] in ("rule_baseline", "unseeded_rules")]
+    for f, (ct, conf, source) in zip(base, classify_many(base)):
+        f["crime_type"], f["ct_conf"], f["ct_source"] = ct, conf, source
     return firs

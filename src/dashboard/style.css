@@ -170,3 +170,12 @@ legend { color: var(--text-2); font-size: 13px; font-weight: 550; padding: 0 6px
 .checks label { display: flex; gap: 6px; align-items: center; }
 .filters label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--text-2); }
 input[type=file] { max-width: 100%; }
+
+/* priority badges and model notes */
+.prio { display: inline-block; min-width: 34px; padding: 1px 8px; border-radius: 10px; text-align: center; font-weight: 650; font-size: 12.5px; font-variant-numeric: tabular-nums; border: 1px solid var(--border); }
+.prio.hi { background: var(--accent); color: #fff; border-color: var(--accent); }
+.prio.mid { background: var(--accent-soft); color: var(--text); }
+.prio.lo { background: var(--surface-2); color: var(--text-2); }
+.why { margin: 8px 0 0; }
+.ml-line { margin: 6px 0 0; font-size: 13px; }
+details > summary { cursor: pointer; }

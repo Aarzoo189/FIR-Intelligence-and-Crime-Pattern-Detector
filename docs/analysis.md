@@ -48,5 +48,5 @@ prompt, `docs/`, and the `src/` layout. All are now present.
 
 - Recall is limited by design: 30 of 74 gang FIRs share no hard evidence with their gang. They surface as review suggestions (10 of 17 correct), and an investigator's confirmation is what links them.
 - The rule baseline was tuned on this dataset; a fresh test batch is still needed.
-- Review-tier links (0.50–0.80) still join clusters automatically, as in the original, and are listed in the review queue for confirmation or rejection. Making them review-only would lower recall; that is a team decision.
+- Review-tier links (0.50–0.80) still join clusters automatically, as in the original, and are listed in the review queue for confirmation or rejection. Making them review-only would lower recall; that is a design trade-off left open.
 - No authentication: the analyst name is self-declared.

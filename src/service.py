@@ -255,6 +255,8 @@ def overview(conn) -> dict:
         "stations": sorted({(f["district"], f["station"]) for f in snap["firs"]}),
         "crime_types": sorted(snap["crime_counts"]),
         "eval": db.latest_eval(conn),
+        "eval_heldout": {"rules": db.latest_eval(conn, "heldout", "rules"),
+                         "llm": db.latest_eval(conn, "heldout", "rules+llm*")},
         "pending_rerun": _decisions_since_run(conn, snap),
         "weights": snap["weights"], "thresholds": snap["thresholds"],
     }

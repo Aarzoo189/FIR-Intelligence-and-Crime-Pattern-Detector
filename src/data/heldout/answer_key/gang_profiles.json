@@ -1,0 +1,258 @@
+[
+  {
+    "group_id": "H01",
+    "crime": "cyber_fraud_kyc",
+    "districts": [
+      "Agra",
+      "Varanasi"
+    ],
+    "members": [
+      {
+        "name": "Harish Maurya",
+        "father": "Salim Kushwaha",
+        "alias": "Raju"
+      },
+      {
+        "name": "Sanjeev Sharma",
+        "father": "Yogesh Gupta",
+        "alias": "Pappu"
+      }
+    ],
+    "phones": [
+      "9000058937",
+      "9000089807"
+    ],
+    "upis": [
+      "verify54@oksbi",
+      "earn75@okaxis"
+    ],
+    "slots": {
+      "who": "PAN update desk",
+      "pretext": "the PAN was not linked and the account was blocked",
+      "method": "open a link and enter the card details"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-02-12",
+      "2026-05-11"
+    ]
+  },
+  {
+    "group_id": "H02",
+    "crime": "fake_police_call",
+    "districts": [
+      "Agra",
+      "Lucknow"
+    ],
+    "members": [
+      {
+        "name": "Gaurav Saxena",
+        "father": "Alok Singh",
+        "alias": null
+      },
+      {
+        "name": "Deepak Rawat",
+        "father": "Rakesh Yadav",
+        "alias": "Kallu"
+      }
+    ],
+    "phones": [
+      "9000045484"
+    ],
+    "upis": [
+      "kyc.70@ybl",
+      "secure25@okaxis"
+    ],
+    "slots": {
+      "who": "Mumbai crime branch inspector",
+      "pretext": "a courier with drugs had been booked in the complainant's name",
+      "method": "digital arrest on video"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-12-19",
+      "2026-03-09"
+    ]
+  },
+  {
+    "group_id": "H03",
+    "crime": "job_scam",
+    "districts": [
+      "Agra"
+    ],
+    "members": [
+      {
+        "name": "Rohit Verma",
+        "father": "Harish Tiwari",
+        "alias": "Bablu"
+      },
+      {
+        "name": "Rohit Chauhan",
+        "father": "Kamal Chauhan",
+        "alias": "Lallan"
+      }
+    ],
+    "phones": [
+      "6000024732"
+    ],
+    "upis": [
+      "support55@upi"
+    ],
+    "slots": {
+      "what": "a data entry job from home",
+      "pretext": "a refundable registration charge"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-08-06",
+      "2025-11-23"
+    ]
+  },
+  {
+    "group_id": "H04",
+    "crime": "atm_card_swap",
+    "districts": [
+      "Ghaziabad",
+      "Kanpur Nagar"
+    ],
+    "members": [
+      {
+        "name": "Imran Mishra",
+        "father": "Pankaj Verma",
+        "alias": "Bablu"
+      }
+    ],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "method": "told the complainant that the cash had not come out"
+    },
+    "vehicle_last4": "3539",
+    "window": [
+      "2025-08-05",
+      "2025-11-07"
+    ]
+  },
+  {
+    "group_id": "H05",
+    "crime": "chain_snatching",
+    "districts": [
+      "Agra",
+      "Ghaziabad"
+    ],
+    "members": [
+      {
+        "name": "Kamal Pandey",
+        "father": "Rakesh Verma",
+        "alias": "Pappu"
+      }
+    ],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "when": "7 in the morning",
+      "method": "asked the way to the hospital"
+    },
+    "vehicle_last4": "4973",
+    "window": [
+      "2025-07-27",
+      "2025-11-14"
+    ]
+  },
+  {
+    "group_id": "H06",
+    "crime": "house_burglary",
+    "districts": [
+      "Ghaziabad"
+    ],
+    "members": [
+      {
+        "name": "Vinod Kushwaha",
+        "father": "Naresh Dubey",
+        "alias": "Lallan"
+      },
+      {
+        "name": "Manoj Kushwaha",
+        "father": "Rakesh Pandey",
+        "alias": "Golu"
+      }
+    ],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "method": "cut the window grill",
+      "loot": "cash and gold ornaments"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-07-01",
+      "2025-10-17"
+    ]
+  },
+  {
+    "group_id": "H07",
+    "crime": "vehicle_theft",
+    "districts": [
+      "Kanpur Nagar",
+      "Lucknow"
+    ],
+    "members": [
+      {
+        "name": "Manoj Saxena",
+        "father": "Manoj Kushwaha",
+        "alias": null
+      },
+      {
+        "name": "Arvind Khan",
+        "father": "Vinod Nigam",
+        "alias": null
+      }
+    ],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "method": "two youths were seen pushing it away"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-01-18",
+      "2026-04-01"
+    ]
+  },
+  {
+    "group_id": "H08",
+    "crime": "cyber_fraud_kyc",
+    "districts": [
+      "Lucknow",
+      "Varanasi"
+    ],
+    "members": [
+      {
+        "name": "Mukesh Tiwari",
+        "father": "Kamal Pandey",
+        "alias": null
+      },
+      {
+        "name": "Gaurav Ansari",
+        "father": "Alok Maurya",
+        "alias": "Pappu"
+      }
+    ],
+    "phones": [
+      "6000061042"
+    ],
+    "upis": [
+      "care94@ybl"
+    ],
+    "slots": {
+      "who": "PAN update desk",
+      "pretext": "the PAN was not linked and the account was blocked",
+      "method": "open a link and enter the card details"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-07-16",
+      "2025-12-03"
+    ]
+  }
+]

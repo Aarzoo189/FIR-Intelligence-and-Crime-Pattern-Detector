@@ -167,7 +167,6 @@ views.overview = async () => {
   const [o, st] = await Promise.all([api("/api/overview"), api("/api/stations")]);
   const monthly = o.months.map((_, i) => st.reduce((s, x) => s + x.series[i], 0));
   const ev = o.eval;
-  const gangF = ev ? `${ev.gang_firs_linked}/${ev.gang_firs_total}` : "—";
   app.innerHTML = `
     <h1>Overview</h1>
     <p class="sub">Engine run v${o.run_version} · ${esc(new Date(o.run_at).toLocaleString())} · ${o.n_firs} FIRs across ${o.districts.length} districts and ${o.stations.length} police stations</p>
@@ -193,16 +192,30 @@ views.overview = async () => {
         ${o.spikes.map((s) => `<tr><td>${esc(s.station)}<div class="muted">${esc(s.district)}</div></td><td>${esc(monthLabel(s.month))}</td><td class="num">${s.count}</td><td class="num">${s.baseline}</td></tr>`).join("")}</table>` : `<p class="muted">No significant spikes.</p>`}
       </div>
     </div>
-    ${ev ? `<div class="card" style="margin-top:16px"><h2>Evaluation against the sealed answer key <span class="muted" style="font-weight:400">(run v${ev.run_version}, synthetic data)</span></h2>
-      <div class="grid kpis" style="margin:0">
-        <div class="kpi"><div class="l">Gangs recovered, no impurity</div><div class="v">${ev.gangs_recovered}/${ev.gangs_total}</div></div>
-        <div class="kpi"><div class="l">Unrelated FIRs wrongly clustered</div><div class="v">${ev.none_in_clusters}</div></div>
-        <div class="kpi"><div class="l">Link precision</div><div class="v">${Math.round(ev.auto.precision * 100)}%</div></div>
-        <div class="kpi"><div class="l">Gang FIRs auto-linked</div><div class="v">${gangF}</div></div>
-        <div class="kpi"><div class="l">Suggestions correct</div><div class="v">${ev.suggestions_correct}/${ev.suggestions_total}</div></div>
-        <div class="kpi"><div class="l">Crime type correct</div><div class="v">${ev.crime_type_correct}/${ev.n}</div></div>
-      </div></div>` : ""}`;
+    ${evalCard(ev, o.eval_heldout)}`;
 };
+
+function evalCard(dev, held) {
+  const cols = [["Development set", "200 FIRs the rules were written against", dev],
+                ["Held-out set: rules", "124 new FIRs, rules only", held && held.rules],
+                ["Held-out set: rules + LLM", held && held.llm ? `same FIRs, ${esc((held.llm.mode.match(/\((.*)\)/) || [])[1] || "LLM")} extraction` : "not scored yet", held && held.llm]]
+    .filter(([, , e], i) => e || i < 2);
+  if (!cols.some(([, , e]) => e)) return "";
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const rows = [
+    ["Gangs recovered (no unrelated FIRs mixed in)", (e) => `${e.gangs_recovered}/${e.gangs_total}`],
+    ["Unrelated FIRs wrongly put in a gang", (e) => e.none_in_clusters],
+    ["Precision of automatic links", (e) => pct(e.auto.precision)],
+    ["Gang FIRs linked automatically", (e) => `${e.gang_firs_linked}/${e.gang_firs_total}`],
+    ["Review suggestions that were correct", (e) => `${e.suggestions_correct}/${e.suggestions_total}`],
+    ["Crime type correct", (e) => `${e.crime_type_correct}/${e.n} (${pct(e.crime_type_accuracy)})`],
+  ];
+  return `<div class="card" style="margin-top:16px"><h2>Evaluation against sealed answer keys <span class="muted" style="font-weight:400">(synthetic data)</span></h2>
+    <p class="muted" style="margin-top:0">The held-out set was generated separately with new names, numbers, wording and formats, so it shows how the tool does on FIRs it was not tuned on. Scores are written by <code>python -m src.eval.harness</code> and <code>python -m src.eval.heldout</code>; the dashboard never reads the answer keys.</p>
+    <div class="scroll"><table><tr><th>Measure</th>${cols.map(([h, s]) => `<th class="num">${h}<div class="muted" style="font-weight:400;text-transform:none;letter-spacing:0">${s}</div></th>`).join("")}</tr>
+    ${rows.map(([label, f]) => `<tr><td>${label}</td>${cols.map(([, , e]) => `<td class="num">${e ? f(e) : "—"}</td>`).join("")}</tr>`).join("")}
+    </table></div></div>`;
+}
 
 views.clusters = async (key) => {
   if (key) return clusterDetail(key);

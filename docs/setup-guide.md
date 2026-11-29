@@ -1,80 +1,74 @@
 # Setup guide
 
-Python 3.11 or newer. Commands are shown for Windows PowerShell; on macOS/Linux use
-`source .venv/bin/activate` and `python3`.
+Windows, Python 3.11 or newer. [Ollama](https://ollama.com) is optional: without it the
+tool runs on the rule-based extractor, and the Model page tells you it is offline.
 
-## 1. Install
+> Put the project in a short path such as `C:\dev\fir-intel`. Very long paths make
+> `python -m venv` fail on Windows. Avoid OneDrive folders for the database.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-> Windows tip: if `python -m venv` fails with `No module named 'pip._internal.utils'`,
-> the project path is too long. Clone into a short path such as `C:\dev\fir-intel`.
-
-## 2. Build the store
+## Quick start (two commands)
 
 ```powershell
-python -m src.pipeline
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run.ps1
 ```
 
-This ingests `src/data/firs.json`, seeds the rule baseline, runs the engine and scores
-the run. Expected output on the 200-FIR dataset:
+`setup.ps1` finds Python, creates `.venv`, installs `requirements.txt`, creates `.env`,
+checks Ollama and the model, and builds `fir_intel.db` from `src/data/firs.json`.
+Add `-PullModel` to download the model (about 4.7 GB) if it is missing.
 
-```
-run v1: clusters=10 offenders=17 links={'total': 65, 'strong': 39, 'review': 24, 'weak': 2}
-crime_type=0.995 auto={'precision': 1.0, 'recall': 0.384, 'f1': 0.555} ...
-suggestions 10/17  none_in_clusters=0  gang firs linked 44/74  gangs recovered 10/10
-```
+`run.ps1` starts the dashboard at http://localhost:8000 and opens your browser.
+Options: `-Port 8080`, `-NoBrowser`. Stop it with Ctrl+C.
 
-Running it again is safe: nothing is re-seeded, FIR status is preserved, and a new
-run version is added. Add `--out results.json` for a JSON export, or `--db other.db`
-for a separate store.
+## Using the tool
 
-## 3. Dashboard
+| Page | What you do there |
+|---|---|
+| **Overview** | Totals, monthly trend, crime mix, biggest gangs, station spikes, evaluation scores |
+| **Gangs** | Each gang's link network (hover a line for its evidence), signatures, victims, suggestions |
+| **Review** | Confirm or reject uncertain links and suggested gang members. Enter your name in **Analyst** first; every decision is signed and the engine re-runs |
+| **Offenders** | Phones, UPI IDs, vehicles and persons that repeat inside a gang |
+| **Stations** | Monthly series with spikes, crime mix and a summary per station |
+| **FIRs** | Search and filter; each FIR shows its narrative with the evidence highlighted |
+| **Add FIRs** | Upload a JSON file of FIRs or fill in one FIR; each record is validated, stored, rule-extracted and linked |
+| **Model** | Ollama status, start an extraction or summary job, watch progress, cancel, re-run linking |
+| **Activity** | Engine runs, investigator decisions and the audit log |
+
+## Command line (same features, no browser)
+
+Activate the environment first: `.venv\Scripts\activate`
 
 ```powershell
-uvicorn src.api.main:app --reload
+python -m src.pipeline                        # ingest firs.json, rule baseline, link, score
+python -m src.llm status                      # is Ollama reachable, which models
+python -m src.llm extract --n 20              # LLM extraction for 20 waiting FIRs, then re-link
+python -m src.llm summarize --district Agra   # LLM station summaries
+python -m src.eval.harness                    # score the latest run on the development set
+python -m src.eval.heldout                    # score on the held-out set (rules only)
+python -m src.eval.heldout --llm              # ... and with the LLM (about 1 hour)
+python -m pytest -q                           # tests
+uvicorn src.api.main:app --reload             # dashboard without run.ps1
 ```
 
-Open http://localhost:8000. Enter your name in **Analyst** (top right) before confirming
-or rejecting anything; every decision is signed and triggers a re-run.
+`python -m src.pipeline` is safe to repeat: existing FIRs keep their status, nothing is
+re-seeded, and each run is a new version. `--out results.json` exports a run.
 
-API docs: http://localhost:8000/docs
+## Language model settings (`.env`)
 
-## 4. LLM extraction with Ollama
+| Setting | Default | Meaning |
+|---|---|---|
+| `OLLAMA_MODEL` | `qwen2.5:7b` | model used for extraction and summaries |
+| `OLLAMA_NUM_CTX` | `4096` | context size; 4096 keeps a 7B model on a 6 GB GPU |
+| `OLLAMA_HOST` | `http://localhost:11434` | Ollama server |
+| `FIR_INTEL_DB` | `fir_intel.db` | database file |
 
-Install Ollama from https://ollama.com, then:
-
-```powershell
-ollama pull qwen2.5:7b
-python -m src.llm status
-python -m src.llm extract --n 20        # extract 20 pending FIRs, then re-link
-python -m src.llm summarize --district Agra
-```
-
-Every answer goes through the validator. When an answer is rejected,
-the validator's reasons are sent back and the model gets one chance to fix it. A FIR
-that still fails keeps its rule-baseline extraction and is skipped on later runs
-(`--retry-failed` tries again). Every attempt is stored and audit-logged.
-
-Measured on an RTX 4050 (6 GB) with `qwen2.5:7b`: about 25–60 s per FIR, so all 200
-take roughly 2 hours. Run it in batches; progress is saved after every FIR. Other
-pulled models work too: `--model llama3.1:8b`.
-
-The prompts are plain files in `src/prompts/` (`extraction.md`, `station_summary.md`);
-edit them without touching code.
-
-## 5. Score and test
-
-```powershell
-python -m src.eval.harness
-python -m pytest -q
-```
+Measured on an RTX 4050 (6 GB) with `qwen2.5:7b`: about 25–60 s per FIR. Progress is
+saved after every FIR, so long runs can be done in batches. The prompts are plain files in
+`src/prompts/`; edit them without touching code.
 
 ## Reset
 
-Delete `fir_intel.db` (and `-wal`/`-shm` files) and run step 2 again.
+Stop the dashboard, delete `fir_intel.db` (and its `-wal`/`-shm` files) and run
+`run.ps1` again; it rebuilds the database.

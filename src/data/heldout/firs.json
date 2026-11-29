@@ -1,0 +1,4990 @@
+[
+  {
+    "fir_id": "LKO-CHO-H004-2026",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2026-03-04",
+    "time_reported": "19:26",
+    "date_occurred": "2026-03-03",
+    "time_occurred": "01:03",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Imran Chauhan",
+      "father_or_husband_name": "Ajay Verma",
+      "age": 61,
+      "gender": "M",
+      "occupation": "Nurse",
+      "address": "Aminabad, Lucknow",
+      "phone": "6000051071"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aminabad, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 380000
+    },
+    "language": "en",
+    "narrative": "The complainant states that a man calling from an unknown number on 03-03-2026 posed as a Mumbai crime branch inspector and claimed a courier with drugs had been booked in the complainant's name. He kept the complainant on digital arrest on video for hours and demanded money to close the matter. The complainant sent Rs 380,000 through a payment link.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "AGR-SAD-H002-2025",
+    "district": "Agra",
+    "police_station": "Sadar Bazar",
+    "date_reported": "2025-09-06",
+    "time_reported": "10:38",
+    "date_occurred": "2025-09-02",
+    "time_occurred": "17:45",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Asha Nigam",
+      "father_or_husband_name": "Ajay Singh",
+      "age": 70,
+      "gender": "F",
+      "occupation": "Pharmacist",
+      "address": "Lohamandi, Agra",
+      "phone": "9123475096"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 88000
+    },
+    "language": "en",
+    "narrative": "The complainant was contacted from 60000 24732 on 02-09-2025 with an offer of a data entry job from home. The organisers asked for a refundable registration charge before releasing earnings. Rs 88,000 was paid to UPI ID earn72@okicici, after which all contact stopped.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "VNS-SAR-H002-2026",
+    "district": "Varanasi",
+    "police_station": "Sarnath",
+    "date_reported": "2026-03-04",
+    "time_reported": "20:56",
+    "date_occurred": "2026-02-28",
+    "time_occurred": "12:27",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Asha Dubey",
+      "father_or_husband_name": "Rohit Pandey",
+      "age": 19,
+      "gender": "F",
+      "occupation": "Teacher",
+      "address": "Pandeypur, Varanasi",
+      "phone": "8000085936"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Pandeypur, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 110500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 28-02-2026 ko pratibedak ke paas mobile number +91 9123413444 se phone aaya. Caller ne khud ko bank ka PAN update desk bataya aur kaha ki the PAN was not linked and the account was blocked. Usne bola open a link and enter the card details. Iske baad khate se Rs 110,500 UPI ID jobs.68@hdfcbank par chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "KNP-BAR-H001-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Barra",
+    "date_reported": "2025-09-15",
+    "time_reported": "21:52",
+    "date_occurred": "2025-09-15",
+    "time_occurred": "02:27",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Pooja Sharma",
+      "father_or_husband_name": "Deepak Mishra",
+      "age": 34,
+      "gender": "F",
+      "occupation": "Retired government employee",
+      "address": "Panki, Kanpur Nagar",
+      "phone": "9123464822"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Panki, Kanpur Nagar",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 22000
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak dinank 15-09-2025 ko Panki ke ATM par gaye the. Do ladke told the complainant that the cash had not come out aur madad ke bahane card badal diya. Baad mein khate se Rs 22,000 nikal liye gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "LKO-CHO-H002-2026",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2026-02-20",
+    "time_reported": "21:26",
+    "date_occurred": "2026-02-20",
+    "time_occurred": "07:07",
+    "sections": [
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Rohit Singh",
+      "father_or_husband_name": "Vikas Gupta",
+      "age": 56,
+      "gender": "M",
+      "occupation": "Accountant",
+      "address": "Aliganj, Lucknow",
+      "phone": "9123450875"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aliganj, Lucknow",
+    "property": {
+      "type": "TVS Apache",
+      "value_inr": 198000
+    },
+    "language": "en",
+    "narrative": "The complainant parked a TVS Apache, registration UP32 GG 1944, outside a shop near Aliganj on 20-02-2026. Within half an hour it was missing; two youths were seen pushing it away. The vehicle is worth about Rs 198,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "LKO-GOM-H001-2025",
+    "district": "Lucknow",
+    "police_station": "Gomti Nagar",
+    "date_reported": "2025-10-20",
+    "time_reported": "15:53",
+    "date_occurred": "2025-10-18",
+    "time_occurred": "14:02",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Sanjeev Chauhan",
+      "father_or_husband_name": "Rohit Gupta",
+      "age": 59,
+      "gender": "M",
+      "occupation": "Teacher",
+      "address": "Indira Nagar, Lucknow",
+      "phone": "7000060868"
+    },
+    "accused": [
+      {
+        "name": "Mukesh Tiwari",
+        "alias": null,
+        "father_name": "Kamal Pandey",
+        "phone": null,
+        "status": "known"
+      }
+    ],
+    "place_of_occurrence": "Indira Nagar, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 53000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 18-10-2025 ko pratibedak ke paas mobile number 987 659 2371 se phone aaya. Caller ne khud ko bank ka PAN update desk bataya aur kaha ki the PAN was not linked and the account was blocked. Usne bola open a link and enter the card details. Iske baad khate se Rs 53,000 UPI ID earn.52@upi par chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "KNP-KAK-H002-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Kakadeo",
+    "date_reported": "2025-11-14",
+    "time_reported": "12:25",
+    "date_occurred": "2025-11-14",
+    "time_occurred": "03:35",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Usha Tiwari",
+      "father_or_husband_name": "Vikas Dubey",
+      "age": 71,
+      "gender": "F",
+      "occupation": "Retired government employee",
+      "address": "Kidwai Nagar, Kanpur Nagar",
+      "phone": "8000012909"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kidwai Nagar, Kanpur Nagar",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 68500
+    },
+    "language": "en",
+    "narrative": "On 14-11-2025 the complainant was withdrawing money at the ATM near Kidwai Nagar when two young men told the complainant that the cash had not come out. While helping, one of them exchanged the complainant's card. Later Rs 68,500 was withdrawn from the account. The two then left on a white Swift Dzire car with number plate ending in 9069.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "KNP-KAK-H001-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Kakadeo",
+    "date_reported": "2025-07-11",
+    "time_reported": "12:16",
+    "date_occurred": "2025-07-11",
+    "time_occurred": "09:25",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Nazia Yadav",
+      "father_or_husband_name": "Sunil Srivastava",
+      "age": 48,
+      "gender": "F",
+      "occupation": "Nurse",
+      "address": "Kidwai Nagar, Kanpur Nagar",
+      "phone": "9000041075"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kidwai Nagar, Kanpur Nagar",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 47500
+    },
+    "language": "en",
+    "narrative": "The complainant was contacted from 98765 13919 on 11-07-2025 with an offer of a data entry job from home. The organisers asked for a refundable registration charge before releasing earnings. Rs 47,500 was paid to UPI ID earn38@kotak, after which all contact stopped.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "GZB-VIJ-H002-2025",
+    "district": "Ghaziabad",
+    "police_station": "Vijay Nagar",
+    "date_reported": "2025-10-06",
+    "time_reported": "09:22",
+    "date_occurred": "2025-10-06",
+    "time_occurred": "07:09",
+    "sections": [
+      "BNS 331(3)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Pooja Nigam",
+      "father_or_husband_name": "Imran Yadav",
+      "age": 77,
+      "gender": "F",
+      "occupation": "Businessman",
+      "address": "Crossings Republik, Ghaziabad",
+      "phone": "6000098774"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Crossings Republik, Ghaziabad",
+    "property": {
+      "type": "cash, jewellery and a laptop",
+      "value_inr": 84000
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak ka parivar bahar gaya tha aur Crossings Republik wala ghar band tha. Dinank 06-10-2025 ko pata chala ki chor cut the window grill aur cash and gold ornaments chura le gaye, keemat lagbhag Rs 84,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "LKO-CHO-H005-2026",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2026-07-02",
+    "time_reported": "10:01",
+    "date_occurred": "2026-06-28",
+    "time_occurred": "13:42",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Lata Yadav",
+      "father_or_husband_name": "Manoj Nigam",
+      "age": 49,
+      "gender": "F",
+      "occupation": "Shopkeeper",
+      "address": "Aminabad, Lucknow",
+      "phone": "9000003347"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aminabad, Lucknow",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 49500
+    },
+    "language": "en",
+    "narrative": "On 28-06-2026 the complainant was withdrawing money at the ATM near Aminabad when two young men pretended that the machine was stuck and offered help. While helping, one of them exchanged the complainant's card. Later Rs 49,500 was withdrawn from the account. The two then left on a white Swift Dzire car with number plate ending in 2932.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "LKO-GOM-H003-2025",
+    "district": "Lucknow",
+    "police_station": "Gomti Nagar",
+    "date_reported": "2025-10-13",
+    "time_reported": "19:02",
+    "date_occurred": "2025-10-09",
+    "time_occurred": "15:21",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Sunil Tiwari",
+      "father_or_husband_name": "Pankaj Singh",
+      "age": 75,
+      "gender": "M",
+      "occupation": "Businessman",
+      "address": "Indira Nagar, Lucknow",
+      "phone": "9123403552"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Indira Nagar, Lucknow",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 53500
+    },
+    "language": "en",
+    "narrative": "The complainant went to an ATM near Indira Nagar on 09-10-2025. Two persons told the complainant that the cash had not come out and in the confusion replaced the card with another one. Messages later showed withdrawals of Rs 53,500. The two then left on a white Maruti Ertiga car with registration number ending 6899.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "GZB-SAH-H001-2026",
+    "district": "Ghaziabad",
+    "police_station": "Sahibabad",
+    "date_reported": "2026-03-13",
+    "time_reported": "21:43",
+    "date_occurred": "2026-03-12",
+    "time_occurred": "02:15",
+    "sections": [
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Kavita Nigam",
+      "father_or_husband_name": "Salim Maurya",
+      "age": 39,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "6000010033"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "Royal Enfield motorcycle",
+      "value_inr": 219500
+    },
+    "language": "en",
+    "narrative": "The complainant parked a Royal Enfield motorcycle, registration UP14NB4400, outside a shop near Govindpuram on 12-03-2026. Within half an hour it was missing; someone opened the lock with a duplicate key. The vehicle is worth about Rs 219,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "GZB-KAV-H005-2025",
+    "district": "Ghaziabad",
+    "police_station": "Kavi Nagar",
+    "date_reported": "2025-11-25",
+    "time_reported": "08:17",
+    "date_occurred": "2025-11-24",
+    "time_occurred": "23:29",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Seema Agarwal",
+      "father_or_husband_name": "Sanjeev Nigam",
+      "age": 33,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "9123406741"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 693000
+    },
+    "language": "en",
+    "narrative": "The complainant states that a man calling from 9876513919 on 24-11-2025 posed as a cyber cell officer and claimed obscene content had been uploaded from the complainant's number. He kept the complainant on house arrest over video for hours and demanded money to close the matter. The complainant sent Rs 693,000 to UPI ID verify19@kotak.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "GZB-SAH-H005-2025",
+    "district": "Ghaziabad",
+    "police_station": "Sahibabad",
+    "date_reported": "2025-07-28",
+    "time_reported": "15:32",
+    "date_occurred": "2025-07-27",
+    "time_occurred": "22:48",
+    "sections": [
+      "BNS 304(2)"
+    ],
+    "complainant": {
+      "name": "Vinod Dubey",
+      "father_or_husband_name": "Arvind Tiwari",
+      "age": 71,
+      "gender": "M",
+      "occupation": "Farmer",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "9123411029"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 95500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 27-07-2025 ko 7 in the morning pratibedak Govindpuram ke paas paidal ja rahe the. a motorcycle par sawar do log aaye, asked the way to the hospital aur gale se sone ki chain kheench kar bhag gaye. Chain ki keemat lagbhag Rs 95,500 thi.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "LKO-ALI-H002-2026",
+    "district": "Lucknow",
+    "police_station": "Aliganj",
+    "date_reported": "2026-03-28",
+    "time_reported": "08:10",
+    "date_occurred": "2026-03-27",
+    "time_occurred": "04:13",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Usha Verma",
+      "father_or_husband_name": "Harish Rawat",
+      "age": 57,
+      "gender": "F",
+      "occupation": "Clerk",
+      "address": "Indira Nagar, Lucknow",
+      "phone": "8000034098"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Indira Nagar, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 143000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 27-03-2026 ko pratibedak ke paas mobile number 98765 13919 se phone aaya. Caller ne khud ko bank ka verification officer bataya aur kaha ki the account would be frozen that evening. Usne bola download a screen sharing app called QuickSupport. Iske baad khate se Rs 143,000 UPI ID service_61@ybl par chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "VNS-SAR-H006-2026",
+    "district": "Varanasi",
+    "police_station": "Sarnath",
+    "date_reported": "2026-06-30",
+    "time_reported": "20:54",
+    "date_occurred": "2026-06-29",
+    "time_occurred": "00:02",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Meena Tiwari",
+      "father_or_husband_name": "Pankaj Gupta",
+      "age": 30,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Sigra, Varanasi",
+      "phone": "9000091109"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Sigra, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 147500
+    },
+    "language": "en",
+    "narrative": "The complainant states that a man calling from an unknown number on 29-06-2026 posed as a cyber cell officer and claimed obscene content had been uploaded from the complainant's number. He kept the complainant on house arrest over video for hours and demanded money to close the matter. The complainant sent Rs 147,500 to UPI ID refund.18@okaxis.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "GZB-VIJ-H004-2025",
+    "district": "Ghaziabad",
+    "police_station": "Vijay Nagar",
+    "date_reported": "2025-11-25",
+    "time_reported": "11:31",
+    "date_occurred": "2025-11-25",
+    "time_occurred": "17:29",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Pankaj Mishra",
+      "father_or_husband_name": "Alok Verma",
+      "age": 37,
+      "gender": "M",
+      "occupation": "Accountant",
+      "address": "Raj Nagar, Ghaziabad",
+      "phone": "9000047131"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Raj Nagar, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 103500
+    },
+    "language": "en",
+    "narrative": "On 25-11-2025 the complainant got a call from mobile number 98765 13919. The caller claimed to be from the bank's PAN update desk and said the PAN was not linked and the account was blocked. He asked the complainant to open a link and enter the card details. Soon after, Rs 103,500 was debited and sent to a bank account given by the caller.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "VNS-SAR-H005-2026",
+    "district": "Varanasi",
+    "police_station": "Sarnath",
+    "date_reported": "2026-02-18",
+    "time_reported": "09:42",
+    "date_occurred": "2026-02-16",
+    "time_occurred": "14:50",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Shalini Chauhan",
+      "father_or_husband_name": "Imran Maurya",
+      "age": 75,
+      "gender": "F",
+      "occupation": "Businessman",
+      "address": "Pandeypur, Varanasi",
+      "phone": "9123464886"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Pandeypur, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 51000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 16-02-2026 ko pratibedak ke paas mobile number 6000044185 se phone aaya. Caller ne khud ko bank ka verification officer bataya aur kaha ki the account would be frozen that evening. Usne bola download a screen sharing app called QuickSupport. Iske baad khate se Rs 51,000 ek bank account mein chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "AGR-SIK-H002-2026",
+    "district": "Agra",
+    "police_station": "Sikandra",
+    "date_reported": "2026-02-21",
+    "time_reported": "20:12",
+    "date_occurred": "2026-02-17",
+    "time_occurred": "02:12",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Harish Srivastava",
+      "father_or_husband_name": "Rakesh Singh",
+      "age": 46,
+      "gender": "M",
+      "occupation": "Housewife",
+      "address": "Lohamandi, Agra",
+      "phone": "9123435142"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 22000
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 17-02-2026 a person called from mobile number 6000022106, introduced himself as PAN update desk of the bank and warned that the PAN was not linked and the account was blocked. On his instructions the complainant agreed to open a link and enter the card details, after which Rs 22,000 went through a payment link.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "VNS-SAR-H004-2026",
+    "district": "Varanasi",
+    "police_station": "Sarnath",
+    "date_reported": "2026-02-24",
+    "time_reported": "17:32",
+    "date_occurred": "2026-02-22",
+    "time_occurred": "21:17",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Vinod Pandey",
+      "father_or_husband_name": "Yogesh Nigam",
+      "age": 32,
+      "gender": "M",
+      "occupation": "Pharmacist",
+      "address": "Sigra, Varanasi",
+      "phone": "9123461706"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Sigra, Varanasi",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 85500
+    },
+    "language": "en",
+    "narrative": "On 22-02-2026 the complainant was withdrawing money at the ATM near Sigra when two young men told the complainant that the cash had not come out. While helping, one of them exchanged the complainant's card. Later Rs 85,500 was withdrawn from the account. The two then left on a grey Maruti Alto car with number plate ending in 7424.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "GZB-KAV-H001-2025",
+    "district": "Ghaziabad",
+    "police_station": "Kavi Nagar",
+    "date_reported": "2025-09-17",
+    "time_reported": "15:13",
+    "date_occurred": "2025-09-16",
+    "time_occurred": "12:46",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Ritu Rawat",
+      "father_or_husband_name": "Gaurav Agarwal",
+      "age": 69,
+      "gender": "F",
+      "occupation": "Nurse",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "7000031593"
+    },
+    "accused": [
+      {
+        "name": "Kamal Pandey",
+        "alias": "Pappu",
+        "father_name": "Rakesh Verma",
+        "phone": null,
+        "status": "suspected"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 88000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 16-09-2025 ko 7 in the morning pratibedak Govindpuram ke paas paidal ja rahe the. blue Bajaj Pulsar par sawar do log aaye, asked the way to the hospital aur gale se sone ki chain kheench kar bhag gaye. Chain ki keemat lagbhag Rs 88,000 thi.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "LKO-HAZ-H002-2025",
+    "district": "Lucknow",
+    "police_station": "Hazratganj",
+    "date_reported": "2025-10-02",
+    "time_reported": "19:37",
+    "date_occurred": "2025-10-01",
+    "time_occurred": "09:27",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Kavita Maurya",
+      "father_or_husband_name": "Naresh Ansari",
+      "age": 24,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Aliganj, Lucknow",
+      "phone": "9876529163"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aliganj, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 190000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 01-10-2025 ko pratibedak ke paas ek private number se phone aaya. Caller ne khud ko bank ka PAN update desk bataya aur kaha ki the PAN was not linked and the account was blocked. Usne bola open a link and enter the card details. Iske baad khate se Rs 190,000 UPI ID pay_32@upi par chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "AGR-SAD-H006-2026",
+    "district": "Agra",
+    "police_station": "Sadar Bazar",
+    "date_reported": "2026-02-22",
+    "time_reported": "08:31",
+    "date_occurred": "2026-02-21",
+    "time_occurred": "00:48",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Kamal Agarwal",
+      "father_or_husband_name": "Vikas Ansari",
+      "age": 63,
+      "gender": "M",
+      "occupation": "Retired government employee",
+      "address": "Kamla Nagar, Agra",
+      "phone": "6000079281"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kamla Nagar, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 29500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 21-02-2026 ko pratibedak ko number 70000 76030 se WhatsApp par work rating hotels online for commission ka offer aaya. Baad mein a VIP upgrade fee ke naam par Rs 29,500 UPI ID secure58@oksbi par bhejwa liye gaye aur number band ho gaya.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "AGR-SIK-H005-2025",
+    "district": "Agra",
+    "police_station": "Sikandra",
+    "date_reported": "2025-11-16",
+    "time_reported": "16:21",
+    "date_occurred": "2025-11-16",
+    "time_occurred": "03:02",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Alok Tiwari",
+      "father_or_husband_name": "Pankaj Kushwaha",
+      "age": 37,
+      "gender": "M",
+      "occupation": "Accountant",
+      "address": "Lohamandi, Agra",
+      "phone": "9876524298"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 70500
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 16-11-2025 a person called from mobile number 8000005778, introduced himself as PAN update desk of the bank and warned that the PAN was not linked and the account was blocked. On his instructions the complainant agreed to open a link and enter the card details, after which Rs 70,500 went to a bank account given by the caller.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "AGR-TAJ-H006-2026",
+    "district": "Agra",
+    "police_station": "Tajganj",
+    "date_reported": "2026-01-25",
+    "time_reported": "12:30",
+    "date_occurred": "2026-01-24",
+    "time_occurred": "16:28",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Sunil Srivastava",
+      "father_or_husband_name": "Deepak Verma",
+      "age": 21,
+      "gender": "M",
+      "occupation": "Clerk",
+      "address": "Dayal Bagh, Agra",
+      "phone": "9000023884"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Dayal Bagh, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 66000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 24-01-2026 ko number 70000 50494 se video call aaya. Call karne wale ne khud ko Mumbai crime branch inspector bataya aur kaha ki a courier with drugs had been booked in the complainant's name. Usne pratibedak ko digital arrest on video mein rakha aur dara kar Rs 66,000 ek bank account mein jama karwa liye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "LKO-GOM-H003-2026",
+    "district": "Lucknow",
+    "police_station": "Gomti Nagar",
+    "date_reported": "2026-04-18",
+    "time_reported": "16:02",
+    "date_occurred": "2026-04-16",
+    "time_occurred": "23:24",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Ritu Pandey",
+      "father_or_husband_name": "Mukesh Dubey",
+      "age": 73,
+      "gender": "F",
+      "occupation": "Clerk",
+      "address": "Indira Nagar, Lucknow",
+      "phone": "6000098198"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Indira Nagar, Lucknow",
+    "property": {
+      "type": "TVS Jupiter scooter",
+      "value_inr": 117500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 16-04-2026 ko pratibedak ne apni TVS Jupiter scooter, registration U.P. 32 PT 6348, Indira Nagar ke paas khadi ki thi. Thodi der baad gaadi gayab thi; two youths were seen pushing it away. Keemat lagbhag Rs 117,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "GZB-VIJ-H005-2025",
+    "district": "Ghaziabad",
+    "police_station": "Vijay Nagar",
+    "date_reported": "2025-09-11",
+    "time_reported": "19:19",
+    "date_occurred": "2025-09-09",
+    "time_occurred": "11:30",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Priya Agarwal",
+      "father_or_husband_name": "Rakesh Yadav",
+      "age": 74,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Kaushambi, Ghaziabad",
+      "phone": "9876575492"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kaushambi, Ghaziabad",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 77500
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak dinank 09-09-2025 ko Kaushambi ke ATM par gaye the. Do ladke pretended that the machine was stuck and offered help aur madad ke bahane card badal diya. Baad mein khate se Rs 77,500 nikal liye gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "LKO-CHO-H003-2025",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2025-12-03",
+    "time_reported": "10:12",
+    "date_occurred": "2025-12-03",
+    "time_occurred": "12:20",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Geeta Verma",
+      "father_or_husband_name": "Alok Verma",
+      "age": 30,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Mahanagar, Lucknow",
+      "phone": "9123471833"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Mahanagar, Lucknow",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 84000
+    },
+    "language": "en",
+    "narrative": "The complainant went to an ATM near Mahanagar on 03-12-2025. Two persons told the complainant that the cash had not come out and in the confusion replaced the card with another one. Messages later showed withdrawals of Rs 84,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "AGR-SIK-H001-2025",
+    "district": "Agra",
+    "police_station": "Sikandra",
+    "date_reported": "2025-11-07",
+    "time_reported": "09:55",
+    "date_occurred": "2025-11-06",
+    "time_occurred": "23:04",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Ajay Yadav",
+      "father_or_husband_name": "Arvind Nigam",
+      "age": 38,
+      "gender": "M",
+      "occupation": "Farmer",
+      "address": "Shahganj, Agra",
+      "phone": "9000045586"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Shahganj, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 44000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 06-11-2025 ko pratibedak ko number 6000024732 se WhatsApp par a data entry job from home ka offer aaya. Baad mein a refundable registration charge ke naam par Rs 44,000 UPI ID secure.18@upi par bhejwa liye gaye aur number band ho gaya.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "GZB-KAV-H001-2026",
+    "district": "Ghaziabad",
+    "police_station": "Kavi Nagar",
+    "date_reported": "2026-02-24",
+    "time_reported": "14:20",
+    "date_occurred": "2026-02-24",
+    "time_occurred": "15:36",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Salim Chauhan",
+      "father_or_husband_name": "Salim Yadav",
+      "age": 50,
+      "gender": "M",
+      "occupation": "Accountant",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "6000028463"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 680500
+    },
+    "language": "en",
+    "narrative": "On 24-02-2026 the complainant received a video call from 900 002 2529. The caller wore a uniform, said he was a Mumbai crime branch inspector and told the complainant that a courier with drugs had been booked in the complainant's name. He said the complainant was under digital arrest on video and must not tell anyone. Out of fear the complainant paid Rs 680,500 to UPI ID jobs13@ybl.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "LKO-HAZ-H001-2026",
+    "district": "Lucknow",
+    "police_station": "Hazratganj",
+    "date_reported": "2026-01-25",
+    "time_reported": "13:49",
+    "date_occurred": "2026-01-25",
+    "time_occurred": "14:38",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Rohit Yadav",
+      "father_or_husband_name": "Alok Khan",
+      "age": 57,
+      "gender": "M",
+      "occupation": "Retired government employee",
+      "address": "Aliganj, Lucknow",
+      "phone": "9876560643"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aliganj, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 290500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 25-01-2026 ko number 9000045484 se video call aaya. Call karne wale ne khud ko Mumbai crime branch inspector bataya aur kaha ki a courier with drugs had been booked in the complainant's name. Usne pratibedak ko digital arrest on video mein rakha aur dara kar Rs 290,500 UPI ID secure25@okaxis par jama karwa liye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "VNS-CAN-H003-2026",
+    "district": "Varanasi",
+    "police_station": "Cantt",
+    "date_reported": "2026-01-30",
+    "time_reported": "11:23",
+    "date_occurred": "2026-01-30",
+    "time_occurred": "07:46",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Sunita Agarwal",
+      "father_or_husband_name": "Harish Srivastava",
+      "age": 43,
+      "gender": "F",
+      "occupation": "Pharmacist",
+      "address": "Bhelupur, Varanasi",
+      "phone": "9876553042"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Bhelupur, Varanasi",
+    "property": {
+      "type": "TVS Apache",
+      "value_inr": 137000
+    },
+    "language": "en",
+    "narrative": "On 30-01-2026 the complainant's TVS Apache, registration UP65 EH 7360, was stolen from near Bhelupur. Neighbours said two youths were seen pushing it away. Value about Rs 137,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "LKO-GOM-H002-2025",
+    "district": "Lucknow",
+    "police_station": "Gomti Nagar",
+    "date_reported": "2025-08-04",
+    "time_reported": "18:20",
+    "date_occurred": "2025-08-04",
+    "time_occurred": "20:08",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Manoj Verma",
+      "father_or_husband_name": "Rakesh Shukla",
+      "age": 22,
+      "gender": "M",
+      "occupation": "Pharmacist",
+      "address": "Mahanagar, Lucknow",
+      "phone": "9000077772"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Mahanagar, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 184500
+    },
+    "language": "en",
+    "narrative": "On 04-08-2025 the complainant got a call from mobile number 60000 61042. The caller claimed to be from the bank's PAN update desk and said the PAN was not linked and the account was blocked. He asked the complainant to open a link and enter the card details. Soon after, Rs 184,500 was debited and sent to UPI ID care94@ybl.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "GZB-IND-H004-2025",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_reported": "2025-09-06",
+    "time_reported": "15:35",
+    "date_occurred": "2025-09-04",
+    "time_occurred": "16:11",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Vinod Chauhan",
+      "father_or_husband_name": "Sanjeev Kushwaha",
+      "age": 46,
+      "gender": "M",
+      "occupation": "Nurse",
+      "address": "Crossings Republik, Ghaziabad",
+      "phone": "8000004442"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Crossings Republik, Ghaziabad",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 168500
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 04-09-2025 near Crossings Republik, riders on a motorcycle slowed down beside the complainant and snatched a gold chain worth Rs 168,500 before speeding away.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "VNS-CAN-H001-2025",
+    "district": "Varanasi",
+    "police_station": "Cantt",
+    "date_reported": "2025-08-06",
+    "time_reported": "08:43",
+    "date_occurred": "2025-08-02",
+    "time_occurred": "09:58",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Arvind Nigam",
+      "father_or_husband_name": "Harish Pandey",
+      "age": 68,
+      "gender": "M",
+      "occupation": "Driver",
+      "address": "Lanka, Varanasi",
+      "phone": "7000060267"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lanka, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 215000
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 02-08-2025 a person called from mobile number 91234 41212, introduced himself as PAN update desk of the bank and warned that the PAN was not linked and the account was blocked. On his instructions the complainant agreed to open a link and enter the card details, after which Rs 215,000 went to UPI ID pay_76@ybl.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "LKO-HAZ-H002-2026",
+    "district": "Lucknow",
+    "police_station": "Hazratganj",
+    "date_reported": "2026-02-06",
+    "time_reported": "14:45",
+    "date_occurred": "2026-02-04",
+    "time_occurred": "01:04",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Asha Mishra",
+      "father_or_husband_name": "Harish Saxena",
+      "age": 71,
+      "gender": "F",
+      "occupation": "Driver",
+      "address": "Indira Nagar, Lucknow",
+      "phone": "6000083306"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Indira Nagar, Lucknow",
+    "property": {
+      "type": "Honda Activa",
+      "value_inr": 146000
+    },
+    "language": "en",
+    "narrative": "The complainant parked a Honda Activa, registration UP-32-KP-7078, outside a shop near Indira Nagar on 04-02-2026. Within half an hour it was missing; two youths were seen pushing it away. The vehicle is worth about Rs 146,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "AGR-TAJ-H005-2026",
+    "district": "Agra",
+    "police_station": "Tajganj",
+    "date_reported": "2026-03-07",
+    "time_reported": "19:23",
+    "date_occurred": "2026-03-06",
+    "time_occurred": "11:48",
+    "sections": [
+      "BNS 304(2)"
+    ],
+    "complainant": {
+      "name": "Pooja Saxena",
+      "father_or_husband_name": "Gaurav Tiwari",
+      "age": 77,
+      "gender": "F",
+      "occupation": "Accountant",
+      "address": "Kamla Nagar, Agra",
+      "phone": "9123491862"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kamla Nagar, Agra",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 157000
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 06-03-2026 near Kamla Nagar, riders on a motorcycle slowed down beside the complainant and snatched a gold chain worth Rs 157,000 before speeding away.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "KNP-KAK-H001-2026",
+    "district": "Kanpur Nagar",
+    "police_station": "Kakadeo",
+    "date_reported": "2026-03-09",
+    "time_reported": "11:16",
+    "date_occurred": "2026-03-08",
+    "time_occurred": "17:46",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Lata Singh",
+      "father_or_husband_name": "Ajay Pandey",
+      "age": 26,
+      "gender": "F",
+      "occupation": "Driver",
+      "address": "Shastri Nagar, Kanpur Nagar",
+      "phone": "9123489305"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Shastri Nagar, Kanpur Nagar",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 135500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 08-03-2026 ko pratibedak ke paas mobile number +91-9876513919 se phone aaya. Caller ne khud ko bank ka PAN update desk bataya aur kaha ki the PAN was not linked and the account was blocked. Usne bola open a link and enter the card details. Iske baad khate se Rs 135,500 UPI ID support.60@okaxis par chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "VNS-LAN-H001-2025",
+    "district": "Varanasi",
+    "police_station": "Lanka",
+    "date_reported": "2025-09-20",
+    "time_reported": "20:13",
+    "date_occurred": "2025-09-20",
+    "time_occurred": "06:10",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Mukesh Mishra",
+      "father_or_husband_name": "Ajay Saxena",
+      "age": 64,
+      "gender": "M",
+      "occupation": "Student",
+      "address": "Sarnath, Varanasi",
+      "phone": "9876554618"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Sarnath, Varanasi",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 87000
+    },
+    "language": "en",
+    "narrative": "The complainant went to an ATM near Sarnath on 20-09-2025. Two persons told the complainant that the cash had not come out and in the confusion replaced the card with another one. Messages later showed withdrawals of Rs 87,000. The two then left on a white Swift Dzire car with number plate ending in 4536.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "GZB-IND-H005-2025",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_reported": "2025-11-17",
+    "time_reported": "18:33",
+    "date_occurred": "2025-11-16",
+    "time_occurred": "12:01",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Priya Chauhan",
+      "father_or_husband_name": "Manoj Kushwaha",
+      "age": 43,
+      "gender": "F",
+      "occupation": "Housewife",
+      "address": "Raj Nagar, Ghaziabad",
+      "phone": "6000059400"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Raj Nagar, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 84000
+    },
+    "language": "en",
+    "narrative": "On 16-11-2025 the complainant received a WhatsApp message from +91 9000034273 offering work rating hotels online for commission. After a few small payouts the complainant was added to a Telegram group and told to pay a VIP upgrade fee. The complainant paid Rs 84,000 to UPI ID care_46@upi and the group was deleted.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "GZB-IND-H001-2025",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_reported": "2025-09-17",
+    "time_reported": "09:33",
+    "date_occurred": "2025-09-15",
+    "time_occurred": "14:36",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Rekha Gupta",
+      "father_or_husband_name": "Alok Kushwaha",
+      "age": 48,
+      "gender": "F",
+      "occupation": "Private job",
+      "address": "Crossings Republik, Ghaziabad",
+      "phone": "6000070881"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Crossings Republik, Ghaziabad",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 79500
+    },
+    "language": "en",
+    "narrative": "The complainant went to an ATM near Crossings Republik on 15-09-2025. Two persons told the complainant that the cash had not come out and in the confusion replaced the card with another one. Messages later showed withdrawals of Rs 79,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "GZB-IND-H002-2026",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_reported": "2026-02-07",
+    "time_reported": "13:47",
+    "date_occurred": "2026-02-06",
+    "time_occurred": "01:01",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Harish Saxena",
+      "father_or_husband_name": "Arvind Dubey",
+      "age": 39,
+      "gender": "M",
+      "occupation": "Shopkeeper",
+      "address": "Raj Nagar, Ghaziabad",
+      "phone": "7000071214"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Raj Nagar, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 78000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 06-02-2026 ko pratibedak ko number 91234 33909 se WhatsApp par work rating hotels online for commission ka offer aaya. Baad mein a VIP upgrade fee ke naam par Rs 78,000 ek bank account mein bhejwa liye gaye aur number band ho gaya.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "AGR-HAR-H001-2025",
+    "district": "Agra",
+    "police_station": "Hariparwat",
+    "date_reported": "2025-10-29",
+    "time_reported": "11:38",
+    "date_occurred": "2025-10-29",
+    "time_occurred": "21:10",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Ajay Khan",
+      "father_or_husband_name": "Manoj Kushwaha",
+      "age": 45,
+      "gender": "M",
+      "occupation": "Accountant",
+      "address": "Lohamandi, Agra",
+      "phone": "9876589278"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 142500
+    },
+    "language": "en",
+    "narrative": "On 29-10-2025 the complainant received a WhatsApp message from +91-6000024732 offering a data entry job from home. After a few small payouts the complainant was added to a Telegram group and told to pay a refundable registration charge. The complainant paid Rs 142,500 to UPI ID support55@upi and the group was deleted.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "AGR-TAJ-H001-2025",
+    "district": "Agra",
+    "police_station": "Tajganj",
+    "date_reported": "2025-10-17",
+    "time_reported": "18:31",
+    "date_occurred": "2025-10-16",
+    "time_occurred": "04:01",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Priya Khan",
+      "father_or_husband_name": "Mukesh Pandey",
+      "age": 72,
+      "gender": "F",
+      "occupation": "Pharmacist",
+      "address": "Shahganj, Agra",
+      "phone": "6000026048"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Shahganj, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 86000
+    },
+    "language": "en",
+    "narrative": "The complainant was contacted from 600 002 4732 on 16-10-2025 with an offer of a data entry job from home. The organisers asked for a refundable registration charge before releasing earnings. Rs 86,000 was paid to UPI ID support55@upi, after which all contact stopped.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "KNP-BAR-H001-2026",
+    "district": "Kanpur Nagar",
+    "police_station": "Barra",
+    "date_reported": "2026-03-30",
+    "time_reported": "18:07",
+    "date_occurred": "2026-03-29",
+    "time_occurred": "12:16",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Deepak Maurya",
+      "father_or_husband_name": "Mukesh Tiwari",
+      "age": 31,
+      "gender": "M",
+      "occupation": "Pharmacist",
+      "address": "Kidwai Nagar, Kanpur Nagar",
+      "phone": "8000047137"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kidwai Nagar, Kanpur Nagar",
+    "property": {
+      "type": "TVS Jupiter scooter",
+      "value_inr": 129000
+    },
+    "language": "en",
+    "narrative": "The complainant parked a TVS Jupiter scooter, registration UP78UU2822, outside a shop near Kidwai Nagar on 29-03-2026. Within half an hour it was missing; two youths were seen pushing it away. The vehicle is worth about Rs 129,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "GZB-VIJ-H001-2026",
+    "district": "Ghaziabad",
+    "police_station": "Vijay Nagar",
+    "date_reported": "2026-03-11",
+    "time_reported": "09:25",
+    "date_occurred": "2026-03-10",
+    "time_occurred": "20:21",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Naresh Yadav",
+      "father_or_husband_name": "Alok Agarwal",
+      "age": 66,
+      "gender": "M",
+      "occupation": "Pharmacist",
+      "address": "Raj Nagar, Ghaziabad",
+      "phone": "7000086639"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Raj Nagar, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 39500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 10-03-2026 ko pratibedak ko number 9876501471 se WhatsApp par work rating hotels online for commission ka offer aaya. Baad mein a VIP upgrade fee ke naam par Rs 39,500 UPI ID desk.30@upi par bhejwa liye gaye aur number band ho gaya.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "VNS-CAN-H002-2025",
+    "district": "Varanasi",
+    "police_station": "Cantt",
+    "date_reported": "2025-08-23",
+    "time_reported": "15:43",
+    "date_occurred": "2025-08-23",
+    "time_occurred": "03:32",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Deepak Shukla",
+      "father_or_husband_name": "Vikas Ansari",
+      "age": 54,
+      "gender": "M",
+      "occupation": "Shopkeeper",
+      "address": "Lanka, Varanasi",
+      "phone": "8000076538"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lanka, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 138000
+    },
+    "language": "en",
+    "narrative": "On 23-08-2025 the complainant got a call from mobile number +91-6000061042. The caller claimed to be from the bank's PAN update desk and said the PAN was not linked and the account was blocked. He asked the complainant to open a link and enter the card details. Soon after, Rs 138,000 was debited and sent to UPI ID care94@ybl.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "GZB-SAH-H002-2025",
+    "district": "Ghaziabad",
+    "police_station": "Sahibabad",
+    "date_reported": "2025-09-30",
+    "time_reported": "16:34",
+    "date_occurred": "2025-09-30",
+    "time_occurred": "12:44",
+    "sections": [
+      "BNS 331(3)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Asha Rawat",
+      "father_or_husband_name": "Mukesh Agarwal",
+      "age": 34,
+      "gender": "F",
+      "occupation": "Nurse",
+      "address": "Vaishali, Ghaziabad",
+      "phone": "9876539586"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Vaishali, Ghaziabad",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 147500
+    },
+    "language": "en",
+    "narrative": "The complainant's family had gone to a wedding and the house near Vaishali was locked. On returning on 30-09-2025 they found that the thieves had cut the window grill and taken cash and gold ornaments worth about Rs 147,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "AGR-SAD-H003-2026",
+    "district": "Agra",
+    "police_station": "Sadar Bazar",
+    "date_reported": "2026-05-29",
+    "time_reported": "15:24",
+    "date_occurred": "2026-05-28",
+    "time_occurred": "06:43",
+    "sections": [
+      "BNS 331(3)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Salim Pandey",
+      "father_or_husband_name": "Harish Gupta",
+      "age": 53,
+      "gender": "M",
+      "occupation": "Teacher",
+      "address": "Kamla Nagar, Agra",
+      "phone": "7000097141"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kamla Nagar, Agra",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 71500
+    },
+    "language": "en",
+    "narrative": "The complainant's family had gone to a wedding and the house near Kamla Nagar was locked. On returning on 28-05-2026 they found that the thieves had cut the window grill and taken cash and gold ornaments worth about Rs 71,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "KNP-KAK-H002-2026",
+    "district": "Kanpur Nagar",
+    "police_station": "Kakadeo",
+    "date_reported": "2026-02-02",
+    "time_reported": "11:18",
+    "date_occurred": "2026-02-02",
+    "time_occurred": "11:17",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Sunil Maurya",
+      "father_or_husband_name": "Naresh Singh",
+      "age": 58,
+      "gender": "M",
+      "occupation": "Driver",
+      "address": "Shastri Nagar, Kanpur Nagar",
+      "phone": "7000005594"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Shastri Nagar, Kanpur Nagar",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 122500
+    },
+    "language": "en",
+    "narrative": "On 02-02-2026 at about 7 in the morning the complainant was walking near Shastri Nagar when two men on black Royal Enfield motorcycle with number plate ending in 9172 came from behind, asked the way to the hospital and pulled the gold chain from the complainant's neck. The chain was worth about Rs 122,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "VNS-BHE-H003-2025",
+    "district": "Varanasi",
+    "police_station": "Bhelupur",
+    "date_reported": "2025-08-14",
+    "time_reported": "16:00",
+    "date_occurred": "2025-08-14",
+    "time_occurred": "10:31",
+    "sections": [
+      "BNS 304(2)"
+    ],
+    "complainant": {
+      "name": "Imran Ansari",
+      "father_or_husband_name": "Sunil Khan",
+      "age": 65,
+      "gender": "M",
+      "occupation": "Pharmacist",
+      "address": "Lanka, Varanasi",
+      "phone": "9000089448"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lanka, Varanasi",
+    "property": {
+      "type": "gold mangalsutra",
+      "value_inr": 153000
+    },
+    "language": "en",
+    "narrative": "On 14-08-2025 at about 7 in the morning the complainant was walking near Lanka when two men on a motorcycle came from behind, asked the way to the hospital and pulled the gold chain from the complainant's neck. The chain was worth about Rs 153,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "GZB-IND-H001-2026",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_reported": "2026-03-09",
+    "time_reported": "10:48",
+    "date_occurred": "2026-03-09",
+    "time_occurred": "08:14",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Poonam Shukla",
+      "father_or_husband_name": "Mukesh Gupta",
+      "age": 45,
+      "gender": "F",
+      "occupation": "Clerk",
+      "address": "Crossings Republik, Ghaziabad",
+      "phone": "9876548124"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Crossings Republik, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 786500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 09-03-2026 ko number 987 651 3919 se video call aaya. Call karne wale ne khud ko narcotics bureau officer bataya aur kaha ki the complainant's SIM was used in a smuggling case. Usne pratibedak ko a continuous video call mein rakha aur dara kar Rs 786,500 UPI ID help16@upi par jama karwa liye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "AGR-TAJ-H003-2026",
+    "district": "Agra",
+    "police_station": "Tajganj",
+    "date_reported": "2026-01-12",
+    "time_reported": "11:47",
+    "date_occurred": "2026-01-12",
+    "time_occurred": "20:09",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Asha Verma",
+      "father_or_husband_name": "Pankaj Rawat",
+      "age": 56,
+      "gender": "F",
+      "occupation": "Clerk",
+      "address": "Kamla Nagar, Agra",
+      "phone": "9123457289"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kamla Nagar, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 85000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 12-01-2026 ko pratibedak ko number 9876513919 se WhatsApp par a data entry job from home ka offer aaya. Baad mein a refundable registration charge ke naam par Rs 85,000 ek bank account mein bhejwa liye gaye aur number band ho gaya.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "KNP-SWA-H002-2026",
+    "district": "Kanpur Nagar",
+    "police_station": "Swaroop Nagar",
+    "date_reported": "2026-03-14",
+    "time_reported": "18:39",
+    "date_occurred": "2026-03-13",
+    "time_occurred": "17:24",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Neha Pandey",
+      "father_or_husband_name": "Arvind Verma",
+      "age": 64,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Arya Nagar, Kanpur Nagar",
+      "phone": "9000033848"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Arya Nagar, Kanpur Nagar",
+    "property": {
+      "type": "gold mangalsutra",
+      "value_inr": 91000
+    },
+    "language": "en",
+    "narrative": "On 13-03-2026 at about 7 in the morning the complainant was walking near Arya Nagar when two men on black Royal Enfield motorcycle with registration number ending 4239 came from behind, asked the way to the hospital and pulled the gold chain from the complainant's neck. The chain was worth about Rs 91,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "AGR-TAJ-H002-2026",
+    "district": "Agra",
+    "police_station": "Tajganj",
+    "date_reported": "2026-01-27",
+    "time_reported": "21:54",
+    "date_occurred": "2026-01-27",
+    "time_occurred": "22:37",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Kavita Yadav",
+      "father_or_husband_name": "Harish Verma",
+      "age": 44,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Kamla Nagar, Agra",
+      "phone": "9876567711"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kamla Nagar, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 136000
+    },
+    "language": "en",
+    "narrative": "The complainant states that a man calling from 9000045484 on 27-01-2026 posed as a Mumbai crime branch inspector and claimed a courier with drugs had been booked in the complainant's name. He kept the complainant on digital arrest on video for hours and demanded money to close the matter. The complainant sent Rs 136,000 through a payment link.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "GZB-KAV-H007-2025",
+    "district": "Ghaziabad",
+    "police_station": "Kavi Nagar",
+    "date_reported": "2025-08-26",
+    "time_reported": "18:48",
+    "date_occurred": "2025-08-25",
+    "time_occurred": "09:00",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Manoj Yadav",
+      "father_or_husband_name": "Naresh Pandey",
+      "age": 40,
+      "gender": "M",
+      "occupation": "Businessman",
+      "address": "Raj Nagar, Ghaziabad",
+      "phone": "9876520369"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Raj Nagar, Ghaziabad",
+    "property": {
+      "type": "TVS Jupiter scooter",
+      "value_inr": 117500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 25-08-2025 ko pratibedak ne apni TVS Jupiter scooter, registration UP14 MH 2581, Raj Nagar ke paas khadi ki thi. Thodi der baad gaadi gayab thi; someone opened the lock with a duplicate key. Keemat lagbhag Rs 117,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "GZB-SAH-H001-2025",
+    "district": "Ghaziabad",
+    "police_station": "Sahibabad",
+    "date_reported": "2025-08-27",
+    "time_reported": "15:18",
+    "date_occurred": "2025-08-26",
+    "time_occurred": "10:52",
+    "sections": [
+      "BNS 331(4)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Farzana Pandey",
+      "father_or_husband_name": "Vikas Nigam",
+      "age": 54,
+      "gender": "F",
+      "occupation": "Teacher",
+      "address": "Crossings Republik, Ghaziabad",
+      "phone": "8000027961"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Crossings Republik, Ghaziabad",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 227000
+    },
+    "language": "en",
+    "narrative": "On the night of 26-08-2025 the house of the complainant near Crossings Republik was empty. Unknown persons cut the window grill and stole cash and gold ornaments. The total loss is about Rs 227,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "LKO-HAZ-H001-2025",
+    "district": "Lucknow",
+    "police_station": "Hazratganj",
+    "date_reported": "2025-11-06",
+    "time_reported": "14:15",
+    "date_occurred": "2025-11-06",
+    "time_occurred": "11:05",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Usha Gupta",
+      "father_or_husband_name": "Rakesh Mishra",
+      "age": 20,
+      "gender": "F",
+      "occupation": "Retired government employee",
+      "address": "Mahanagar, Lucknow",
+      "phone": "9876531494"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Mahanagar, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 185500
+    },
+    "language": "en",
+    "narrative": "On 06-11-2025 the complainant got a call from mobile number 60000 61042. The caller claimed to be from the bank's PAN update desk and said the PAN was not linked and the account was blocked. He asked the complainant to open a link and enter the card details. Soon after, Rs 185,500 was debited and sent to UPI ID verify.77@oksbi.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "KNP-SWA-H001-2026",
+    "district": "Kanpur Nagar",
+    "police_station": "Swaroop Nagar",
+    "date_reported": "2026-01-27",
+    "time_reported": "09:16",
+    "date_occurred": "2026-01-26",
+    "time_occurred": "21:52",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Anita Tiwari",
+      "father_or_husband_name": "Manoj Shukla",
+      "age": 39,
+      "gender": "F",
+      "occupation": "Housewife",
+      "address": "Govind Nagar, Kanpur Nagar",
+      "phone": "7000017163"
+    },
+    "accused": [
+      {
+        "name": "Manoj Saxena",
+        "alias": null,
+        "father_name": "Manoj Kushwaha",
+        "phone": null,
+        "status": "suspected"
+      }
+    ],
+    "place_of_occurrence": "Govind Nagar, Kanpur Nagar",
+    "property": {
+      "type": "TVS Jupiter scooter",
+      "value_inr": 78500
+    },
+    "language": "en",
+    "narrative": "On 26-01-2026 the complainant's TVS Jupiter scooter, registration UP78UB6654, was stolen from near Govind Nagar. Neighbours said two youths were seen pushing it away. Value about Rs 78,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "AGR-SIK-H001-2026",
+    "district": "Agra",
+    "police_station": "Sikandra",
+    "date_reported": "2026-01-03",
+    "time_reported": "11:05",
+    "date_occurred": "2026-01-03",
+    "time_occurred": "14:21",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Imran Shukla",
+      "father_or_husband_name": "Rakesh Rawat",
+      "age": 22,
+      "gender": "M",
+      "occupation": "Shopkeeper",
+      "address": "Lohamandi, Agra",
+      "phone": "6000078064"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 34500
+    },
+    "language": "en",
+    "narrative": "On 03-01-2026 the complainant was withdrawing money at the ATM near Lohamandi when two young men pretended that the machine was stuck and offered help. While helping, one of them exchanged the complainant's card. Later Rs 34,500 was withdrawn from the account.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "KNP-KAK-H003-2026",
+    "district": "Kanpur Nagar",
+    "police_station": "Kakadeo",
+    "date_reported": "2026-02-08",
+    "time_reported": "19:42",
+    "date_occurred": "2026-02-06",
+    "time_occurred": "22:29",
+    "sections": [
+      "BNS 331(4)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Kavita Saxena",
+      "father_or_husband_name": "Vikas Tiwari",
+      "age": 22,
+      "gender": "F",
+      "occupation": "Clerk",
+      "address": "Panki, Kanpur Nagar",
+      "phone": "9000056130"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Panki, Kanpur Nagar",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 177000
+    },
+    "language": "en",
+    "narrative": "On the night of 06-02-2026 the house of the complainant near Panki was empty. Unknown persons cut the window grill and stole cash and gold ornaments. The total loss is about Rs 177,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "VNS-SAR-H001-2025",
+    "district": "Varanasi",
+    "police_station": "Sarnath",
+    "date_reported": "2025-07-29",
+    "time_reported": "21:37",
+    "date_occurred": "2025-07-28",
+    "time_occurred": "07:58",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Anita Khan",
+      "father_or_husband_name": "Manoj Singh",
+      "age": 45,
+      "gender": "F",
+      "occupation": "Driver",
+      "address": "Lanka, Varanasi",
+      "phone": "9000067002"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lanka, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 30000
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 28-07-2025 a person called from mobile number 6000061042, introduced himself as PAN update desk of the bank and warned that the PAN was not linked and the account was blocked. On his instructions the complainant agreed to open a link and enter the card details, after which Rs 30,000 went to UPI ID care94@ybl.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "AGR-HAR-H001-2026",
+    "district": "Agra",
+    "police_station": "Hariparwat",
+    "date_reported": "2026-03-03",
+    "time_reported": "15:45",
+    "date_occurred": "2026-03-02",
+    "time_occurred": "21:56",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Kamal Verma",
+      "father_or_husband_name": "Ajay Dubey",
+      "age": 32,
+      "gender": "M",
+      "occupation": "Pharmacist",
+      "address": "Lohamandi, Agra",
+      "phone": "9876518051"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 250000
+    },
+    "language": "en",
+    "narrative": "On 02-03-2026 the complainant received a video call from 90000 45484. The caller wore a uniform, said he was a Mumbai crime branch inspector and told the complainant that a courier with drugs had been booked in the complainant's name. He said the complainant was under digital arrest on video and must not tell anyone. Out of fear the complainant paid Rs 250,000 to UPI ID kyc.70@ybl.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "LKO-CHO-H002-2025",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2025-12-27",
+    "time_reported": "09:50",
+    "date_occurred": "2025-12-26",
+    "time_occurred": "09:11",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Ritu Nigam",
+      "father_or_husband_name": "Salim Srivastava",
+      "age": 32,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Aliganj, Lucknow",
+      "phone": "6000084640"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aliganj, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 134000
+    },
+    "language": "en",
+    "narrative": "On 26-12-2025 the complainant received a WhatsApp message from +91-9123417554 offering work rating hotels online for commission. After a few small payouts the complainant was added to a Telegram group and told to pay a VIP upgrade fee. The complainant paid Rs 134,000 to UPI ID earn_14@sbi and the group was deleted.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "AGR-SAD-H002-2026",
+    "district": "Agra",
+    "police_station": "Sadar Bazar",
+    "date_reported": "2026-02-27",
+    "time_reported": "13:55",
+    "date_occurred": "2026-02-27",
+    "time_occurred": "06:23",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Alok Ansari",
+      "father_or_husband_name": "Imran Agarwal",
+      "age": 54,
+      "gender": "M",
+      "occupation": "Pharmacist",
+      "address": "Belanganj, Agra",
+      "phone": "6000088264"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Belanganj, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 277000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 27-02-2026 ko number 98765 34763 se video call aaya. Call karne wale ne khud ko Mumbai crime branch inspector bataya aur kaha ki a courier with drugs had been booked in the complainant's name. Usne pratibedak ko digital arrest on video mein rakha aur dara kar Rs 277,000 UPI ID pay_90@ybl par jama karwa liye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "LKO-CHO-H005-2025",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2025-08-29",
+    "time_reported": "15:26",
+    "date_occurred": "2025-08-28",
+    "time_occurred": "02:08",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Manoj Pandey",
+      "father_or_husband_name": "Mukesh Singh",
+      "age": 35,
+      "gender": "M",
+      "occupation": "Private job",
+      "address": "Indira Nagar, Lucknow",
+      "phone": "9000026528"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Indira Nagar, Lucknow",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 52000
+    },
+    "language": "en",
+    "narrative": "The complainant went to an ATM near Indira Nagar on 28-08-2025. Two persons told the complainant that the cash had not come out and in the confusion replaced the card with another one. Messages later showed withdrawals of Rs 52,000. The two then left on a white Swift Dzire car with a number plate with last four digits 6492.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "KNP-KAL-H002-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Kalyanpur",
+    "date_reported": "2025-10-20",
+    "time_reported": "16:58",
+    "date_occurred": "2025-10-19",
+    "time_occurred": "13:20",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Rekha Shukla",
+      "father_or_husband_name": "Mukesh Yadav",
+      "age": 63,
+      "gender": "F",
+      "occupation": "Private job",
+      "address": "Govind Nagar, Kanpur Nagar",
+      "phone": "9000037922"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govind Nagar, Kanpur Nagar",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 97500
+    },
+    "language": "en",
+    "narrative": "On 19-10-2025 the complainant got a call from a private number. The caller claimed to be from the bank's credit card cell and said a large reward balance would lapse. He asked the complainant to read out the one time password. Soon after, Rs 97,500 was debited and sent to a bank account given by the caller.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "LKO-GOM-H002-2026",
+    "district": "Lucknow",
+    "police_station": "Gomti Nagar",
+    "date_reported": "2026-03-18",
+    "time_reported": "19:20",
+    "date_occurred": "2026-03-17",
+    "time_occurred": "23:58",
+    "sections": [
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Yogesh Nigam",
+      "father_or_husband_name": "Naresh Rawat",
+      "age": 60,
+      "gender": "M",
+      "occupation": "Student",
+      "address": "Aminabad, Lucknow",
+      "phone": "9876560524"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aminabad, Lucknow",
+    "property": {
+      "type": "TVS Jupiter scooter",
+      "value_inr": 195000
+    },
+    "language": "en",
+    "narrative": "The complainant parked a TVS Jupiter scooter, registration UP32 VR 3670, outside a shop near Aminabad on 17-03-2026. Within half an hour it was missing; two youths were seen pushing it away. The vehicle is worth about Rs 195,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "KNP-SWA-H001-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Swaroop Nagar",
+    "date_reported": "2025-09-21",
+    "time_reported": "13:45",
+    "date_occurred": "2025-09-21",
+    "time_occurred": "21:39",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Deepak Tiwari",
+      "father_or_husband_name": "Vikas Mishra",
+      "age": 32,
+      "gender": "M",
+      "occupation": "Farmer",
+      "address": "Shastri Nagar, Kanpur Nagar",
+      "phone": "6000024811"
+    },
+    "accused": [
+      {
+        "name": "Imran Mishra",
+        "alias": "Bablu",
+        "father_name": "Pankaj Verma",
+        "phone": null,
+        "status": "suspected"
+      }
+    ],
+    "place_of_occurrence": "Shastri Nagar, Kanpur Nagar",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 49500
+    },
+    "language": "en",
+    "narrative": "The complainant went to an ATM near Shastri Nagar on 21-09-2025. Two persons told the complainant that the cash had not come out and in the confusion replaced the card with another one. Messages later showed withdrawals of Rs 49,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "AGR-TAJ-H002-2025",
+    "district": "Agra",
+    "police_station": "Tajganj",
+    "date_reported": "2025-08-13",
+    "time_reported": "09:55",
+    "date_occurred": "2025-08-12",
+    "time_occurred": "13:54",
+    "sections": [
+      "BNS 331(4)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Naresh Saxena",
+      "father_or_husband_name": "Manoj Mishra",
+      "age": 62,
+      "gender": "M",
+      "occupation": "Shopkeeper",
+      "address": "Dayal Bagh, Agra",
+      "phone": "9123415133"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Dayal Bagh, Agra",
+    "property": {
+      "type": "cash, jewellery and a laptop",
+      "value_inr": 197000
+    },
+    "language": "en",
+    "narrative": "The complainant's family had gone to a wedding and the house near Dayal Bagh was locked. On returning on 12-08-2025 they found that the thieves had broke open the back door and taken jewellery, a laptop and cash worth about Rs 197,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "GZB-KAV-H002-2025",
+    "district": "Ghaziabad",
+    "police_station": "Kavi Nagar",
+    "date_reported": "2025-10-22",
+    "time_reported": "19:48",
+    "date_occurred": "2025-10-21",
+    "time_occurred": "04:36",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Poonam Sharma",
+      "father_or_husband_name": "Salim Singh",
+      "age": 62,
+      "gender": "F",
+      "occupation": "Pharmacist",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "7000023030"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 142000
+    },
+    "language": "en",
+    "narrative": "On 21-10-2025 at about 7 in the morning the complainant was walking near Govindpuram when two men on white TVS Apache with registration number ending 4973 came from behind, asked the way to the hospital and pulled the gold chain from the complainant's neck. The chain was worth about Rs 142,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "VNS-BHE-H001-2026",
+    "district": "Varanasi",
+    "police_station": "Bhelupur",
+    "date_reported": "2026-04-11",
+    "time_reported": "13:45",
+    "date_occurred": "2026-04-11",
+    "time_occurred": "03:05",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Vikas Ansari",
+      "father_or_husband_name": "Kamal Singh",
+      "age": 57,
+      "gender": "M",
+      "occupation": "Farmer",
+      "address": "Lanka, Varanasi",
+      "phone": "7000015310"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lanka, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 5000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 11-04-2026 ko pratibedak ko number 9876513919 se WhatsApp par liking videos for daily income ka offer aaya. Baad mein a tax clearance amount ke naam par Rs 5,000 UPI ID refund.90@axisbank par bhejwa liye gaye aur number band ho gaya.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "AGR-HAR-H003-2025",
+    "district": "Agra",
+    "police_station": "Hariparwat",
+    "date_reported": "2025-10-15",
+    "time_reported": "09:03",
+    "date_occurred": "2025-10-15",
+    "time_occurred": "03:36",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Sarita Saxena",
+      "father_or_husband_name": "Rohit Pandey",
+      "age": 38,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Lohamandi, Agra",
+      "phone": "9000048046"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 58500
+    },
+    "language": "en",
+    "narrative": "On 15-10-2025 the complainant got a call from mobile number 7000056160. The caller claimed to be from the bank's verification officer and said the account would be frozen that evening. He asked the complainant to download a screen sharing app called QuickSupport. Soon after, Rs 58,500 was debited and sent through a payment link.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "LKO-ALI-H001-2026",
+    "district": "Lucknow",
+    "police_station": "Aliganj",
+    "date_reported": "2026-01-04",
+    "time_reported": "16:21",
+    "date_occurred": "2026-01-03",
+    "time_occurred": "06:35",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Rohit Saxena",
+      "father_or_husband_name": "Vikas Mishra",
+      "age": 58,
+      "gender": "M",
+      "occupation": "Shopkeeper",
+      "address": "Mahanagar, Lucknow",
+      "phone": "9000004891"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Mahanagar, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 338000
+    },
+    "language": "en",
+    "narrative": "The complainant states that a man calling from 7000050993 on 03-01-2026 posed as a Mumbai crime branch inspector and claimed a courier with drugs had been booked in the complainant's name. He kept the complainant on digital arrest on video for hours and demanded money to close the matter. The complainant sent Rs 338,000 through a payment link.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "KNP-KAL-H001-2026",
+    "district": "Kanpur Nagar",
+    "police_station": "Kalyanpur",
+    "date_reported": "2026-03-08",
+    "time_reported": "15:02",
+    "date_occurred": "2026-03-07",
+    "time_occurred": "19:01",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Sunita Ansari",
+      "father_or_husband_name": "Kamal Maurya",
+      "age": 69,
+      "gender": "F",
+      "occupation": "Teacher",
+      "address": "Govind Nagar, Kanpur Nagar",
+      "phone": "9000043366"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govind Nagar, Kanpur Nagar",
+    "property": {
+      "type": "Bajaj Pulsar",
+      "value_inr": 138500
+    },
+    "language": "en",
+    "narrative": "On 07-03-2026 the complainant's Bajaj Pulsar, registration UP-78-RV-6315, was stolen from near Govind Nagar. Neighbours said two youths were seen pushing it away. Value about Rs 138,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "LKO-HAZ-H003-2026",
+    "district": "Lucknow",
+    "police_station": "Hazratganj",
+    "date_reported": "2026-01-18",
+    "time_reported": "15:24",
+    "date_occurred": "2026-01-18",
+    "time_occurred": "02:23",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Sunita Yadav",
+      "father_or_husband_name": "Manoj Sharma",
+      "age": 42,
+      "gender": "F",
+      "occupation": "Private job",
+      "address": "Jankipuram, Lucknow",
+      "phone": "9123412152"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Jankipuram, Lucknow",
+    "property": {
+      "type": "Royal Enfield motorcycle",
+      "value_inr": 92500
+    },
+    "language": "en",
+    "narrative": "The complainant parked a Royal Enfield motorcycle, registration U.P. 32 PG 5419, outside a shop near Jankipuram on 18-01-2026. Within half an hour it was missing; two youths were seen pushing it away. The vehicle is worth about Rs 92,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "AGR-TAJ-H001-2026",
+    "district": "Agra",
+    "police_station": "Tajganj",
+    "date_reported": "2026-04-12",
+    "time_reported": "15:59",
+    "date_occurred": "2026-04-11",
+    "time_occurred": "05:27",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Nazia Yadav",
+      "father_or_husband_name": "Manoj Pandey",
+      "age": 76,
+      "gender": "F",
+      "occupation": "Driver",
+      "address": "Lohamandi, Agra",
+      "phone": "7000012669"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 16500
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 11-04-2026 a person called from mobile number 9000058937, introduced himself as PAN update desk of the bank and warned that the PAN was not linked and the account was blocked. On his instructions the complainant agreed to open a link and enter the card details, after which Rs 16,500 went to UPI ID earn75@okaxis.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "GZB-VIJ-H003-2025",
+    "district": "Ghaziabad",
+    "police_station": "Vijay Nagar",
+    "date_reported": "2025-07-13",
+    "time_reported": "14:40",
+    "date_occurred": "2025-07-12",
+    "time_occurred": "02:16",
+    "sections": [
+      "BNS 331(4)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Anita Verma",
+      "father_or_husband_name": "Vinod Yadav",
+      "age": 41,
+      "gender": "F",
+      "occupation": "Nurse",
+      "address": "Raj Nagar, Ghaziabad",
+      "phone": "9000018565"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Raj Nagar, Ghaziabad",
+    "property": {
+      "type": "cash, jewellery and a laptop",
+      "value_inr": 61000
+    },
+    "language": "en",
+    "narrative": "On the night of 12-07-2025 the house of the complainant near Raj Nagar was empty. Unknown persons cut the window grill and stole cash and gold ornaments. The total loss is about Rs 61,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "VNS-CAN-H001-2026",
+    "district": "Varanasi",
+    "police_station": "Cantt",
+    "date_reported": "2026-04-05",
+    "time_reported": "18:37",
+    "date_occurred": "2026-04-05",
+    "time_occurred": "18:49",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Rashmi Singh",
+      "father_or_husband_name": "Ajay Maurya",
+      "age": 33,
+      "gender": "F",
+      "occupation": "Driver",
+      "address": "Lanka, Varanasi",
+      "phone": "9876517198"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lanka, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 19000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 05-04-2026 ko pratibedak ke paas mobile number 9000058937 se phone aaya. Caller ne khud ko bank ka PAN update desk bataya aur kaha ki the PAN was not linked and the account was blocked. Usne bola open a link and enter the card details. Iske baad khate se Rs 19,000 UPI ID verify54@oksbi par chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "GZB-IND-H003-2025",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_reported": "2025-08-23",
+    "time_reported": "16:25",
+    "date_occurred": "2025-08-22",
+    "time_occurred": "14:05",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Rekha Maurya",
+      "father_or_husband_name": "Sunil Sharma",
+      "age": 45,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Crossings Republik, Ghaziabad",
+      "phone": "9876511714"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Crossings Republik, Ghaziabad",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 58000
+    },
+    "language": "en",
+    "narrative": "On 22-08-2025 at about 7 in the morning the complainant was walking near Crossings Republik when two men on white TVS Apache with a number plate with last four digits 4973 came from behind, asked the way to the hospital and pulled the gold chain from the complainant's neck. The chain was worth about Rs 58,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "GZB-VIJ-H002-2026",
+    "district": "Ghaziabad",
+    "police_station": "Vijay Nagar",
+    "date_reported": "2026-06-16",
+    "time_reported": "09:35",
+    "date_occurred": "2026-06-15",
+    "time_occurred": "22:57",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Rekha Mishra",
+      "father_or_husband_name": "Kamal Pandey",
+      "age": 24,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "6000067924"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 71000
+    },
+    "language": "en",
+    "narrative": "The complainant was contacted from +91 6000077991 on 15-06-2026 with an offer of a data entry job from home. The organisers asked for a refundable registration charge before releasing earnings. Rs 71,000 was paid to UPI ID jobs.53@sbi, after which all contact stopped.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "GZB-VIJ-H001-2025",
+    "district": "Ghaziabad",
+    "police_station": "Vijay Nagar",
+    "date_reported": "2025-10-07",
+    "time_reported": "20:38",
+    "date_occurred": "2025-10-03",
+    "time_occurred": "16:21",
+    "sections": [
+      "BNS 331(3)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Yogesh Chauhan",
+      "father_or_husband_name": "Vinod Srivastava",
+      "age": 63,
+      "gender": "M",
+      "occupation": "Farmer",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "9876566960"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "cash, jewellery and a laptop",
+      "value_inr": 222000
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak ka parivar bahar gaya tha aur Govindpuram wala ghar band tha. Dinank 03-10-2025 ko pata chala ki chor cut the window grill aur cash and gold ornaments chura le gaye, keemat lagbhag Rs 222,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "LKO-ALI-H004-2026",
+    "district": "Lucknow",
+    "police_station": "Aliganj",
+    "date_reported": "2026-01-12",
+    "time_reported": "12:35",
+    "date_occurred": "2026-01-10",
+    "time_occurred": "04:12",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Rashmi Tiwari",
+      "father_or_husband_name": "Vinod Dubey",
+      "age": 40,
+      "gender": "F",
+      "occupation": "Businessman",
+      "address": "Mahanagar, Lucknow",
+      "phone": "9123428196"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Mahanagar, Lucknow",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 40500
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak dinank 10-01-2026 ko Mahanagar ke ATM par gaye the. Do ladke pretended that the machine was stuck and offered help aur madad ke bahane card badal diya. Baad mein khate se Rs 40,500 nikal liye gaye. Dono silver Hyundai i10 car with number plate ending in 7683 par bhag gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "GZB-SAH-H004-2025",
+    "district": "Ghaziabad",
+    "police_station": "Sahibabad",
+    "date_reported": "2025-11-17",
+    "time_reported": "16:10",
+    "date_occurred": "2025-11-16",
+    "time_occurred": "09:59",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Harish Saxena",
+      "father_or_husband_name": "Vikas Chauhan",
+      "age": 72,
+      "gender": "M",
+      "occupation": "Retired government employee",
+      "address": "Raj Nagar, Ghaziabad",
+      "phone": "8000044143"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Raj Nagar, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 218500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 16-11-2025 ko pratibedak ke paas ek private number se phone aaya. Caller ne khud ko bank ka PAN update desk bataya aur kaha ki the PAN was not linked and the account was blocked. Usne bola open a link and enter the card details. Iske baad khate se Rs 218,500 UPI ID desk_44@hdfcbank par chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "VNS-SAR-H001-2026",
+    "district": "Varanasi",
+    "police_station": "Sarnath",
+    "date_reported": "2026-03-29",
+    "time_reported": "14:58",
+    "date_occurred": "2026-03-27",
+    "time_occurred": "16:16",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Vinod Dubey",
+      "father_or_husband_name": "Harish Shukla",
+      "age": 51,
+      "gender": "M",
+      "occupation": "Businessman",
+      "address": "Sigra, Varanasi",
+      "phone": "9000075434"
+    },
+    "accused": [
+      {
+        "name": "Sanjeev Sharma",
+        "alias": "Pappu",
+        "father_name": "Yogesh Gupta",
+        "phone": null,
+        "status": "suspected"
+      }
+    ],
+    "place_of_occurrence": "Sigra, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 157500
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 27-03-2026 a person called from mobile number 9000089807, introduced himself as PAN update desk of the bank and warned that the PAN was not linked and the account was blocked. On his instructions the complainant agreed to open a link and enter the card details, after which Rs 157,500 went to UPI ID earn.57@okaxis.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "LKO-CHO-H003-2026",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2026-01-27",
+    "time_reported": "15:33",
+    "date_occurred": "2026-01-26",
+    "time_occurred": "13:43",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Naresh Yadav",
+      "father_or_husband_name": "Kamal Nigam",
+      "age": 33,
+      "gender": "M",
+      "occupation": "Teacher",
+      "address": "Jankipuram, Lucknow",
+      "phone": "7000088618"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Jankipuram, Lucknow",
+    "property": {
+      "type": "Royal Enfield motorcycle",
+      "value_inr": 120500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 26-01-2026 ko pratibedak ne apni Royal Enfield motorcycle Jankipuram ke paas khadi ki thi. Thodi der baad gaadi gayab thi; two youths were seen pushing it away. Keemat lagbhag Rs 120,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "KNP-KAL-H003-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Kalyanpur",
+    "date_reported": "2025-11-23",
+    "time_reported": "11:40",
+    "date_occurred": "2025-11-23",
+    "time_occurred": "18:19",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Yogesh Maurya",
+      "father_or_husband_name": "Vikas Kushwaha",
+      "age": 19,
+      "gender": "M",
+      "occupation": "Driver",
+      "address": "Panki, Kanpur Nagar",
+      "phone": "9000008833"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Panki, Kanpur Nagar",
+    "property": {
+      "type": "gold mangalsutra",
+      "value_inr": 88000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 23-11-2025 ko 8 in the evening pratibedak Panki ke paas paidal ja rahe the. a motorcycle par sawar do log aaye, slowed down beside the complainant aur gale se sone ki chain kheench kar bhag gaye. Chain ki keemat lagbhag Rs 88,000 thi.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "AGR-SAD-H005-2026",
+    "district": "Agra",
+    "police_station": "Sadar Bazar",
+    "date_reported": "2026-02-19",
+    "time_reported": "16:37",
+    "date_occurred": "2026-02-17",
+    "time_occurred": "16:10",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Pooja Pandey",
+      "father_or_husband_name": "Sanjeev Dubey",
+      "age": 70,
+      "gender": "F",
+      "occupation": "Housewife",
+      "address": "Kamla Nagar, Agra",
+      "phone": "8000000059"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kamla Nagar, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 51500
+    },
+    "language": "en",
+    "narrative": "On 17-02-2026 the complainant got a call from mobile number 700 004 7820. The caller claimed to be from the bank's PAN update desk and said the PAN was not linked and the account was blocked. He asked the complainant to open a link and enter the card details. Soon after, Rs 51,500 was debited and sent to UPI ID verify.76@hdfcbank.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "AGR-SAD-H004-2026",
+    "district": "Agra",
+    "police_station": "Sadar Bazar",
+    "date_reported": "2026-04-04",
+    "time_reported": "16:57",
+    "date_occurred": "2026-04-03",
+    "time_occurred": "06:26",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Poonam Shukla",
+      "father_or_husband_name": "Sunil Tiwari",
+      "age": 27,
+      "gender": "F",
+      "occupation": "Teacher",
+      "address": "Kamla Nagar, Agra",
+      "phone": "9000074290"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kamla Nagar, Agra",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 33500
+    },
+    "language": "en",
+    "narrative": "The complainant went to an ATM near Kamla Nagar on 03-04-2026. Two persons told the complainant that the cash had not come out and in the confusion replaced the card with another one. Messages later showed withdrawals of Rs 33,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "GZB-KAV-H004-2025",
+    "district": "Ghaziabad",
+    "police_station": "Kavi Nagar",
+    "date_reported": "2025-08-30",
+    "time_reported": "17:22",
+    "date_occurred": "2025-08-30",
+    "time_occurred": "20:33",
+    "sections": [
+      "BNS 331(4)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Deepak Rawat",
+      "father_or_husband_name": "Vinod Srivastava",
+      "age": 39,
+      "gender": "M",
+      "occupation": "Housewife",
+      "address": "Kaushambi, Ghaziabad",
+      "phone": "9000012676"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kaushambi, Ghaziabad",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 73000
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak ka parivar bahar gaya tha aur Kaushambi wala ghar band tha. Dinank 30-08-2025 ko pata chala ki chor cut the window grill aur cash and gold ornaments chura le gaye, keemat lagbhag Rs 73,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "GZB-SAH-H006-2025",
+    "district": "Ghaziabad",
+    "police_station": "Sahibabad",
+    "date_reported": "2025-11-11",
+    "time_reported": "09:03",
+    "date_occurred": "2025-11-09",
+    "time_occurred": "19:21",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Ajay Rawat",
+      "father_or_husband_name": "Manoj Agarwal",
+      "age": 56,
+      "gender": "M",
+      "occupation": "Teacher",
+      "address": "Vaishali, Ghaziabad",
+      "phone": "9123418190"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Vaishali, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 136000
+    },
+    "language": "en",
+    "narrative": "On 09-11-2025 the complainant received a WhatsApp message from 60000 69347 offering liking videos for daily income. After a few small payouts the complainant was added to a Telegram group and told to pay a tax clearance amount. The complainant paid Rs 136,000 to UPI ID jobs_27@okicici and the group was deleted.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "AGR-HAR-H002-2025",
+    "district": "Agra",
+    "police_station": "Hariparwat",
+    "date_reported": "2025-09-05",
+    "time_reported": "15:25",
+    "date_occurred": "2025-09-05",
+    "time_occurred": "03:51",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Meena Kushwaha",
+      "father_or_husband_name": "Vinod Rawat",
+      "age": 19,
+      "gender": "F",
+      "occupation": "Retired government employee",
+      "address": "Shahganj, Agra",
+      "phone": "8000006699"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Shahganj, Agra",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 173000
+    },
+    "language": "en",
+    "narrative": "On 05-09-2025 at about 7 in the morning the complainant was walking near Shahganj when two men on white Honda Activa came from behind, asked the way to the hospital and pulled the gold chain from the complainant's neck. The chain was worth about Rs 173,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "KNP-SWA-H002-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Swaroop Nagar",
+    "date_reported": "2025-10-02",
+    "time_reported": "20:23",
+    "date_occurred": "2025-10-01",
+    "time_occurred": "00:26",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Deepak Ansari",
+      "father_or_husband_name": "Pankaj Saxena",
+      "age": 60,
+      "gender": "M",
+      "occupation": "Student",
+      "address": "Kidwai Nagar, Kanpur Nagar",
+      "phone": "9123481441"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kidwai Nagar, Kanpur Nagar",
+    "property": {
+      "type": "TVS Jupiter scooter",
+      "value_inr": 205000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 01-10-2025 ko pratibedak ne apni TVS Jupiter scooter, registration UP78PC9532, Kidwai Nagar ke paas khadi ki thi. Thodi der baad gaadi gayab thi; someone opened the lock with a duplicate key. Keemat lagbhag Rs 205,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "KNP-KAL-H002-2026",
+    "district": "Kanpur Nagar",
+    "police_station": "Kalyanpur",
+    "date_reported": "2026-04-21",
+    "time_reported": "17:28",
+    "date_occurred": "2026-04-20",
+    "time_occurred": "13:52",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Arvind Srivastava",
+      "father_or_husband_name": "Arvind Tiwari",
+      "age": 37,
+      "gender": "M",
+      "occupation": "Retired government employee",
+      "address": "Shastri Nagar, Kanpur Nagar",
+      "phone": "9876511656"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Shastri Nagar, Kanpur Nagar",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 47000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 20-04-2026 ko pratibedak ko number +91-9123482261 se WhatsApp par work rating hotels online for commission ka offer aaya. Baad mein a VIP upgrade fee ke naam par Rs 47,000 ek bank account mein bhejwa liye gaye aur number band ho gaya.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "LKO-GOM-H004-2026",
+    "district": "Lucknow",
+    "police_station": "Gomti Nagar",
+    "date_reported": "2026-01-26",
+    "time_reported": "17:03",
+    "date_occurred": "2026-01-24",
+    "time_occurred": "17:24",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Meena Sharma",
+      "father_or_husband_name": "Imran Agarwal",
+      "age": 33,
+      "gender": "F",
+      "occupation": "Nurse",
+      "address": "Mahanagar, Lucknow",
+      "phone": "6000035886"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Mahanagar, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 292000
+    },
+    "language": "en",
+    "narrative": "On 24-01-2026 the complainant received a video call from +91-9876573072. The caller wore a uniform, said he was a Mumbai crime branch inspector and told the complainant that a courier with drugs had been booked in the complainant's name. He said the complainant was under digital arrest on video and must not tell anyone. Out of fear the complainant paid Rs 292,000 through a payment link.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "LKO-CHO-H001-2025",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2025-11-13",
+    "time_reported": "10:25",
+    "date_occurred": "2025-11-13",
+    "time_occurred": "05:33",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Kavita Singh",
+      "father_or_husband_name": "Imran Sharma",
+      "age": 69,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Aliganj, Lucknow",
+      "phone": "9876583062"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aliganj, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 782000
+    },
+    "language": "en",
+    "narrative": "On 13-11-2025 the complainant received a video call from 987 651 3919. The caller wore a uniform, said he was a Mumbai crime branch inspector and told the complainant that a courier with drugs had been booked in the complainant's name. He said the complainant was under digital arrest on video and must not tell anyone. Out of fear the complainant paid Rs 782,000 to UPI ID pay_94@hdfcbank.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "KNP-KAL-H004-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Kalyanpur",
+    "date_reported": "2025-09-12",
+    "time_reported": "20:41",
+    "date_occurred": "2025-09-11",
+    "time_occurred": "13:09",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Ritu Rawat",
+      "father_or_husband_name": "Mukesh Khan",
+      "age": 76,
+      "gender": "F",
+      "occupation": "Housewife",
+      "address": "Panki, Kanpur Nagar",
+      "phone": "9876577468"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Panki, Kanpur Nagar",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 45500
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak dinank 11-09-2025 ko Panki ke ATM par gaye the. Do ladke told the complainant that the cash had not come out aur madad ke bahane card badal diya. Baad mein khate se Rs 45,500 nikal liye gaye. Dono silver Hyundai i10 car with number plate ending in 2472 par bhag gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "AGR-SAD-H001-2025",
+    "district": "Agra",
+    "police_station": "Sadar Bazar",
+    "date_reported": "2025-10-09",
+    "time_reported": "11:51",
+    "date_occurred": "2025-10-08",
+    "time_occurred": "14:14",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Priya Rawat",
+      "father_or_husband_name": "Mukesh Saxena",
+      "age": 72,
+      "gender": "F",
+      "occupation": "Pharmacist",
+      "address": "Dayal Bagh, Agra",
+      "phone": "9876550020"
+    },
+    "accused": [
+      {
+        "name": "Rohit Chauhan",
+        "alias": "Lallan",
+        "father_name": "Kamal Chauhan",
+        "phone": null,
+        "status": "suspected"
+      }
+    ],
+    "place_of_occurrence": "Dayal Bagh, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 134500
+    },
+    "language": "en",
+    "narrative": "The complainant was contacted from +91 6000024732 on 08-10-2025 with an offer of a data entry job from home. The organisers asked for a refundable registration charge before releasing earnings. Rs 134,500 was paid to UPI ID help.73@ybl, after which all contact stopped.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "GZB-KAV-H006-2025",
+    "district": "Ghaziabad",
+    "police_station": "Kavi Nagar",
+    "date_reported": "2025-09-03",
+    "time_reported": "09:39",
+    "date_occurred": "2025-09-01",
+    "time_occurred": "22:20",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Nazia Kushwaha",
+      "father_or_husband_name": "Sunil Nigam",
+      "age": 73,
+      "gender": "F",
+      "occupation": "Clerk",
+      "address": "Raj Nagar, Ghaziabad",
+      "phone": "7000018792"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Raj Nagar, Ghaziabad",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 145500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 01-09-2025 ko pratibedak ko number 800 004 1588 se WhatsApp par work rating hotels online for commission ka offer aaya. Baad mein a VIP upgrade fee ke naam par Rs 145,500 ek bank account mein bhejwa liye gaye aur number band ho gaya.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "VNS-LAN-H003-2025",
+    "district": "Varanasi",
+    "police_station": "Lanka",
+    "date_reported": "2025-07-03",
+    "time_reported": "12:42",
+    "date_occurred": "2025-07-02",
+    "time_occurred": "11:05",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 317(2)"
+    ],
+    "complainant": {
+      "name": "Farzana Shukla",
+      "father_or_husband_name": "Mukesh Nigam",
+      "age": 59,
+      "gender": "F",
+      "occupation": "Retired government employee",
+      "address": "Bhelupur, Varanasi",
+      "phone": "9123479787"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Bhelupur, Varanasi",
+    "property": {
+      "type": "TVS Jupiter scooter",
+      "value_inr": 124000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 02-07-2025 ko pratibedak ne apni TVS Jupiter scooter, registration UP65WE3340, Bhelupur ke paas khadi ki thi. Thodi der baad gaadi gayab thi; two youths were seen pushing it away. Keemat lagbhag Rs 124,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "GZB-SAH-H003-2025",
+    "district": "Ghaziabad",
+    "police_station": "Sahibabad",
+    "date_reported": "2025-10-11",
+    "time_reported": "13:55",
+    "date_occurred": "2025-10-11",
+    "time_occurred": "23:55",
+    "sections": [
+      "BNS 331(4)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Sarita Ansari",
+      "father_or_husband_name": "Vikas Srivastava",
+      "age": 32,
+      "gender": "F",
+      "occupation": "Nurse",
+      "address": "Crossings Republik, Ghaziabad",
+      "phone": "6000080972"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Crossings Republik, Ghaziabad",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 36500
+    },
+    "language": "en",
+    "narrative": "On the night of 11-10-2025 the house of the complainant near Crossings Republik was empty. Unknown persons cut the window grill and stole cash and gold ornaments. The total loss is about Rs 36,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "VNS-CAN-H002-2026",
+    "district": "Varanasi",
+    "police_station": "Cantt",
+    "date_reported": "2026-02-12",
+    "time_reported": "20:32",
+    "date_occurred": "2026-02-12",
+    "time_occurred": "04:10",
+    "sections": [
+      "BNS 331(4)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Geeta Sharma",
+      "father_or_husband_name": "Salim Sharma",
+      "age": 24,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Pandeypur, Varanasi",
+      "phone": "6000080823"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Pandeypur, Varanasi",
+    "property": {
+      "type": "cash, jewellery and a laptop",
+      "value_inr": 87500
+    },
+    "language": "en",
+    "narrative": "The complainant's family had gone to a wedding and the house near Pandeypur was locked. On returning on 12-02-2026 they found that the thieves had broke open the back door and taken jewellery, a laptop and cash worth about Rs 87,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "VNS-BHE-H001-2025",
+    "district": "Varanasi",
+    "police_station": "Bhelupur",
+    "date_reported": "2025-08-16",
+    "time_reported": "12:48",
+    "date_occurred": "2025-08-15",
+    "time_occurred": "13:18",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Deepak Nigam",
+      "father_or_husband_name": "Vinod Maurya",
+      "age": 46,
+      "gender": "M",
+      "occupation": "Retired government employee",
+      "address": "Pandeypur, Varanasi",
+      "phone": "9000051975"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Pandeypur, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 52000
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 15-08-2025 a person called from mobile number 8000055400, introduced himself as PAN update desk of the bank and warned that the PAN was not linked and the account was blocked. On his instructions the complainant agreed to open a link and enter the card details, after which Rs 52,000 went to UPI ID pay_25@paytm.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "LKO-CHO-H004-2025",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2025-11-28",
+    "time_reported": "18:54",
+    "date_occurred": "2025-11-26",
+    "time_occurred": "23:59",
+    "sections": [
+      "BNS 331(4)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Nazia Yadav",
+      "father_or_husband_name": "Salim Maurya",
+      "age": 29,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Aminabad, Lucknow",
+      "phone": "9876545280"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aminabad, Lucknow",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 358500
+    },
+    "language": "en",
+    "narrative": "The complainant's family had gone to a wedding and the house near Aminabad was locked. On returning on 26-11-2025 they found that the thieves had cut the window grill and taken cash and gold ornaments worth about Rs 358,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "AGR-SAD-H001-2026",
+    "district": "Agra",
+    "police_station": "Sadar Bazar",
+    "date_reported": "2026-02-09",
+    "time_reported": "10:06",
+    "date_occurred": "2026-02-09",
+    "time_occurred": "21:03",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Vikas Pandey",
+      "father_or_husband_name": "Pankaj Yadav",
+      "age": 51,
+      "gender": "M",
+      "occupation": "Clerk",
+      "address": "Lohamandi, Agra",
+      "phone": "7000077084"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Lohamandi, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 324500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 09-02-2026 ko number +91 8000046098 se video call aaya. Call karne wale ne khud ko Mumbai crime branch inspector bataya aur kaha ki a courier with drugs had been booked in the complainant's name. Usne pratibedak ko digital arrest on video mein rakha aur dara kar Rs 324,500 UPI ID earn_45@ybl par jama karwa liye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "GZB-IND-H003-2026",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_reported": "2026-03-30",
+    "time_reported": "11:25",
+    "date_occurred": "2026-03-29",
+    "time_occurred": "12:30",
+    "sections": [
+      "BNS 304(2)"
+    ],
+    "complainant": {
+      "name": "Ritu Tiwari",
+      "father_or_husband_name": "Salim Gupta",
+      "age": 38,
+      "gender": "F",
+      "occupation": "Driver",
+      "address": "Kaushambi, Ghaziabad",
+      "phone": "8000018116"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kaushambi, Ghaziabad",
+    "property": {
+      "type": "gold mangalsutra",
+      "value_inr": 70500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 29-03-2026 ko 7 in the morning pratibedak Kaushambi ke paas paidal ja rahe the. black Bajaj Pulsar with number plate ending in 5596 par sawar do log aaye, asked the way to the hospital aur gale se sone ki chain kheench kar bhag gaye. Chain ki keemat lagbhag Rs 70,500 thi.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "LKO-ALI-H005-2026",
+    "district": "Lucknow",
+    "police_station": "Aliganj",
+    "date_reported": "2026-04-27",
+    "time_reported": "17:56",
+    "date_occurred": "2026-04-26",
+    "time_occurred": "17:51",
+    "sections": [
+      "BNS 304(2)"
+    ],
+    "complainant": {
+      "name": "Mukesh Pandey",
+      "father_or_husband_name": "Naresh Maurya",
+      "age": 38,
+      "gender": "M",
+      "occupation": "Farmer",
+      "address": "Jankipuram, Lucknow",
+      "phone": "9123451236"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Jankipuram, Lucknow",
+    "property": {
+      "type": "gold mangalsutra",
+      "value_inr": 127000
+    },
+    "language": "en",
+    "narrative": "On 26-04-2026 at about 7 in the morning the complainant was walking near Jankipuram when two men on black Bajaj Pulsar with a number plate with last four digits 5604 came from behind, asked the way to the hospital and pulled the gold chain from the complainant's neck. The chain was worth about Rs 127,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "LKO-GOM-H001-2026",
+    "district": "Lucknow",
+    "police_station": "Gomti Nagar",
+    "date_reported": "2026-01-11",
+    "time_reported": "16:30",
+    "date_occurred": "2026-01-11",
+    "time_occurred": "14:07",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Farzana Agarwal",
+      "father_or_husband_name": "Vikas Tiwari",
+      "age": 33,
+      "gender": "F",
+      "occupation": "Teacher",
+      "address": "Indira Nagar, Lucknow",
+      "phone": "9000059521"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Indira Nagar, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 559500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 11-01-2026 ko number 900 004 5484 se video call aaya. Call karne wale ne khud ko Mumbai crime branch inspector bataya aur kaha ki a courier with drugs had been booked in the complainant's name. Usne pratibedak ko digital arrest on video mein rakha aur dara kar Rs 559,500 UPI ID kyc.70@ybl par jama karwa liye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "VNS-CAN-H003-2025",
+    "district": "Varanasi",
+    "police_station": "Cantt",
+    "date_reported": "2025-08-30",
+    "time_reported": "18:22",
+    "date_occurred": "2025-08-29",
+    "time_occurred": "22:52",
+    "sections": [
+      "BNS 331(3)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Deepak Mishra",
+      "father_or_husband_name": "Salim Kushwaha",
+      "age": 56,
+      "gender": "M",
+      "occupation": "Clerk",
+      "address": "Sarnath, Varanasi",
+      "phone": "9123412976"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Sarnath, Varanasi",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 224500
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak ka parivar bahar gaya tha aur Sarnath wala ghar band tha. Dinank 29-08-2025 ko pata chala ki chor broke open the back door aur jewellery, a laptop and cash chura le gaye, keemat lagbhag Rs 224,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "VNS-SAR-H002-2025",
+    "district": "Varanasi",
+    "police_station": "Sarnath",
+    "date_reported": "2025-09-13",
+    "time_reported": "15:54",
+    "date_occurred": "2025-09-13",
+    "time_occurred": "10:20",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66C"
+    ],
+    "complainant": {
+      "name": "Kavita Shukla",
+      "father_or_husband_name": "Rakesh Maurya",
+      "age": 24,
+      "gender": "F",
+      "occupation": "Private job",
+      "address": "Pandeypur, Varanasi",
+      "phone": "9123444322"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Pandeypur, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 17000
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 13-09-2025 a person called from mobile number 912 342 2353, introduced himself as credit card cell of the bank and warned that a large reward balance would lapse. On his instructions the complainant agreed to read out the one time password, after which Rs 17,000 went to a bank account given by the caller.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "LKO-CHO-H001-2026",
+    "district": "Lucknow",
+    "police_station": "Chowk",
+    "date_reported": "2026-02-23",
+    "time_reported": "08:17",
+    "date_occurred": "2026-02-23",
+    "time_occurred": "17:30",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Seema Singh",
+      "father_or_husband_name": "Arvind Khan",
+      "age": 27,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Jankipuram, Lucknow",
+      "phone": "9876511723"
+    },
+    "accused": [
+      {
+        "name": "Gaurav Saxena",
+        "alias": null,
+        "father_name": "Alok Singh",
+        "phone": null,
+        "status": "known"
+      }
+    ],
+    "place_of_occurrence": "Jankipuram, Lucknow",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 784000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 23-02-2026 ko number 70000 03774 se video call aaya. Call karne wale ne khud ko Mumbai crime branch inspector bataya aur kaha ki a courier with drugs had been booked in the complainant's name. Usne pratibedak ko digital arrest on video mein rakha aur dara kar Rs 784,000 UPI ID support.94@paytm par jama karwa liye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "GZB-IND-H002-2025",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_reported": "2025-11-04",
+    "time_reported": "21:12",
+    "date_occurred": "2025-10-31",
+    "time_occurred": "20:41",
+    "sections": [
+      "BNS 304(2)"
+    ],
+    "complainant": {
+      "name": "Nazia Dubey",
+      "father_or_husband_name": "Sunil Chauhan",
+      "age": 24,
+      "gender": "F",
+      "occupation": "Nurse",
+      "address": "Vaishali, Ghaziabad",
+      "phone": "9123408586"
+    },
+    "accused": [
+      {
+        "name": "Kamal Pandey",
+        "alias": "Pappu",
+        "father_name": "Rakesh Verma",
+        "phone": null,
+        "status": "known"
+      }
+    ],
+    "place_of_occurrence": "Vaishali, Ghaziabad",
+    "property": {
+      "type": "gold chain",
+      "value_inr": 69500
+    },
+    "language": "en",
+    "narrative": "On 31-10-2025 at about 7 in the morning the complainant was walking near Vaishali when two men on blue Royal Enfield motorcycle came from behind, asked the way to the hospital and pulled the gold chain from the complainant's neck. The chain was worth about Rs 69,500.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI P. S. Chauhan"
+  },
+  {
+    "fir_id": "AGR-SIK-H002-2025",
+    "district": "Agra",
+    "police_station": "Sikandra",
+    "date_reported": "2025-08-25",
+    "time_reported": "12:18",
+    "date_occurred": "2025-08-25",
+    "time_occurred": "18:29",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Neha Khan",
+      "father_or_husband_name": "Alok Sharma",
+      "age": 54,
+      "gender": "F",
+      "occupation": "Accountant",
+      "address": "Shahganj, Agra",
+      "phone": "7000088357"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Shahganj, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 118500
+    },
+    "language": "en",
+    "narrative": "On 25-08-2025 the complainant received a WhatsApp message from 8000056530 offering a data entry job from home. After a few small payouts the complainant was added to a Telegram group and told to pay a refundable registration charge. The complainant paid Rs 118,500 through a payment link and the group was deleted.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "AGR-SIK-H003-2025",
+    "district": "Agra",
+    "police_station": "Sikandra",
+    "date_reported": "2025-09-18",
+    "time_reported": "17:41",
+    "date_occurred": "2025-09-18",
+    "time_occurred": "19:26",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Asha Pandey",
+      "father_or_husband_name": "Salim Khan",
+      "age": 19,
+      "gender": "F",
+      "occupation": "Teacher",
+      "address": "Kamla Nagar, Agra",
+      "phone": "8000083397"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Kamla Nagar, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 49000
+    },
+    "language": "en",
+    "narrative": "On 18-09-2025 the complainant received a WhatsApp message from 912 348 2966 offering a data entry job from home. After a few small payouts the complainant was added to a Telegram group and told to pay a refundable registration charge. The complainant paid Rs 49,000 to UPI ID secure92@oksbi and the group was deleted.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "AGR-TAJ-H004-2026",
+    "district": "Agra",
+    "police_station": "Tajganj",
+    "date_reported": "2026-03-12",
+    "time_reported": "10:42",
+    "date_occurred": "2026-03-11",
+    "time_occurred": "10:52",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Pankaj Dubey",
+      "father_or_husband_name": "Pankaj Ansari",
+      "age": 76,
+      "gender": "M",
+      "occupation": "Farmer",
+      "address": "Belanganj, Agra",
+      "phone": "6000080611"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Belanganj, Agra",
+    "property": {
+      "type": "gold mangalsutra",
+      "value_inr": 83500
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 11-03-2026 ko 7 in the morning pratibedak Belanganj ke paas paidal ja rahe the. a motorcycle par sawar do log aaye, asked the way to the hospital aur gale se sone ki chain kheench kar bhag gaye. Chain ki keemat lagbhag Rs 83,500 thi.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "AGR-HAR-H002-2026",
+    "district": "Agra",
+    "police_station": "Hariparwat",
+    "date_reported": "2026-06-18",
+    "time_reported": "14:39",
+    "date_occurred": "2026-06-17",
+    "time_occurred": "16:14",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Deepak Mishra",
+      "father_or_husband_name": "Vikas Nigam",
+      "age": 21,
+      "gender": "M",
+      "occupation": "Retired government employee",
+      "address": "Shahganj, Agra",
+      "phone": "9123422762"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Shahganj, Agra",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 69500
+    },
+    "language": "en",
+    "narrative": "On 17-06-2026 the complainant was withdrawing money at the ATM near Shahganj when two young men told the complainant that the cash had not come out. While helping, one of them exchanged the complainant's card. Later Rs 69,500 was withdrawn from the account.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "AGR-SIK-H004-2025",
+    "district": "Agra",
+    "police_station": "Sikandra",
+    "date_reported": "2025-09-10",
+    "time_reported": "16:55",
+    "date_occurred": "2025-09-10",
+    "time_occurred": "05:48",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Pooja Ansari",
+      "father_or_husband_name": "Gaurav Dubey",
+      "age": 74,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Belanganj, Agra",
+      "phone": "9123413941"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Belanganj, Agra",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 135000
+    },
+    "language": "en",
+    "narrative": "The complainant was contacted from +91-6000024732 on 10-09-2025 with an offer of a data entry job from home. The organisers asked for a refundable registration charge before releasing earnings. Rs 135,000 was paid through a payment link, after which all contact stopped.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "VNS-BHE-H004-2025",
+    "district": "Varanasi",
+    "police_station": "Bhelupur",
+    "date_reported": "2025-11-12",
+    "time_reported": "13:09",
+    "date_occurred": "2025-11-12",
+    "time_occurred": "01:02",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 303(2)"
+    ],
+    "complainant": {
+      "name": "Manoj Kushwaha",
+      "father_or_husband_name": "Rohit Rawat",
+      "age": 52,
+      "gender": "M",
+      "occupation": "Housewife",
+      "address": "Pandeypur, Varanasi",
+      "phone": "8000000291"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Pandeypur, Varanasi",
+    "property": {
+      "type": "cash withdrawn from account",
+      "value_inr": 39500
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak dinank 12-11-2025 ko Pandeypur ke ATM par gaye the. Do ladke pretended that the machine was stuck and offered help aur madad ke bahane card badal diya. Baad mein khate se Rs 39,500 nikal liye gaye. Dono white Swift Dzire car with number plate ending in 1503 par bhag gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI M. L. Verma"
+  },
+  {
+    "fir_id": "VNS-SAR-H003-2026",
+    "district": "Varanasi",
+    "police_station": "Sarnath",
+    "date_reported": "2026-02-10",
+    "time_reported": "12:46",
+    "date_occurred": "2026-02-06",
+    "time_occurred": "12:48",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Meena Kushwaha",
+      "father_or_husband_name": "Gaurav Verma",
+      "age": 65,
+      "gender": "F",
+      "occupation": "Driver",
+      "address": "Pandeypur, Varanasi",
+      "phone": "7000050107"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Pandeypur, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 116000
+    },
+    "language": "en",
+    "narrative": "On 06-02-2026 the complainant got a call from mobile number 9123433142. The caller claimed to be from the bank's verification officer and said the account would be frozen that evening. He asked the complainant to download a screen sharing app called QuickSupport. Soon after, Rs 116,000 was debited and sent to a bank account given by the caller.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "KNP-KAL-H001-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Kalyanpur",
+    "date_reported": "2025-08-08",
+    "time_reported": "20:09",
+    "date_occurred": "2025-08-08",
+    "time_occurred": "17:14",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Rashmi Shukla",
+      "father_or_husband_name": "Imran Rawat",
+      "age": 57,
+      "gender": "F",
+      "occupation": "Farmer",
+      "address": "Panki, Kanpur Nagar",
+      "phone": "9876506322"
+    },
+    "accused": [
+      {
+        "name": "Imran Mishra",
+        "alias": "Bablu",
+        "father_name": "Pankaj Verma",
+        "phone": null,
+        "status": "suspected"
+      }
+    ],
+    "place_of_occurrence": "Panki, Kanpur Nagar",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 76500
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak dinank 08-08-2025 ko Panki ke ATM par gaye the. Do ladke told the complainant that the cash had not come out aur madad ke bahane card badal diya. Baad mein khate se Rs 76,500 nikal liye gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI N. K. Maurya"
+  },
+  {
+    "fir_id": "LKO-ALI-H003-2026",
+    "district": "Lucknow",
+    "police_station": "Aliganj",
+    "date_reported": "2026-01-07",
+    "time_reported": "08:27",
+    "date_occurred": "2026-01-07",
+    "time_occurred": "11:50",
+    "sections": [
+      "BNS 303(2)",
+      "BNS 319(2)"
+    ],
+    "complainant": {
+      "name": "Deepak Singh",
+      "father_or_husband_name": "Salim Shukla",
+      "age": 24,
+      "gender": "M",
+      "occupation": "Nurse",
+      "address": "Aliganj, Lucknow",
+      "phone": "8000065118"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Aliganj, Lucknow",
+    "property": {
+      "type": "cash (ATM withdrawal)",
+      "value_inr": 22500
+    },
+    "language": "hinglish",
+    "narrative": "Pratibedak dinank 07-01-2026 ko Aliganj ke ATM par gaye the. Do ladke told the complainant that the cash had not come out aur madad ke bahane card badal diya. Baad mein khate se Rs 22,500 nikal liye gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  },
+  {
+    "fir_id": "VNS-LAN-H002-2025",
+    "district": "Varanasi",
+    "police_station": "Lanka",
+    "date_reported": "2025-10-18",
+    "time_reported": "09:08",
+    "date_occurred": "2025-10-14",
+    "time_occurred": "11:44",
+    "sections": [
+      "BNS 318(4)",
+      "BNS 319(2)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Usha Mishra",
+      "father_or_husband_name": "Rakesh Chauhan",
+      "age": 59,
+      "gender": "F",
+      "occupation": "Nurse",
+      "address": "Bhelupur, Varanasi",
+      "phone": "6000048347"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Bhelupur, Varanasi",
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 208000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 14-10-2025 ko pratibedak ke paas mobile number 912 348 0812 se phone aaya. Caller ne khud ko bank ka verification officer bataya aur kaha ki the account would be frozen that evening. Usne bola download a screen sharing app called QuickSupport. Iske baad khate se Rs 208,000 ek bank account mein chale gaye.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "GZB-KAV-H003-2025",
+    "district": "Ghaziabad",
+    "police_station": "Kavi Nagar",
+    "date_reported": "2025-10-02",
+    "time_reported": "10:26",
+    "date_occurred": "2025-09-30",
+    "time_occurred": "08:01",
+    "sections": [
+      "BNS 331(3)",
+      "BNS 305(a)"
+    ],
+    "complainant": {
+      "name": "Ajay Sharma",
+      "father_or_husband_name": "Yogesh Chauhan",
+      "age": 28,
+      "gender": "M",
+      "occupation": "Student",
+      "address": "Govindpuram, Ghaziabad",
+      "phone": "9123481966"
+    },
+    "accused": [
+      {
+        "name": "Vinod Kushwaha",
+        "alias": "Lallan",
+        "father_name": "Naresh Dubey",
+        "phone": null,
+        "status": "suspected"
+      }
+    ],
+    "place_of_occurrence": "Govindpuram, Ghaziabad",
+    "property": {
+      "type": "gold ornaments and cash",
+      "value_inr": 369000
+    },
+    "language": "en",
+    "narrative": "The complainant's family had gone to a wedding and the house near Govindpuram was locked. On returning on 30-09-2025 they found that the thieves had cut the window grill and taken cash and gold ornaments worth about Rs 369,000.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI A. K. Tiwari"
+  },
+  {
+    "fir_id": "VNS-BHE-H002-2025",
+    "district": "Varanasi",
+    "police_station": "Bhelupur",
+    "date_reported": "2025-11-12",
+    "time_reported": "14:59",
+    "date_occurred": "2025-11-11",
+    "time_occurred": "12:17",
+    "sections": [
+      "BNS 304(2)",
+      "BNS 3(5)"
+    ],
+    "complainant": {
+      "name": "Manoj Agarwal",
+      "father_or_husband_name": "Pankaj Tiwari",
+      "age": 26,
+      "gender": "M",
+      "occupation": "Student",
+      "address": "Sarnath, Varanasi",
+      "phone": "9123462199"
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "place_of_occurrence": "Sarnath, Varanasi",
+    "property": {
+      "type": "gold mangalsutra",
+      "value_inr": 79000
+    },
+    "language": "en",
+    "narrative": "The complainant reported that on 11-11-2025 near Sarnath, riders on a motorcycle slowed down beside the complainant and snatched a gold chain worth Rs 79,000 before speeding away.",
+    "action_taken": "Case registered, investigation taken up",
+    "investigating_officer": "SI R. K. Dubey"
+  }
+]

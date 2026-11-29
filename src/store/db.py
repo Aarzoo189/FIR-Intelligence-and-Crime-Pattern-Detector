@@ -288,8 +288,12 @@ def save_eval(conn, run_version: int, metrics: dict) -> None:
     conn.commit()
 
 
-def latest_eval(conn) -> dict | None:
-    row = conn.execute("SELECT * FROM eval_runs ORDER BY id DESC LIMIT 1").fetchone()
-    if not row:
-        return None
-    return {"run_version": row["run_version"], "created_at": row["created_at"], **json.loads(row["metrics_json"])}
+def latest_eval(conn, dataset: str = "dev", mode: str | None = None) -> dict | None:
+    """Newest stored scores for a dataset ('dev' = the development set, 'heldout' = the test set)."""
+    for row in conn.execute("SELECT * FROM eval_runs ORDER BY id DESC"):
+        m = json.loads(row["metrics_json"])
+        got = m.get("mode", "")
+        mode_ok = mode is None or got == mode or (mode.endswith("*") and got.startswith(mode[:-1]))
+        if m.get("dataset", "dev") == dataset and mode_ok:
+            return {"run_version": row["run_version"], "created_at": row["created_at"], **m}
+    return None

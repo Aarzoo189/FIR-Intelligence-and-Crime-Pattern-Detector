@@ -1,0 +1,115 @@
+{
+ "type": "logistic_regression",
+ "features": [
+  "phone",
+  "upi",
+  "vehicle_reg",
+  "person_strong",
+  "person_name",
+  "vehicle_last4_desc",
+  "vehicle_last4",
+  "hub_identifier",
+  "mo_sim",
+  "same_crime_type",
+  "same_district",
+  "same_station",
+  "days_apart_scaled",
+  "evidence_count"
+ ],
+ "coef": [
+  0.7666861762607502,
+  0.3447658052137249,
+  0.0,
+  0.27799606617413936,
+  0.24936975285273436,
+  0.6160985446700665,
+  0.0,
+  0.0,
+  1.421032324325259,
+  0.23651346590729766,
+  0.5193568374628672,
+  0.03638578761087463,
+  -1.3697525377384576,
+  0.9864555635003024
+ ],
+ "intercept": -1.4987173202469002,
+ "mean": [
+  0.020676691729323307,
+  0.008145363408521303,
+  0.0,
+  0.002506265664160401,
+  0.002506265664160401,
+  0.012531328320802004,
+  0.0,
+  0.0,
+  0.5764104754088387,
+  0.9993734335839599,
+  0.21929824561403508,
+  0.05827067669172932,
+  0.7240624194279003,
+  0.046365914786967416
+ ],
+ "scale": [
+  0.14229956482172498,
+  0.08988334920030354,
+  1.0,
+  0.049999842965564485,
+  0.049999842965564485,
+  0.11123980461740866,
+  1.0,
+  1.0,
+  0.2522412833171658,
+  0.025023465598640965,
+  0.41377110228318226,
+  0.23425457291079396,
+  0.17335190902354466,
+  0.23821722241210716
+ ],
+ "trained_on": "development set (200 FIRs, rule-baseline extraction)",
+ "trained_at": "2026-11-29T21:34:43+00:00",
+ "settings": {
+  "C": 1.0,
+  "class_weight": "balanced",
+  "mo_candidate_threshold": 0.2
+ },
+ "metrics": {
+  "dev_pairs": 1596,
+  "dev_positive": 164,
+  "heldout_pairs": 356,
+  "heldout_positive": 68,
+  "heldout_all_pairs": {
+   "auc_model": 0.934,
+   "auc_handset": 0.853,
+   "ap_model": 0.799,
+   "ap_handset": 0.733
+  },
+  "heldout_no_hard_evidence_pairs": {
+   "pairs": 311,
+   "positive": 44,
+   "auc_model": 0.912,
+   "auc_mo_similarity": 0.793,
+   "precision_top10_model": 0.8,
+   "precision_top10_mo_similarity": 0.4
+  }
+ },
+ "crime_classifier_metrics": {
+  "heldout_accuracy_narrative_only": 0.952,
+  "heldout_accuracy_classifier": 0.976,
+  "heldout_accuracy_rules": 0.621,
+  "heldout_correct_classifier": 121,
+  "heldout_correct_rules": 77,
+  "n": 124,
+  "by_language": {
+   "en": {
+    "classifier": 0.987,
+    "rules": 0.696,
+    "n": 79
+   },
+   "hinglish": {
+    "classifier": 0.956,
+    "rules": 0.489,
+    "n": 45
+   }
+  }
+ }
+}

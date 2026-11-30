@@ -1,0 +1,399 @@
+[
+  {
+    "group_id": "E01",
+    "crime": "cyber_fraud_kyc",
+    "pattern": "chain_mixed",
+    "districts": [
+      "Agra",
+      "Lucknow"
+    ],
+    "members": [
+      {
+        "name": "Mukesh Nigam"
+      }
+    ],
+    "phones": [
+      "9123479907",
+      "6000066315"
+    ],
+    "upis": [
+      "help42@sbi",
+      "secure38@upi"
+    ],
+    "slots": {
+      "who": "verification officer",
+      "pretext": "the account would be frozen that evening",
+      "method": "download a screen sharing app called QuickSupport"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-02-10",
+      "2025-06-30"
+    ],
+    "note": "indirect: phone, UPI, person, phone, UPI, person"
+  },
+  {
+    "group_id": "E02",
+    "crime": "job_scam",
+    "pattern": "chain_mixed",
+    "districts": [
+      "Ghaziabad",
+      "Kanpur Nagar"
+    ],
+    "members": [
+      {
+        "name": "Rakesh Mishra"
+      }
+    ],
+    "phones": [
+      "7000058648",
+      "9123421096"
+    ],
+    "upis": [
+      "earn.34@okicici",
+      "help42@oksbi"
+    ],
+    "slots": {
+      "what": "a part time hotel booking job",
+      "pretext": "a membership activation fee"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-04-09",
+      "2026-08-27"
+    ],
+    "note": "indirect chain across phone / UPI / person"
+  },
+  {
+    "group_id": "E03",
+    "crime": "cyber_fraud_kyc",
+    "pattern": "partial",
+    "districts": [
+      "Agra",
+      "Lucknow"
+    ],
+    "members": [],
+    "phones": [
+      "9000037514",
+      "9876516393",
+      "7000019839"
+    ],
+    "upis": [
+      "care40@okicici",
+      "refund.57@ibl"
+    ],
+    "slots": {
+      "who": "electricity department officer",
+      "pretext": "the power would be cut that night over an unpaid bill",
+      "method": "install a remote access app"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-03-18",
+      "2025-07-16"
+    ],
+    "note": "each FIR mentions at most one pooled identifier"
+  },
+  {
+    "group_id": "E04",
+    "crime": "fake_police_call",
+    "pattern": "partial",
+    "districts": [
+      "Lucknow",
+      "Varanasi"
+    ],
+    "members": [],
+    "phones": [
+      "9123499578",
+      "7000086965",
+      "9876530817"
+    ],
+    "upis": [
+      "earn_62@ibl",
+      "secure50@oksbi"
+    ],
+    "slots": {
+      "who": "customs officer",
+      "pretext": "a parcel with fake passports was addressed to the complainant",
+      "method": "a Skype interrogation"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-03-23",
+      "2025-07-21"
+    ],
+    "note": "each FIR mentions at most one pooled identifier"
+  },
+  {
+    "group_id": "E05",
+    "crime": "job_scam",
+    "pattern": "mule",
+    "districts": [
+      "Kanpur Nagar",
+      "Varanasi"
+    ],
+    "members": [],
+    "phones": [],
+    "upis": [
+      "desk88@axisbank"
+    ],
+    "slots": {
+      "what": "a part time hotel booking job",
+      "pretext": "a membership activation fee"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-01-16",
+      "2026-05-06"
+    ],
+    "note": "one mule UPI ID in about 60% of FIRs, fresh phones"
+  },
+  {
+    "group_id": "E06",
+    "crime": "cyber_fraud_kyc",
+    "pattern": "mule",
+    "districts": [
+      "Agra",
+      "Varanasi"
+    ],
+    "members": [],
+    "phones": [],
+    "upis": [
+      "support.93@oksbi"
+    ],
+    "slots": {
+      "who": "verification officer",
+      "pretext": "the account would be frozen that evening",
+      "method": "download a screen sharing app called QuickSupport"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-01-26",
+      "2026-05-16"
+    ],
+    "note": "one mule UPI ID in about 60% of FIRs, fresh phones"
+  },
+  {
+    "group_id": "E07",
+    "crime": "house_burglary",
+    "pattern": "person_only",
+    "districts": [
+      "Lucknow",
+      "Varanasi"
+    ],
+    "members": [
+      {
+        "name": "Harish Nigam"
+      },
+      {
+        "name": "Sunil Tiwari"
+      }
+    ],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "method": "forced the main gate lock",
+      "loot": "a television and jewellery"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-03-08",
+      "2025-07-16"
+    ],
+    "note": "named accused only, one FIR names both members"
+  },
+  {
+    "group_id": "E08",
+    "crime": "vehicle_theft",
+    "pattern": "person_only",
+    "districts": [
+      "Kanpur Nagar",
+      "Lucknow"
+    ],
+    "members": [
+      {
+        "name": "Salim Nigam"
+      },
+      {
+        "name": "Naresh Tiwari"
+      }
+    ],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "method": "the handle lock was found broken at the spot"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-10-09",
+      "2026-02-16"
+    ],
+    "note": "named accused only, one FIR names both members"
+  },
+  {
+    "group_id": "E09",
+    "crime": "fake_police_call+cyber_fraud_kyc",
+    "pattern": "multicrime",
+    "districts": [
+      "Ghaziabad",
+      "Varanasi"
+    ],
+    "members": [
+      {
+        "name": "Yogesh Nigam"
+      }
+    ],
+    "phones": [
+      "9876501250",
+      "8000078868",
+      "6000073654"
+    ],
+    "upis": [
+      "pay16@paytm",
+      "verify_30@oksbi"
+    ],
+    "slots": {
+      "fake_police_call": {
+        "who": "Mumbai crime branch inspector",
+        "pretext": "a courier with drugs had been booked in the complainant's name",
+        "method": "digital arrest on video"
+      },
+      "cyber_fraud_kyc": {
+        "who": "PAN update desk",
+        "pretext": "the PAN was not linked and the account was blocked",
+        "method": "open a link and enter the card details"
+      }
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-05-22",
+      "2025-10-09"
+    ],
+    "note": "one gang, two crime types"
+  },
+  {
+    "group_id": "E10",
+    "crime": "chain_snatching",
+    "pattern": "vehicle",
+    "districts": [
+      "Agra",
+      "Ghaziabad"
+    ],
+    "members": [],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "when": "6 in the evening",
+      "method": "pretended to be lost and asked for an address"
+    },
+    "vehicle_last4": "5825",
+    "window": [
+      "2026-05-25",
+      "2026-09-12"
+    ],
+    "note": "last four digits + vehicle in 4 FIRs, vehicle only in 1, full plate in 2",
+    "vehicle": "black Royal Enfield motorcycle",
+    "plate": "UP80 ZT 5825"
+  },
+  {
+    "group_id": "E11",
+    "crime": "atm_card_swap",
+    "pattern": "split_geo",
+    "districts": [
+      "Agra",
+      "Ghaziabad",
+      "Varanasi"
+    ],
+    "members": [],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "method": "told the complainant that the cash had not come out"
+    },
+    "vehicle_last4": "4958",
+    "window": [
+      "2025-11-28",
+      "2026-04-17"
+    ],
+    "note": "three districts; only two FIRs share last four digits and vehicle"
+  },
+  {
+    "group_id": "E12",
+    "crime": "job_scam",
+    "pattern": "longspan",
+    "districts": [
+      "Agra",
+      "Ghaziabad"
+    ],
+    "members": [],
+    "phones": [
+      "7000056191",
+      "9876557183"
+    ],
+    "upis": [
+      "secure.77@okaxis"
+    ],
+    "slots": {
+      "what": "work rating hotels online for commission",
+      "pretext": "a VIP upgrade fee"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-02-20",
+      "2025-12-17"
+    ],
+    "note": "ten months; three disconnected pairs of the same gang"
+  },
+  {
+    "group_id": "E13",
+    "crime": "job_scam",
+    "pattern": "overlap_pair",
+    "districts": [
+      "Ghaziabad",
+      "Kanpur Nagar"
+    ],
+    "members": [],
+    "phones": [
+      "9876550799"
+    ],
+    "upis": [
+      "verify74@okicici"
+    ],
+    "slots": {
+      "what": "a data entry job from home",
+      "pretext": "a refundable registration charge"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-03-17",
+      "2026-06-25"
+    ],
+    "note": "two different gangs, identical wording, same districts, overlapping dates"
+  },
+  {
+    "group_id": "E14",
+    "crime": "job_scam",
+    "pattern": "overlap_pair",
+    "districts": [
+      "Ghaziabad",
+      "Kanpur Nagar"
+    ],
+    "members": [],
+    "phones": [
+      "9000084828"
+    ],
+    "upis": [
+      "desk.69@okicici"
+    ],
+    "slots": {
+      "what": "a data entry job from home",
+      "pretext": "a refundable registration charge"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-04-01",
+      "2026-07-10"
+    ],
+    "note": "two different gangs, identical wording, same districts, overlapping dates"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "note": "Frozen datasets. Do not edit. Put enhanced data in a new directory.",
+  "hash": "sha256 of file content with CRLF normalised to LF",
+  "datasets": {
+    "development": {
+      "n_firs": 200,
+      "files": {
+        "firs.json": "7d59777935bf15ca319a83ec2c263873e0146660ad3f63c89c8dd2954bf76449",
+        "answer_key/ground_truth.csv": "0e57ab4718584c0354936d6745c75bb2c471a5b1a9416ad2b3e8775f4e9adbb1",
+        "answer_key/gang_profiles.json": "9be0d2e2962bb2773d574d88df11d940b7e565c735d2530915f1c99a1ade70bf"
+      }
+    },
+    "heldout": {
+      "n_firs": 124,
+      "files": {
+        "heldout/firs.json": "d1a8d43de97742f632c70face224e4f35fc997d31888e78c2ed5f210d20ccb63",
+        "heldout/answer_key/ground_truth.csv": "0f240a0eaf82dbd8c9c770462eae653a78209c9986ed97dadf67fb723dda106b",
+        "heldout/answer_key/gang_profiles.json": "bbdd7b5cc9cbd61a68587fa32000155b7ab57a0e0e86288f8705441cdcc7ebeb"
+      }
+    }
+  }
+}

@@ -1,0 +1,1013 @@
+{
+ "label": "baseline",
+ "created": "2026-11-30T02:15:45+00:00",
+ "git_commit": "cde4030",
+ "frozen_hashes": {
+  "development": {
+   "firs.json": "7d59777935bf15ca319a83ec2c263873e0146660ad3f63c89c8dd2954bf76449",
+   "answer_key/ground_truth.csv": "0e57ab4718584c0354936d6745c75bb2c471a5b1a9416ad2b3e8775f4e9adbb1",
+   "answer_key/gang_profiles.json": "9be0d2e2962bb2773d574d88df11d940b7e565c735d2530915f1c99a1ade70bf"
+  },
+  "heldout": {
+   "heldout/firs.json": "d1a8d43de97742f632c70face224e4f35fc997d31888e78c2ed5f210d20ccb63",
+   "heldout/answer_key/ground_truth.csv": "0f240a0eaf82dbd8c9c770462eae653a78209c9986ed97dadf67fb723dda106b",
+   "heldout/answer_key/gang_profiles.json": "bbdd7b5cc9cbd61a68587fa32000155b7ab57a0e0e86288f8705441cdcc7ebeb"
+  }
+ },
+ "results": {
+  "development": {
+   "rules": {
+    "metrics": {
+     "run_version": 1,
+     "n": 200,
+     "crime_type_accuracy": 0.995,
+     "crime_type_correct": 199,
+     "by_language": {
+      "hinglish": 0.982,
+      "en": 1.0
+     },
+     "auto": {
+      "precision": 1.0,
+      "recall": 0.384,
+      "f1": 0.555
+     },
+     "with_suggestions": {
+      "precision": 0.741,
+      "recall": 0.616,
+      "f1": 0.673
+     },
+     "suggestions_correct": 10,
+     "suggestions_total": 17,
+     "none_in_clusters": 0,
+     "gang_firs_total": 74,
+     "gang_firs_linked": 44,
+     "gangs_total": 10,
+     "gangs_recovered": 10,
+     "extraction_stages": {
+      "rule_baseline": 200
+     }
+    },
+    "detail": {
+     "by_language": {
+      "hinglish": 0.982,
+      "en": 1.0
+     },
+     "per_gang": [
+      {
+       "group_id": "G01",
+       "crime": "cyber_fraud_kyc",
+       "size": 7,
+       "cluster": "C04",
+       "linked": 6,
+       "linked_plus_suggested": 6,
+       "impure": 0,
+       "signals_found": 4,
+       "signals_total": 7,
+       "missing_signals": [
+        "rewards.87@okaxis",
+        "Dinesh Verma",
+        "9785"
+       ]
+      },
+      {
+       "group_id": "G02",
+       "crime": "atm_card_swap",
+       "size": 9,
+       "cluster": "C06",
+       "linked": 4,
+       "linked_plus_suggested": 9,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 3,
+       "missing_signals": [
+        "Ashok Saxena",
+        "Sunil Kumar"
+       ]
+      },
+      {
+       "group_id": "G03",
+       "crime": "chain_snatching",
+       "size": 9,
+       "cluster": "C02",
+       "linked": 6,
+       "linked_plus_suggested": 8,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 3,
+       "missing_signals": [
+        "Shahid Khan",
+        "Amit Singh"
+       ]
+      },
+      {
+       "group_id": "G04",
+       "crime": "house_burglary",
+       "size": 7,
+       "cluster": "C08",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 3,
+       "missing_signals": [
+        "Suresh Srivastava",
+        "7916"
+       ]
+      },
+      {
+       "group_id": "G05",
+       "crime": "vehicle_theft",
+       "size": 8,
+       "cluster": "C09",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 4,
+       "missing_signals": [
+        "Sachin Kumar",
+        "Rajesh Khan",
+        "Pankaj Kumar",
+        "9317"
+       ]
+      },
+      {
+       "group_id": "G06",
+       "crime": "job_scam",
+       "size": 7,
+       "cluster": "C05",
+       "linked": 6,
+       "linked_plus_suggested": 7,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 6,
+       "missing_signals": [
+        "refund43@ibl",
+        "Ravi Mishra",
+        "Rajesh Mishra",
+        "7118"
+       ]
+      },
+      {
+       "group_id": "G07",
+       "crime": "fake_police_call",
+       "size": 8,
+       "cluster": "C01",
+       "linked": 7,
+       "linked_plus_suggested": 7,
+       "impure": 0,
+       "signals_found": 3,
+       "signals_total": 7,
+       "missing_signals": [
+        "jobs22@ybl",
+        "Rahul Srivastava",
+        "Amit Srivastava",
+        "2612"
+       ]
+      },
+      {
+       "group_id": "G08",
+       "crime": "cyber_fraud_kyc",
+       "size": 6,
+       "cluster": "C03",
+       "linked": 6,
+       "linked_plus_suggested": 6,
+       "impure": 0,
+       "signals_found": 3,
+       "signals_total": 8,
+       "missing_signals": [
+        "refund_72@paytm",
+        "Anil Saxena",
+        "Arif Saxena",
+        "Rohit Saxena",
+        "6138"
+       ]
+      },
+      {
+       "group_id": "G09",
+       "crime": "atm_card_swap",
+       "size": 6,
+       "cluster": "C10",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 4,
+       "missing_signals": [
+        "Shahid Kumar",
+        "Ramesh Pandey",
+        "Rahul Rathore"
+       ]
+      },
+      {
+       "group_id": "G10",
+       "crime": "chain_snatching",
+       "size": 7,
+       "cluster": "C07",
+       "linked": 3,
+       "linked_plus_suggested": 5,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 4,
+       "missing_signals": [
+        "Vinod Ansari",
+        "Anil Ansari",
+        "Ajay Tiwari"
+       ]
+      }
+     ],
+     "misclassified": [
+      {
+       "fir": "GZB-IND-0004-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "job_scam"
+      }
+     ]
+    }
+   },
+   "ml": {
+    "metrics": {
+     "run_version": 1,
+     "n": 200,
+     "crime_type_accuracy": 1.0,
+     "crime_type_correct": 200,
+     "by_language": {
+      "hinglish": 1.0,
+      "en": 1.0
+     },
+     "auto": {
+      "precision": 1.0,
+      "recall": 0.384,
+      "f1": 0.555
+     },
+     "with_suggestions": {
+      "precision": 0.71,
+      "recall": 0.616,
+      "f1": 0.659
+     },
+     "suggestions_correct": 10,
+     "suggestions_total": 18,
+     "none_in_clusters": 0,
+     "gang_firs_total": 74,
+     "gang_firs_linked": 44,
+     "gangs_total": 10,
+     "gangs_recovered": 10,
+     "extraction_stages": {
+      "rule_baseline": 200
+     }
+    },
+    "detail": {
+     "by_language": {
+      "hinglish": 1.0,
+      "en": 1.0
+     },
+     "per_gang": [
+      {
+       "group_id": "G01",
+       "crime": "cyber_fraud_kyc",
+       "size": 7,
+       "cluster": "C04",
+       "linked": 6,
+       "linked_plus_suggested": 6,
+       "impure": 0,
+       "signals_found": 4,
+       "signals_total": 7,
+       "missing_signals": [
+        "rewards.87@okaxis",
+        "Dinesh Verma",
+        "9785"
+       ]
+      },
+      {
+       "group_id": "G02",
+       "crime": "atm_card_swap",
+       "size": 9,
+       "cluster": "C06",
+       "linked": 4,
+       "linked_plus_suggested": 9,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 3,
+       "missing_signals": [
+        "Ashok Saxena",
+        "Sunil Kumar"
+       ]
+      },
+      {
+       "group_id": "G03",
+       "crime": "chain_snatching",
+       "size": 9,
+       "cluster": "C02",
+       "linked": 6,
+       "linked_plus_suggested": 8,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 3,
+       "missing_signals": [
+        "Shahid Khan",
+        "Amit Singh"
+       ]
+      },
+      {
+       "group_id": "G04",
+       "crime": "house_burglary",
+       "size": 7,
+       "cluster": "C08",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 3,
+       "missing_signals": [
+        "Suresh Srivastava",
+        "7916"
+       ]
+      },
+      {
+       "group_id": "G05",
+       "crime": "vehicle_theft",
+       "size": 8,
+       "cluster": "C09",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 4,
+       "missing_signals": [
+        "Sachin Kumar",
+        "Rajesh Khan",
+        "Pankaj Kumar",
+        "9317"
+       ]
+      },
+      {
+       "group_id": "G06",
+       "crime": "job_scam",
+       "size": 7,
+       "cluster": "C05",
+       "linked": 6,
+       "linked_plus_suggested": 7,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 6,
+       "missing_signals": [
+        "refund43@ibl",
+        "Ravi Mishra",
+        "Rajesh Mishra",
+        "7118"
+       ]
+      },
+      {
+       "group_id": "G07",
+       "crime": "fake_police_call",
+       "size": 8,
+       "cluster": "C01",
+       "linked": 7,
+       "linked_plus_suggested": 7,
+       "impure": 0,
+       "signals_found": 3,
+       "signals_total": 7,
+       "missing_signals": [
+        "jobs22@ybl",
+        "Rahul Srivastava",
+        "Amit Srivastava",
+        "2612"
+       ]
+      },
+      {
+       "group_id": "G08",
+       "crime": "cyber_fraud_kyc",
+       "size": 6,
+       "cluster": "C03",
+       "linked": 6,
+       "linked_plus_suggested": 6,
+       "impure": 0,
+       "signals_found": 3,
+       "signals_total": 8,
+       "missing_signals": [
+        "refund_72@paytm",
+        "Anil Saxena",
+        "Arif Saxena",
+        "Rohit Saxena",
+        "6138"
+       ]
+      },
+      {
+       "group_id": "G09",
+       "crime": "atm_card_swap",
+       "size": 6,
+       "cluster": "C10",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 4,
+       "missing_signals": [
+        "Shahid Kumar",
+        "Ramesh Pandey",
+        "Rahul Rathore"
+       ]
+      },
+      {
+       "group_id": "G10",
+       "crime": "chain_snatching",
+       "size": 7,
+       "cluster": "C07",
+       "linked": 3,
+       "linked_plus_suggested": 5,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 4,
+       "missing_signals": [
+        "Vinod Ansari",
+        "Anil Ansari",
+        "Ajay Tiwari"
+       ]
+      }
+     ],
+     "misclassified": []
+    }
+   }
+  },
+  "heldout": {
+   "rules": {
+    "metrics": {
+     "run_version": 1,
+     "n": 124,
+     "crime_type_accuracy": 0.621,
+     "crime_type_correct": 77,
+     "by_language": {
+      "en": 0.696,
+      "hinglish": 0.489
+     },
+     "auto": {
+      "precision": 1.0,
+      "recall": 0.194,
+      "f1": 0.324
+     },
+     "with_suggestions": {
+      "precision": 0.753,
+      "recall": 0.413,
+      "f1": 0.533
+     },
+     "suggestions_correct": 8,
+     "suggestions_total": 11,
+     "none_in_clusters": 0,
+     "gang_firs_total": 52,
+     "gang_firs_linked": 20,
+     "gangs_total": 8,
+     "gangs_recovered": 6,
+     "extraction_stages": {
+      "rule_baseline": 124
+     }
+    },
+    "detail": {
+     "by_language": {
+      "en": 0.696,
+      "hinglish": 0.489
+     },
+     "per_gang": [
+      {
+       "group_id": "H01",
+       "crime": "cyber_fraud_kyc",
+       "size": 4,
+       "cluster": "C04",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 6,
+       "missing_signals": [
+        "9000089807",
+        "verify54@oksbi",
+        "earn75@okaxis",
+        "Harish Maurya",
+        "Sanjeev Sharma"
+       ]
+      },
+      {
+       "group_id": "H02",
+       "crime": "fake_police_call",
+       "size": 8,
+       "cluster": "C02",
+       "linked": 4,
+       "linked_plus_suggested": 7,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 5,
+       "missing_signals": [
+        "secure25@okaxis",
+        "Gaurav Saxena",
+        "Deepak Rawat"
+       ]
+      },
+      {
+       "group_id": "H03",
+       "crime": "job_scam",
+       "size": 8,
+       "cluster": "C01",
+       "linked": 6,
+       "linked_plus_suggested": 7,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 4,
+       "missing_signals": [
+        "Rohit Verma",
+        "Rohit Chauhan"
+       ]
+      },
+      {
+       "group_id": "H04",
+       "crime": "atm_card_swap",
+       "size": 4,
+       "cluster": "C06",
+       "linked": 2,
+       "linked_plus_suggested": 3,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 2,
+       "missing_signals": [
+        "3539"
+       ]
+      },
+      {
+       "group_id": "H05",
+       "crime": "chain_snatching",
+       "size": 5,
+       "cluster": "C05",
+       "linked": 2,
+       "linked_plus_suggested": 3,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 2,
+       "missing_signals": [
+        "4973"
+       ]
+      },
+      {
+       "group_id": "H06",
+       "crime": "house_burglary",
+       "size": 8,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 2,
+       "missing_signals": [
+        "Vinod Kushwaha",
+        "Manoj Kushwaha"
+       ]
+      },
+      {
+       "group_id": "H07",
+       "crime": "vehicle_theft",
+       "size": 8,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 2,
+       "missing_signals": [
+        "Manoj Saxena",
+        "Arvind Khan"
+       ]
+      },
+      {
+       "group_id": "H08",
+       "crime": "cyber_fraud_kyc",
+       "size": 7,
+       "cluster": "C03",
+       "linked": 4,
+       "linked_plus_suggested": 6,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 4,
+       "missing_signals": [
+        "Mukesh Tiwari",
+        "Gaurav Ansari"
+       ]
+      }
+     ],
+     "misclassified": [
+      {
+       "fir": "VNS-SAR-H002-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "job_scam"
+      },
+      {
+       "fir": "LKO-GOM-H001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAK-H002-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-GOM-H003-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-ALI-H002-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "fake_police_call"
+      },
+      {
+       "fir": "GZB-VIJ-H004-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-H005-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "fake_police_call"
+      },
+      {
+       "fir": "AGR-SIK-H002-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-HAZ-H002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SAD-H006-2026",
+       "true": "job_scam",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SIK-H005-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-GOM-H003-2026",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-VIJ-H005-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-CHO-H003-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-H003-2026",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-GOM-H002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-H001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAK-H001-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-IND-H002-2026",
+       "true": "job_scam",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-BAR-H001-2026",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-VIJ-H001-2026",
+       "true": "job_scam",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-H002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-KAV-H007-2025",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-HAZ-H001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-SWA-H001-2026",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-H001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-CHO-H005-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAL-H002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-BHE-H001-2026",
+       "true": "job_scam",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-HAR-H003-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "fake_police_call"
+      },
+      {
+       "fir": "AGR-TAJ-H001-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-H001-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-ALI-H004-2026",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-SAH-H004-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-H001-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SAD-H005-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SAD-H004-2026",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-SWA-H002-2025",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAL-H002-2026",
+       "true": "job_scam",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAL-H004-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-KAV-H006-2025",
+       "true": "job_scam",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-LAN-H003-2025",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-BHE-H001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-H002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-BHE-H004-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-H003-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "fake_police_call"
+      },
+      {
+       "fir": "VNS-LAN-H002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "fake_police_call"
+      }
+     ]
+    }
+   },
+   "ml": {
+    "metrics": {
+     "run_version": 1,
+     "n": 124,
+     "crime_type_accuracy": 0.976,
+     "crime_type_correct": 121,
+     "by_language": {
+      "en": 0.987,
+      "hinglish": 0.956
+     },
+     "auto": {
+      "precision": 1.0,
+      "recall": 0.194,
+      "f1": 0.324
+     },
+     "with_suggestions": {
+      "precision": 0.865,
+      "recall": 0.413,
+      "f1": 0.559
+     },
+     "suggestions_correct": 8,
+     "suggestions_total": 10,
+     "none_in_clusters": 0,
+     "gang_firs_total": 52,
+     "gang_firs_linked": 20,
+     "gangs_total": 8,
+     "gangs_recovered": 6,
+     "extraction_stages": {
+      "rule_baseline": 124
+     }
+    },
+    "detail": {
+     "by_language": {
+      "en": 0.987,
+      "hinglish": 0.956
+     },
+     "per_gang": [
+      {
+       "group_id": "H01",
+       "crime": "cyber_fraud_kyc",
+       "size": 4,
+       "cluster": "C04",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 6,
+       "missing_signals": [
+        "9000089807",
+        "verify54@oksbi",
+        "earn75@okaxis",
+        "Harish Maurya",
+        "Sanjeev Sharma"
+       ]
+      },
+      {
+       "group_id": "H02",
+       "crime": "fake_police_call",
+       "size": 8,
+       "cluster": "C02",
+       "linked": 4,
+       "linked_plus_suggested": 7,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 5,
+       "missing_signals": [
+        "secure25@okaxis",
+        "Gaurav Saxena",
+        "Deepak Rawat"
+       ]
+      },
+      {
+       "group_id": "H03",
+       "crime": "job_scam",
+       "size": 8,
+       "cluster": "C01",
+       "linked": 6,
+       "linked_plus_suggested": 7,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 4,
+       "missing_signals": [
+        "Rohit Verma",
+        "Rohit Chauhan"
+       ]
+      },
+      {
+       "group_id": "H04",
+       "crime": "atm_card_swap",
+       "size": 4,
+       "cluster": "C06",
+       "linked": 2,
+       "linked_plus_suggested": 3,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 2,
+       "missing_signals": [
+        "3539"
+       ]
+      },
+      {
+       "group_id": "H05",
+       "crime": "chain_snatching",
+       "size": 5,
+       "cluster": "C05",
+       "linked": 2,
+       "linked_plus_suggested": 3,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 2,
+       "missing_signals": [
+        "4973"
+       ]
+      },
+      {
+       "group_id": "H06",
+       "crime": "house_burglary",
+       "size": 8,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 2,
+       "missing_signals": [
+        "Vinod Kushwaha",
+        "Manoj Kushwaha"
+       ]
+      },
+      {
+       "group_id": "H07",
+       "crime": "vehicle_theft",
+       "size": 8,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 2,
+       "missing_signals": [
+        "Manoj Saxena",
+        "Arvind Khan"
+       ]
+      },
+      {
+       "group_id": "H08",
+       "crime": "cyber_fraud_kyc",
+       "size": 7,
+       "cluster": "C03",
+       "linked": 4,
+       "linked_plus_suggested": 6,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 4,
+       "missing_signals": [
+        "Mukesh Tiwari",
+        "Gaurav Ansari"
+       ]
+      }
+     ],
+     "misclassified": [
+      {
+       "fir": "AGR-TAJ-H006-2026",
+       "true": "fake_police_call",
+       "pred": "cyber_fraud_kyc"
+      },
+      {
+       "fir": "LKO-HAZ-H003-2026",
+       "true": "vehicle_theft",
+       "pred": "chain_snatching"
+      },
+      {
+       "fir": "LKO-CHO-H003-2026",
+       "true": "vehicle_theft",
+       "pred": "chain_snatching"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

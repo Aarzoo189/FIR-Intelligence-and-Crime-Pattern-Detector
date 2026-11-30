@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIR Intelligence</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css?v=11">
+</head>
+<body>
+  <aside class="side">
+    <a class="brand" href="#/overview">
+      <span class="mark" aria-hidden="true">FIR</span>
+      <span class="brand-name">FIR Intelligence</span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <a href="#/overview" data-r="overview">Overview</a>
+      <a href="#/review" data-r="review">Review <span id="review-count" class="pill" hidden></span></a>
+      <a href="#/clusters" data-r="clusters">Gangs</a>
+      <a href="#/offenders" data-r="offenders">Offenders</a>
+      <a href="#/stations" data-r="stations">Stations</a>
+      <a href="#/firs" data-r="firs">FIRs</a>
+      <div class="nav-label">Manage</div>
+      <a href="#/add" data-r="add">Add FIRs</a>
+      <a href="#/model" data-r="model">Model <span id="model-dot" class="dot" title="Model status"></span></a>
+      <a href="#/activity" data-r="activity">Activity</a>
+    </nav>
+    <label class="analyst">Analyst <input id="analyst" maxlength="80" placeholder="Your name"></label>
+  </aside>
+  <main id="app"><p class="muted">Loading…</p></main>
+  <div id="tip" role="tooltip" hidden></div>
+  <div id="toast" hidden></div>
+  <script src="/static/app.js?v=11"></script>
+</body>
+</html>

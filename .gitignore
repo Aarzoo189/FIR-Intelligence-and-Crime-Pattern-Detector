@@ -1,4 +1,12 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 *.db
+*.db-wal
+*.db-shm
+.env
+results.json
+*.log
+.claude/
+src/data/heldout/last_scores.json

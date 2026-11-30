@@ -5,37 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FIR Intelligence</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/static/style.css?v=10">
+  <link rel="stylesheet" href="/static/style.css?v=11">
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <span class="mark" aria-hidden="true">◆</span>
-      <div>
-        <div class="brand-name">FIR Intelligence</div>
-        <div class="brand-sub">Crime pattern detector</div>
-      </div>
-    </div>
-    <nav id="nav">
+  <aside class="side">
+    <a class="brand" href="#/overview">
+      <span class="mark" aria-hidden="true">FIR</span>
+      <span class="brand-name">FIR Intelligence</span>
+    </a>
+    <nav id="nav" aria-label="Main">
       <a href="#/overview" data-r="overview">Overview</a>
-      <a href="#/clusters" data-r="clusters">Gangs</a>
       <a href="#/review" data-r="review">Review <span id="review-count" class="pill" hidden></span></a>
+      <a href="#/clusters" data-r="clusters">Gangs</a>
       <a href="#/offenders" data-r="offenders">Offenders</a>
       <a href="#/stations" data-r="stations">Stations</a>
       <a href="#/firs" data-r="firs">FIRs</a>
+      <div class="nav-label">Manage</div>
       <a href="#/add" data-r="add">Add FIRs</a>
-      <a href="#/model" data-r="model"><span id="model-dot" class="dot" title="Model status"></span>Model</a>
+      <a href="#/model" data-r="model">Model <span id="model-dot" class="dot" title="Model status"></span></a>
       <a href="#/activity" data-r="activity">Activity</a>
     </nav>
-    <div class="top-right">
-      <label class="analyst">Analyst <input id="analyst" maxlength="80" placeholder="your name"></label>
-      <button id="theme" class="ghost" title="Toggle light/dark">◐</button>
-    </div>
-  </header>
+    <label class="analyst">Analyst <input id="analyst" maxlength="80" placeholder="Your name"></label>
+  </aside>
   <main id="app"><p class="muted">Loading…</p></main>
   <div id="tip" role="tooltip" hidden></div>
   <div id="toast" hidden></div>
-  <footer class="foot">An LLM reads. Code checks and connects. A person decides. · Synthetic data only.</footer>
-  <script src="/static/app.js?v=10"></script>
+  <script src="/static/app.js?v=11"></script>
 </body>
 </html>

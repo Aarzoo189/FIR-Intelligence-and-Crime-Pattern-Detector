@@ -26,14 +26,14 @@ Options: `-Port 8080`, `-NoBrowser`. Stop it with Ctrl+C.
 
 | Page | What you do there |
 |---|---|
-| **Overview** | Totals, monthly trend, crime mix, biggest gangs, station spikes, evaluation scores |
+| **Overview** | Totals, top review items, monthly trend, crime mix, biggest gangs, station spikes |
 | **Gangs** | Each gang's link network (hover a line for its evidence), signatures, victims, suggestions |
 | **Review** | Confirm or reject uncertain links and suggested gang members. Enter your name in **Analyst** first; every decision is signed and the engine re-runs |
 | **Offenders** | Phones, UPI IDs, vehicles and persons that repeat inside a gang |
 | **Stations** | Monthly series with spikes, crime mix and a summary per station |
 | **FIRs** | Search and filter; each FIR shows its narrative with the evidence highlighted |
 | **Add FIRs** | Upload a JSON file of FIRs or fill in one FIR; each record is validated, stored, rule-extracted and linked |
-| **Model** | Ollama status, start an extraction or summary job, watch progress, cancel, re-run linking |
+| **Model** | Ollama status, start an extraction or summary job, watch progress, cancel, re-run linking; accuracy and trained models (collapsed) |
 | **Activity** | Engine runs, investigator decisions and the audit log |
 
 ## Command line (same features, no browser)

@@ -15,16 +15,6 @@ function pref(k, v) {
 const analystInput = $("#analyst");
 analystInput.value = pref("fir.analyst") || "";
 analystInput.addEventListener("change", () => pref("fir.analyst", analystInput.value.trim()));
-const savedTheme = pref("fir.theme");
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-$("#theme").onclick = () => {
-  const cur = document.documentElement.dataset.theme ||
-    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const next = cur === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  pref("fir.theme", next);
-};
-
 // ---------------------------------------------------------------- api
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -122,7 +112,7 @@ function network(c) {
       <text x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(d.id.replace(/-20\d\d$/, ""))}</text></g>`;
   }).join("");
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Link network for ${esc(c.label)}">${edges}${nodes}</svg>
-    <div class="legend"><span><i></i>strong link (≥ 0.80)</span><span><i class="dash"></i>review link (0.50–0.80)</span><span>line width = score · hover for evidence</span></div>`;
+    <div class="legend"><span><i></i>strong link (≥ 0.80)</span><span><i class="dash"></i>review link (0.50–0.80)</span><span>hover for evidence</span></div>`;
 }
 
 function highlight(text, spans) {
@@ -138,9 +128,8 @@ function highlight(text, spans) {
   return out + esc(text.slice(pos));
 }
 
-const isLLM = (stage) => stage && stage !== "rule_baseline" && stage !== "unseeded_rules";
 const tierTag = (t) => `<span class="tag ${t}">${t}</span>`;
-const evList = (ev) => `<ul class="ev">${ev.map((v) => `<li>${esc(v.detail)} <span class="muted">(${v.weight})</span></li>`).join("")}</ul>`;
+const evList = (ev) => `<ul class="ev">${ev.map((v) => `<li>${esc(v.detail)}</li>`).join("")}</ul>`;
 const firLink = (id) => `<a href="#/firs/${encodeURIComponent(id)}" class="mono">${esc(id)}</a>`;
 
 function analyst() {
@@ -186,23 +175,20 @@ const views = {};
 views.overview = async () => {
   const [o, st] = await Promise.all([api("/api/overview"), api("/api/stations")]);
   const monthly = o.months.map((_, i) => st.reduce((s, x) => s + x.series[i], 0));
-  const ev = o.eval;
   app.innerHTML = `
     <h1>Overview</h1>
-    <p class="sub">Engine run v${o.run_version} · ${esc(new Date(o.run_at).toLocaleString())} · ${o.n_firs} FIRs across ${o.districts.length} districts and ${o.stations.length} police stations</p>
+    <p class="sub">${o.n_firs} FIRs · ${o.districts.length} districts · ${o.stations.length} police stations</p>
     <div class="grid kpis">
-      <div class="card kpi"><div class="l">Gang clusters</div><div class="v">${o.clusters}</div><div class="s">${o.clustered_firs} FIRs linked by hard evidence</div></div>
-      <div class="card kpi"><div class="l">Repeat-offender signals</div><div class="v">${o.offenders}</div><div class="s">phones, UPI IDs, vehicles, persons</div></div>
-      <div class="card kpi"><div class="l">Loss across gangs</div><div class="v">${inr(o.gang_loss_inr)}</div><div class="s">sum over clustered FIRs</div></div>
-      <div class="card kpi"><div class="l">Links</div><div class="v">${o.link_counts.total}</div><div class="s">${o.link_counts.strong} strong · ${o.link_counts.review} review · ${o.link_counts.weak} weak</div></div>
-      <div class="card kpi"><div class="l">Awaiting investigator</div><div class="v">${o.suggestions}</div><div class="s"><a href="#/review">open review queue →</a></div></div>
-      <div class="card kpi"><div class="l">LLM extractions</div><div class="v">${o.status_counts.extracted || 0}<span class="muted" style="font-size:16px"> / ${o.n_firs}</span></div><div class="s">${o.status_counts.awaiting_extraction || 0} still on rule baseline</div></div>
+      <div class="card kpi"><div class="l">Gangs found</div><div class="v">${o.clusters}</div><div class="s">${o.clustered_firs} linked FIRs</div></div>
+      <div class="card kpi"><div class="l">Repeat identifiers</div><div class="v">${o.offenders}</div><div class="s">phones, UPI IDs, vehicles, persons</div></div>
+      <div class="card kpi"><div class="l">Loss across gangs</div><div class="v">${inr(o.gang_loss_inr)}</div></div>
+      <div class="card kpi"><div class="l">To review</div><div class="v">${o.suggestions + o.link_counts.review}</div><div class="s"><a href="#/review">Open review queue →</a></div></div>
     </div>
-    ${o.top_review.length ? `<div class="card" style="margin-bottom:16px"><div class="rowflex"><h2>Top ${o.top_review.length} to review</h2><a href="#/review">full queue (${o.suggestions + o.link_counts.review}) →</a></div>
-      <div class="scroll"><table><tr><th class="num">Priority</th><th>Item</th><th class="num">Model</th><th>Why it ranks high</th></tr>
+    ${o.top_review.length ? `<div class="card" style="margin-bottom:16px"><div class="rowflex"><h2>Top ${o.top_review.length} to review</h2><a href="#/review">Full queue →</a></div>
+      <div class="scroll"><table><tr><th class="num">Priority</th><th>Item</th><th>Why</th></tr>
       ${o.top_review.map((t) => `<tr class="click" data-href="#/review"><td class="num">${prioTag(t.priority)}</td>
         <td>${t.type === "suggestion" ? `Add ${firLink(t.fir)} to <b>${esc(t.cluster)}</b>` : `${firLink(t.a)} ↔ ${firLink(t.b)} <span class="muted">in ${esc(t.cluster || "—")}</span>`}</td>
-        <td class="num">${pct(t.ml_prob)}</td><td>${t.priority_why.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</td></tr>`).join("")}
+        <td>${t.priority_why.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</td></tr>`).join("")}
       </table></div></div>` : ""}
     <div class="grid two">
       <div class="card"><h2>FIRs registered per month</h2>${lineChart(o.months, monthly)}</div>
@@ -213,19 +199,16 @@ views.overview = async () => {
         <tr><th>Gang</th><th>Crime</th><th class="num">FIRs</th><th>Districts</th><th class="num">Loss</th></tr>
         ${o.top_clusters.map((c) => `<tr class="click" data-href="#/clusters/${encodeURIComponent(c.key)}"><td><b>${c.label}</b></td><td>${ct(c.crime_type)}</td><td class="num">${c.size}</td><td>${c.districts.map((d) => `<span class="tag">${esc(d)}</span>`).join("")}</td><td class="num">${inr(c.loss_inr)}</td></tr>`).join("")}
       </table></div></div>
-      <div class="card"><h2>Station spikes <span class="muted" style="font-weight:400">(Poisson p &lt; 0.05)</span></h2>
-        ${o.spikes.length ? `<table><tr><th>Station</th><th>Month</th><th class="num">FIRs</th><th class="num">Baseline</th></tr>
+      <div class="card"><h2>Station spikes</h2>
+        ${o.spikes.length ? `<table><tr><th>Station</th><th>Month</th><th class="num">FIRs</th><th class="num">Usual</th></tr>
         ${o.spikes.map((s) => `<tr><td>${esc(s.station)}<div class="muted">${esc(s.district)}</div></td><td>${esc(monthLabel(s.month))}</td><td class="num">${s.count}</td><td class="num">${s.baseline}</td></tr>`).join("")}</table>` : `<p class="muted">No significant spikes.</p>`}
       </div>
-    </div>
-    ${evalCard(ev, o.eval_heldout)}`;
+    </div>`;
 };
 
 function evalCard(dev, held) {
-  const cols = [["Development set", "200 FIRs the rules were written against", dev],
-                ["Held-out set: rules", "124 new FIRs, rules only", held && held.rules],
-                ["Held-out set: rules + LLM", held && held.llm ? `same FIRs, ${esc((held.llm.mode.match(/\((.*)\)/) || [])[1] || "LLM")} extraction` : "not scored yet", held && held.llm]]
-    .filter(([, , e], i) => e || i < 2);
+  const cols = [["Development", "200 FIRs", dev], ["Held-out: rules", "124 FIRs", held && held.rules],
+                ["Held-out: rules + LLM", "124 FIRs", held && held.llm]].filter(([, , e], i) => e || i < 2);
   if (!cols.some(([, , e]) => e)) return "";
   const pct = (x) => `${Math.round(x * 100)}%`;
   const rows = [
@@ -236,11 +219,10 @@ function evalCard(dev, held) {
     ["Review suggestions that were correct", (e) => `${e.suggestions_correct}/${e.suggestions_total}`],
     ["Crime type correct", (e) => `${e.crime_type_correct}/${e.n} (${pct(e.crime_type_accuracy)})`],
   ];
-  return `<div class="card" style="margin-top:16px"><h2>Evaluation against sealed answer keys <span class="muted" style="font-weight:400">(synthetic data)</span></h2>
-    <p class="muted" style="margin-top:0">The held-out set was generated separately with new names, numbers, wording and formats, so it shows how the tool does on FIRs it was not tuned on. Scores are written by <code>python -m src.eval.harness</code> and <code>python -m src.eval.heldout</code>; the dashboard never reads the answer keys.</p>
+  return `<details class="card" style="margin-top:16px"><summary>Accuracy on test data (synthetic)</summary>
     <div class="scroll"><table><tr><th>Measure</th>${cols.map(([h, s]) => `<th class="num">${h}<div class="muted" style="font-weight:400;text-transform:none;letter-spacing:0">${s}</div></th>`).join("")}</tr>
     ${rows.map(([label, f]) => `<tr><td>${label}</td>${cols.map(([, , e]) => `<td class="num">${e ? f(e) : "—"}</td>`).join("")}</tr>`).join("")}
-    </table></div></div>`;
+    </table></div></details>`;
 }
 
 views.clusters = async (key) => {
@@ -248,14 +230,14 @@ views.clusters = async (key) => {
   const cs = await api("/api/clusters");
   const maxLoss = Math.max(1, ...cs.map((c) => c.loss_inr));
   app.innerHTML = `<h1>Gang clusters</h1>
-    <p class="sub">FIRs joined by shared phones, UPI IDs, vehicles or named accused. MO wording alone never links two FIRs.</p>
+    <p class="sub">FIRs joined by shared phones, UPI IDs, vehicles or named accused.</p>
     <div class="cards">${cs.map((c) => `
       <div class="card ccard" data-href="#/clusters/${encodeURIComponent(c.key)}">
         <div class="t"><span class="lab">${c.label}</span><span class="muted">${c.size} FIRs</span></div>
         <div>${ct(c.crime_type)}</div>
         <div class="muted" style="font-size:12.5px">${esc(c.first)} → ${esc(c.last)}</div>
         <div class="meter" data-tip="Loss ${inr(c.loss_inr)}"><i style="width:${(100 * c.loss_inr) / maxLoss}%"></i></div>
-        <div class="rowflex" style="font-size:12.5px"><span>${inr(c.loss_inr)}</span><span class="muted">strength ${c.strength.toFixed(2)}</span></div>
+        <div style="font-size:12.5px">${inr(c.loss_inr)} lost</div>
         <div style="margin-top:6px">${c.districts.map((d) => `<span class="tag">${esc(d)}</span>`).join("")}</div>
         ${c.suggested.length || c.review_links ? `<div style="margin-top:6px">${c.review_links ? `<span class="tag review">${c.review_links} review links</span>` : ""}${c.suggested.length ? `<span class="tag">${c.suggested.length} suggested</span>` : ""}</div>` : ""}
       </div>`).join("")}</div>`;
@@ -265,26 +247,25 @@ async function clusterDetail(key) {
   const c = await api("/api/clusters/" + encodeURIComponent(key));
   app.innerHTML = `<p><a href="#/clusters">← all gangs</a></p>
     <div class="rowflex"><div><h1>${c.label} · ${ct(c.crime_type)}</h1>
-      <p class="sub">${c.size} FIRs · ${esc(c.first)} → ${esc(c.last)} · ${c.districts.length} district(s) · ${inr(c.loss_inr)} lost · key <code>${esc(c.key)}</code></p></div></div>
+      <p class="sub">${c.size} FIRs · ${esc(c.first)} → ${esc(c.last)} · ${c.districts.length} district(s) · ${inr(c.loss_inr)} lost</p></div></div>
     <div class="grid two">
       <div class="card"><h2>Link network</h2>${network(c)}</div>
-      <div class="card"><h2>Offender signatures</h2>
+      <div class="card"><h2>Shared identifiers</h2>
         ${c.signatures.length ? `<table><tr><th>Kind</th><th>Value</th><th class="num">FIRs</th><th></th></tr>${c.signatures.map((s) => `<tr><td>${esc(s.kind)}</td><td class="mono">${esc(s.value)}</td><td class="num">${s.fir_count}</td><td>${excludeBtn(s)}</td></tr>`).join("")}</table>` : `<p class="muted">No identifier repeats inside this gang.</p>`}
-        <h3>Suggested additions (review only)</h3>
-        ${c.suggested.length ? c.suggested.map((s) => `<div class="firbox" style="margin-bottom:8px">${firLink(s.fir)} <span class="muted">MO similarity ${s.mo_sim} to ${esc(s.closest)}</span>${s.ml_prob != null ? ` <span class="tag">model: ${pct(s.ml_prob)} same gang</span>` : ""}
-          <div class="muted" style="font-size:12.5px">${s.reasons.map(esc).join(" · ")}</div>
+        <h3>Possible additions</h3>
+        ${c.suggested.length ? c.suggested.map((s) => `<div class="firbox" style="margin-bottom:8px">${firLink(s.fir)} <span class="muted">similar wording to ${esc(s.closest)}</span>
           <div class="actions"><button class="confirm" data-sugg="${esc(s.fir)}" data-d="confirmed">Confirm</button><button class="reject" data-sugg="${esc(s.fir)}" data-d="rejected">Reject</button></div></div>`).join("") : `<p class="muted">None.</p>`}
       </div>
     </div>
-    <div class="card" style="margin-top:16px"><h2>Evidence for every link</h2><div class="scroll"><table>
-      <tr><th>FIR A</th><th>FIR B</th><th class="num">Score</th><th>Tier</th><th class="num" title="Trained link model: probability the two FIRs are the same gang">Model</th><th>Evidence</th><th></th></tr>
-      ${c.edges.sort((a, b) => b.score - a.score).map((e) => `<tr><td>${firLink(e.a)}</td><td>${firLink(e.b)}</td><td class="num">${e.score.toFixed(2)}</td><td>${tierTag(e.tier)}</td><td class="num" ${e.ml_why && e.ml_why.length ? `data-tip="${esc(e.ml_why.map((w) => esc(w.label)).join("<br>"))}"` : ""}>${pct(e.ml_prob)}</td><td>${evList(e.evidence)}</td>
+    <div class="card" style="margin-top:16px"><h2>Links</h2><div class="scroll"><table>
+      <tr><th>FIR A</th><th>FIR B</th><th class="num">Score</th><th>Tier</th><th>Evidence</th><th></th></tr>
+      ${c.edges.sort((a, b) => b.score - a.score).map((e) => `<tr><td>${firLink(e.a)}</td><td>${firLink(e.b)}</td><td class="num">${e.score.toFixed(2)}</td><td>${tierTag(e.tier)}</td><td>${evList(e.evidence)}</td>
         <td>${e.tier === "review" && !e.evidence.some((v) => v.feature === "analyst_confirmed") ? `<button class="ghost" data-link="${esc(e.a)}|${esc(e.b)}" data-d="confirmed">Confirm</button> <button class="reject" data-link="${esc(e.a)}|${esc(e.b)}" data-d="rejected">Reject</button>` : ""}</td></tr>`).join("")}
     </table></div></div>
-    <div class="card" style="margin-top:16px"><h2>Victims</h2><div class="scroll"><table>
+    <details class="card" style="margin-top:16px"><summary>Victims (${c.victims.length})</summary><div class="scroll"><table>
       <tr><th>FIR</th><th>Date</th><th>Victim</th><th>Station</th><th class="num">Loss</th></tr>
       ${c.victims.map((v) => `<tr><td>${firLink(v.fir)}</td><td>${esc(v.date)}</td><td>${esc(v.name)} <span class="muted">${esc(v.gender)} ${v.age ?? ""} · ${esc(v.occupation)}</span></td><td>${esc(v.station)}, ${esc(v.district)}</td><td class="num">${inr(v.loss)}</td></tr>`).join("")}
-    </table></div></div>`;
+    </table></div></details>`;
   app.querySelectorAll(".node").forEach((n) => n.addEventListener("click", () => (location.hash = "#/firs/" + n.dataset.id)));
   bindIdentifierButtons();
   app.querySelectorAll("[data-sugg]").forEach((b) => b.addEventListener("click", () =>
@@ -297,32 +278,22 @@ async function clusterDetail(key) {
 
 const pct = (p) => p == null ? "—" : p > 0.99 ? ">99%" : p < 0.01 ? "<1%" : `${Math.round(p * 100)}%`;
 const prioTag = (p) => `<span class="prio ${p >= 75 ? "hi" : p >= 55 ? "mid" : "lo"}" title="Priority score 0-100">${p}</span>`;
-const mlLine = (it) => it.ml_prob == null ? "" :
-  `<p class="ml-line"><b>Model: ${pct(it.ml_prob)} likely the same gang</b>${it.ml_why && it.ml_why.length ? ` <span class="muted">because ${it.ml_why.map((w) => esc(w.label) + (w.effect < 0 ? " (−)" : "")).join(", ")}</span>` : ""}</p>`;
-
 views.review = async () => {
   const q = await api("/api/review");
   const show = pref("fir.reviewFilter") || "all";
   const items = q.items.filter((it) => show === "all" || it.type === show);
   const box = (f) => `<div class="firbox">${firLink(f.id)} <span class="muted">${esc(f.station)}, ${esc(f.district)} · ${esc(f.date)}</span><div style="margin-top:4px">${esc(f.snippet)}…</div></div>`;
   const body = (it) => it.type === "suggestion" ? `
-      <div class="rowflex"><div>${prioTag(it.priority)} <b>Add ${esc(it.fir)} to <a href="#/clusters/${encodeURIComponent(it.cluster_key)}">${it.cluster}</a></b> <span class="muted">· suggested member · ${ct(it.crime_type)} gang of ${it.cluster_size}</span></div><span class="tag">MO similarity ${it.mo_sim}</span></div>
+      <div class="rowflex"><div>${prioTag(it.priority)} <b>Add ${esc(it.fir)} to <a href="#/clusters/${encodeURIComponent(it.cluster_key)}">${it.cluster}</a></b> <span class="muted">· ${ct(it.crime_type)} gang of ${it.cluster_size}</span></div><span class="tag">Suggestion</span></div>
       <p class="why">${it.priority_why.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</p>
-      ${mlLine(it)}
-      <p class="muted" style="margin:6px 0">${it.reasons.map(esc).join(" · ")}. No shared phone, UPI, vehicle or accused, so this is not linked automatically.</p>
+      <p class="muted" style="margin:6px 0">Similar wording only; no shared identifier.</p>
       <div class="qitem">${box(it.fir_brief)}${box(it.closest_brief)}</div>` : `
-      <div class="rowflex"><div>${prioTag(it.priority)} <b>${esc(it.a)} ↔ ${esc(it.b)}</b> <span class="muted">· uncertain link in ${esc(it.cluster || "—")}</span></div><span>${tierTag(it.tier)} <b>${it.score.toFixed(2)}</b></span></div>
+      <div class="rowflex"><div>${prioTag(it.priority)} <b>${esc(it.a)} ↔ ${esc(it.b)}</b> <span class="muted">· in ${esc(it.cluster || "—")}</span></div><span class="tag">Uncertain link</span></div>
       <p class="why">${it.priority_why.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</p>
-      ${mlLine(it)}
       ${evList(it.evidence)}<div class="qitem" style="margin-top:8px">${box(it.fir_a)}${box(it.fir_b)}</div>`;
   const count = (k) => q.items.filter((it) => k === "all" || it.type === k).length;
-  const w = q.priority_weights;
   app.innerHTML = `<h1>Review queue</h1>
-    <p class="sub">Uncertain links and wording-based suggestions, most important first. Decisions are signed, never overwrite earlier ones, and are applied by re-running the engine. ${q.decided} decision(s) recorded so far.</p>
-    <details class="card" style="margin-bottom:16px"><summary><b>How items are ranked</b></summary>
-      <p style="margin-bottom:0">Priority (0–100) = ${w.likelihood}% <b>model likelihood</b> that the pair is the same gang
-      + ${w.money}% <b>money involved</b> + ${w.gang_size}% <b>gang size</b> + ${w.spread}% <b>districts spanned</b> + ${w.recency}% <b>recency</b>.
-      ${q.model ? `The likelihood comes from a logistic-regression model trained on the development set (held-out AUC ${q.model.heldout.auc_model} vs ${q.model.heldout.auc_handset} for the hand-set scores).` : "No trained model found, so likelihood counts as 50%."}</p></details>
+    <p class="sub">Most important first. Your decision is signed with your name.</p>
     <div class="filters" role="group" aria-label="Show">
       ${[["all", "All"], ["suggestion", "Suggested members"], ["link", "Uncertain links"]].map(([k, l]) =>
         `<button class="${show === k ? "" : "ghost"}" data-filter="${k}" aria-pressed="${show === k}">${l} (${count(k)})</button>`).join("")}
@@ -330,7 +301,7 @@ views.review = async () => {
     ${items.length ? items.map((it, i) => {
       const k = it.type === "suggestion" ? "s" : "l", a = it.type === "suggestion" ? it.cluster_key : it.a, b = it.type === "suggestion" ? it.fir : it.b;
       return `<div class="card" style="margin-bottom:12px">${body(it)}
-        <div class="actions"><input placeholder="Reason (recorded with your decision)" id="r-${k}-${i}">
+        <div class="actions"><input placeholder="Reason (optional)" id="r-${k}-${i}">
           <button class="confirm" data-k="${k}" data-i="${i}" data-a="${esc(a)}" data-b="${esc(b)}" data-d="confirmed">Confirm</button>
           <button class="reject" data-k="${k}" data-i="${i}" data-a="${esc(a)}" data-b="${esc(b)}" data-d="rejected">Reject</button></div></div>`;
     }).join("") : `<p class="muted">Nothing waiting.</p>`}`;
@@ -352,8 +323,8 @@ views.offenders = async () => {
       <td>${o.firs.map(firLink).join(" ")}</td><td>${excludeBtn(o)}</td></tr>`).join("") || `<tr><td colspan="9" class="muted">No matches.</td></tr>`;
     bindIdentifierButtons();
   };
-  app.innerHTML = `<h1>Repeat-offender signals</h1>
-    <p class="sub">Identifiers seen in two or more FIRs of the same gang, ranked by FIR count, districts spanned and recency.</p>
+  app.innerHTML = `<h1>Repeat offenders</h1>
+    <p class="sub">Identifiers seen in two or more FIRs of one gang.</p>
     <div class="filters"><select id="kind"><option value="">All kinds</option>${kinds.map((k) => `<option>${esc(k)}</option>`).join("")}</select>
       <input type="search" id="otext" placeholder="Filter by value"></div>
     <div class="card scroll"><table><thead><tr><th>Kind</th><th>Value</th><th>Gang</th><th class="num">FIRs</th><th>Districts</th><th>Last seen</th><th class="num">Loss</th><th>FIRs</th><th></th></tr></thead><tbody id="off-body"></tbody></table></div>
@@ -366,12 +337,12 @@ views.offenders = async () => {
 views.stations = async () => {
   const st = await api("/api/stations");
   app.innerHTML = `<h1>Police stations</h1>
-    <p class="sub">Monthly FIR counts with Poisson spike detection (marked points). Summaries use only figures the engine computed — LLM-written summaries are rejected if they contain any other number.</p>
+    <p class="sub">Monthly FIR counts. Marked points are unusual spikes.</p>
     <div class="card scroll"><table><tr><th>Station</th><th class="num">FIRs</th><th>Trend</th><th>Top crime</th><th class="num">Loss</th><th class="num">In gangs</th><th>Summary</th></tr>
     ${st.map((s) => { const [top, n] = Object.entries(s.mix)[0];
       return `<tr><td><b>${esc(s.station)}</b><div class="muted">${esc(s.district)}</div></td><td class="num">${s.total}</td><td>${spark(s.series, s.months, s.spikes)}</td>
       <td>${ct(top)} <span class="muted">(${n})</span></td><td class="num">${inr(s.loss_inr)}</td><td class="num">${s.clustered_firs}</td>
-      <td style="max-width:420px">${esc(s.summary)} <span class="tag ${s.summary_source === "template" ? "" : "llm"}">${s.summary_source === "template" ? "template" : esc(s.summary_source)}</span></td></tr>`; }).join("")}
+      <td style="max-width:420px">${esc(s.summary)}</td></tr>`; }).join("")}
     </table></div>`;
 };
 
@@ -399,7 +370,7 @@ views.firs = async (id) => {
     $("#res").innerHTML = `<p class="muted">${r.total} FIR(s)${r.total > r.items.length ? `, showing ${r.items.length}` : ""}</p>
       <div class="card scroll"><table><tr><th>FIR</th><th>Date</th><th>Station</th><th>Crime</th><th>Gang</th><th class="num">Loss</th><th>Narrative</th></tr>
       ${r.items.map((f) => `<tr class="click" data-href="#/firs/${encodeURIComponent(f.id)}"><td class="mono">${esc(f.id)}</td><td>${esc(f.date)}</td><td>${esc(f.station)}<div class="muted">${esc(f.district)}</div></td>
-        <td>${ct(f.crime_type)}${isLLM(f.extraction_stage) ? ' <span class="tag llm">LLM</span>' : ""}</td><td>${f.cluster ? `<b>${f.cluster}</b>` : '<span class="muted">—</span>'}</td><td class="num">${inr(f.loss)}</td>
+        <td>${ct(f.crime_type)}</td><td>${f.cluster ? `<b>${f.cluster}</b>` : '<span class="muted">—</span>'}</td><td class="num">${inr(f.loss)}</td>
         <td class="muted" style="max-width:420px">${esc(f.snippet)}…</td></tr>`).join("")}</table></div>`;
   };
   let t; app.querySelectorAll(".filters input, .filters select").forEach((el) => el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 200); }));
@@ -412,13 +383,12 @@ async function firDetail(id) {
   const accused = f.accused.filter((a) => a.name);
   app.innerHTML = `<p><a href="#/firs">← all FIRs</a></p>
     <div class="rowflex"><div><h1 class="mono" style="font-size:20px">${esc(f.id)}</h1>
-      <p class="sub">${ct(f.crime_type)}${f.ct_conf != null ? ` (${{ml_classifier: "trained classifier", llm: "LLM", rules: "keyword rules"}[f.ct_source] || "confidence"} ${f.ct_conf})` : ""} · ${esc(f.station)}, ${esc(f.district)} · occurred ${esc(f.occurred.replace("T", " "))} · reported after ${f.delay_h} h</p></div>
-      <div>${f.cluster ? `<a class="tag strong" href="#/clusters/${encodeURIComponent(f.cluster_key)}">Gang ${esc(f.cluster)}</a>` : '<span class="tag">Not in a gang</span>'}
-        <span class="tag ${isLLM(f.extraction_stage) ? "llm" : ""}">${isLLM(f.extraction_stage) ? "Extracted by " + esc(f.extraction_stage) : "Rule baseline"}</span></div></div>
+      <p class="sub">${ct(f.crime_type)} · ${esc(f.station)}, ${esc(f.district)} · occurred ${esc(f.occurred.replace("T", " "))} · reported after ${f.delay_h} h</p></div>
+      <div>${f.cluster ? `<a class="tag strong" href="#/clusters/${encodeURIComponent(f.cluster_key)}">Gang ${esc(f.cluster)}</a>` : '<span class="tag">Not in a gang</span>'}</div></div>
     <div class="grid two">
       <div class="card"><h2>Narrative</h2><div class="narr">${highlight(f.narrative, f.evidence)}</div>
-        <div class="legend"><span><span class="sw" style="background:var(--hl-id)"></span>identifier found by rules</span><span><span class="sw" style="background:var(--hl-quote)"></span>quote cited by the LLM</span></div>
-        ${Object.keys(f.mo_slots).length ? `<h3>MO slots (LLM)</h3><table>${Object.entries(f.mo_slots).map(([k, v]) => `<tr><td class="muted">${esc(k.replace(/_/g, " "))}</td><td>${esc(v.value)}</td></tr>`).join("")}</table>` : ""}
+        <div class="legend"><span><span class="sw" style="background:var(--hl-id)"></span>identifier found by rules</span><span><span class="sw" style="background:var(--hl-quote)"></span>quote cited by the model</span></div>
+        ${Object.keys(f.mo_slots).length ? `<h3>Method of operation</h3><table>${Object.entries(f.mo_slots).map(([k, v]) => `<tr><td class="muted">${esc(k.replace(/_/g, " "))}</td><td>${esc(v.value)}</td></tr>`).join("")}</table>` : ""}
       </div>
       <div class="card"><h2>Facts</h2><dl class="kv">
         <dt>Sections</dt><dd>${f.sections.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</dd>
@@ -428,33 +398,31 @@ async function firDetail(id) {
         <dt>Phones</dt><dd class="mono">${ids.phones.join(", ") || "—"}</dd>
         <dt>UPI IDs</dt><dd class="mono">${ids.upis.join(", ") || "—"}</dd>
         <dt>Vehicles</dt><dd class="mono">${[...ids.vehicle_regs, ...ids.vehicle_last4.map((v) => "…" + v)].join(", ") || "—"}${ids.vehicle_desc ? ` <span class="muted">${esc(ids.vehicle_desc)}</span>` : ""}</dd>
-        <dt>Language</dt><dd>${esc(f.language)}</dd>
-        <dt>Officer</dt><dd>${esc(f.investigating_officer || "—")}</dd>
-        <dt>Status</dt><dd>${esc(f.status.replace(/_/g, " "))}</dd></dl>
+        <dt>Officer</dt><dd>${esc(f.investigating_officer || "—")}</dd></dl>
       </div>
     </div>
     <div class="card" style="margin-top:16px"><h2>Linked FIRs (${f.links.length})</h2>
       ${f.links.length ? `<table><tr><th>FIR</th><th class="num">Score</th><th>Tier</th><th>Evidence</th></tr>${f.links.map((l) => { const o = l.a === f.id ? l.b : l.a;
         return `<tr><td>${firLink(o)}</td><td class="num">${l.score.toFixed(2)}</td><td>${tierTag(l.tier)}</td><td>${evList(l.evidence)}</td></tr>`; }).join("")}</table>` : `<p class="muted">No other FIR shares hard evidence with this one.</p>`}
-      ${f.suggested_for.length ? `<p>Suggested for gang ${f.suggested_for.map((s) => `<a href="#/clusters/${encodeURIComponent(s.cluster_key)}">${esc(s.cluster)}</a> (MO ${s.mo_sim})`).join(", ")} — waiting in the <a href="#/review">review queue</a>.</p>` : ""}
+      ${f.suggested_for.length ? `<p>Suggested for gang ${f.suggested_for.map((s) => `<a href="#/clusters/${encodeURIComponent(s.cluster_key)}">${esc(s.cluster)}</a>`).join(", ")} — waiting in the <a href="#/review">review queue</a>.</p>` : ""}
     </div>
-    <div class="card" style="margin-top:16px"><h2>Extraction history</h2><table><tr><th>#</th><th>Stage</th><th>By</th><th>Result</th><th>When</th></tr>
+    <details class="card" style="margin-top:16px"><summary>Extraction history</summary><div class="scroll"><table><tr><th>#</th><th>Stage</th><th>By</th><th>Result</th><th>When</th></tr>
       ${f.extraction_history.map((e) => `<tr><td>${e.version}</td><td>${esc(e.stage)}</td><td>${esc(e.produced_by)}</td><td>${e.accepted ? '<span class="tag ok">accepted</span>' : `<span class="tag bad">rejected</span><div class="muted" style="font-size:12px">${e.reasons_json.map(esc).join("<br>")}</div>`}</td><td class="muted">${esc(new Date(e.created_at).toLocaleString())}</td></tr>`).join("")}
-    </table></div>`;
+    </table></div></details>`;
 }
 
 views.activity = async () => {
   const a = await api("/api/activity");
-  app.innerHTML = `<h1>Activity</h1><p class="sub">Every write is audit-logged. Results are versioned and never edited in place.</p>
+  app.innerHTML = `<h1>Activity</h1>
     <div class="grid two">
-      <div class="card"><h2>Engine runs</h2><div class="scroll"><table><tr><th>Run</th><th>When</th><th class="num">Gangs</th><th class="num">Links</th><th>Extractions</th><th class="num">Decisions</th></tr>
-        ${a.runs.map((r) => `<tr><td>v${r.version}</td><td class="muted">${esc(new Date(r.created_at).toLocaleString())}</td><td class="num">${r.clusters}</td><td class="num">${r.links.total}</td><td>${Object.entries(r.extraction_stages).map(([k, v]) => `<span class="tag">${esc(k)} ${v}</span>`).join("")}</td><td class="num">${r.decisions_applied}</td></tr>`).join("")}</table></div></div>
+      <div class="card"><h2>Engine runs</h2><div class="scroll"><table><tr><th>Run</th><th>When</th><th class="num">Gangs</th><th class="num">Links</th><th class="num">Decisions</th></tr>
+        ${a.runs.map((r) => `<tr><td>v${r.version}</td><td class="muted">${esc(new Date(r.created_at).toLocaleString())}</td><td class="num">${r.clusters}</td><td class="num">${r.links.total}</td><td class="num">${r.decisions_applied}</td></tr>`).join("")}</table></div></div>
       <div class="card"><h2>Investigator decisions</h2>${a.decisions.length ? `<table><tr><th>What</th><th>Decision</th><th>By</th><th>Reason</th></tr>
         ${a.decisions.map((d) => `<tr><td>${esc(d.entity_type)}<div class="mono" style="font-size:11.5px">${esc(d.entity_id)}</div></td><td><span class="tag ${d.decision === "confirmed" ? "ok" : "bad"}">${esc(d.decision)}</span></td><td>${esc(d.analyst)}</td><td class="muted">${esc(d.reason)}</td></tr>`).join("")}</table>` : '<p class="muted">No decisions yet.</p>'}</div>
     </div>
-    <div class="card" style="margin-top:16px"><h2>Audit log (latest 50)</h2><div class="scroll"><table><tr><th>When</th><th>Action</th><th>Target</th><th>OK</th><th>Actor</th><th>Details</th></tr>
+    <details class="card" style="margin-top:16px"><summary>Audit log (latest 50)</summary><div class="scroll"><table><tr><th>When</th><th>Action</th><th>Target</th><th>OK</th><th>Actor</th><th>Details</th></tr>
       ${a.audit.map((r) => `<tr><td class="muted">${esc(new Date(r.created_at).toLocaleString())}</td><td>${esc(r.action)}</td><td class="mono">${esc(r.target)}</td><td>${r.ok ? "✓" : '<span class="err">✗</span>'}</td><td>${esc(r.actor)}</td><td class="muted mono" style="font-size:11.5px;max-width:380px;word-break:break-word">${esc(r.details ? JSON.stringify(r.details).slice(0, 220) : "")}</td></tr>`).join("")}
-    </table></div></div>`;
+    </table></div></details>`;
 };
 
 // ---------------------------------------------------------------- model page (status + jobs)
@@ -490,23 +458,21 @@ function jobPanel(j) {
 }
 
 views.model = async () => {
-  const [s, hist, ref, mdl] = await Promise.all([api("/api/system"), api("/api/jobs"), api("/api/form-reference"), api("/api/models")]);
+  const [s, hist, ref, mdl, ov] = await Promise.all([api("/api/system"), api("/api/jobs"), api("/api/form-reference"), api("/api/models"), api("/api/overview")]);
   const o = s.ollama, j = s.job, running = jobRunning(j);
   const models = o.models || [];
   const districts = Object.keys(ref.districts);
   const modelSelect = (id) => `<select id="${id}">${(models.length ? models : [o.model]).map((m) => `<option ${m === o.model ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>`;
   app.innerHTML = `
     <h1>Language model</h1>
-    <p class="sub">The model reads FIR narratives and extracts the crime type and MO details. Every answer is checked by the validator; rejected answers go back to the model once with the reasons. FIRs it cannot do keep the rule-based extraction.</p>
+    <p class="sub">Reads FIR narratives. Every answer is checked before it is saved.</p>
     <div class="grid kpis">
       <div class="card kpi"><div class="l">Ollama</div><div class="v" style="font-size:20px">${o.reachable ? '<span class="tag ok">● running</span>' : '<span class="tag bad">● not running</span>'}</div>
         <div class="s">${o.reachable ? esc(o.host) : "Start the Ollama app or run <code>ollama serve</code>"}</div></div>
       <div class="card kpi"><div class="l">Model</div><div class="v" style="font-size:20px">${esc(o.model)}</div>
-        <div class="s">${o.reachable ? (o.model_available ? "downloaded" : `not downloaded: <code>ollama pull ${esc(o.model)}</code>`) : "—"} · context ${s.num_ctx}</div></div>
+        <div class="s">${o.reachable ? (o.model_available ? "downloaded" : `not downloaded: <code>ollama pull ${esc(o.model)}</code>`) : "—"}</div></div>
       <div class="card kpi"><div class="l">Extracted by the model</div><div class="v">${s.firs.extracted}<span class="muted" style="font-size:16px"> / ${s.firs.total}</span></div></div>
-      <div class="card kpi"><div class="l">Waiting for the model</div><div class="v">${s.firs.ready_for_llm}</div><div class="s">${s.firs.failed_llm} more failed twice (rule baseline kept)</div></div>
-      <div class="card kpi"><div class="l">Last engine run</div><div class="v">${s.last_run ? "v" + s.last_run.version : "—"}</div>
-        <div class="s">${s.last_run ? esc(new Date(s.last_run.created_at).toLocaleString()) : ""}${s.pending_rerun ? ` · ${s.pending_rerun} decision(s) not applied yet` : ""}</div></div>
+      <div class="card kpi"><div class="l">Waiting for the model</div><div class="v">${s.firs.ready_for_llm}</div><div class="s">${s.firs.failed_llm} failed twice</div></div>
     </div>
     <div class="grid two">
       <div class="card"><h2>Run extraction</h2>
@@ -516,7 +482,7 @@ views.model = async () => {
           <label>Tries <select id="x-att"><option>1</option><option selected>2</option><option>3</option></select></label>
           <label><input type="checkbox" id="x-retry"> retry failed FIRs</label>
         </div>
-        <p class="muted" style="margin:0 0 10px">About 25–60 s per FIR on a laptop GPU. Linking re-runs automatically when the batch ends.</p>
+        <p class="muted" style="margin:0 0 10px">About 25–60 s per FIR.</p>
         <div class="actions"><button id="x-go" ${running || !o.reachable ? "disabled" : ""}>Start extraction</button>
           <button class="ghost" id="relink" ${running ? "disabled" : ""}>Re-run linking only</button></div>
       </div>
@@ -525,11 +491,11 @@ views.model = async () => {
           <label>District <select id="s-d"><option value="">All districts</option>${districts.map((d) => `<option>${esc(d)}</option>`).join("")}</select></label>
           <label>Model ${modelSelect("s-model")}</label>
         </div>
-        <p class="muted" style="margin:0 0 10px">A summary is rejected if it contains any number the engine did not compute.</p>
         <div class="actions"><button id="s-go" ${running || !o.reachable ? "disabled" : ""}>Write summaries</button></div>
       </div>
     </div>
     <div class="card" style="margin-top:16px"><h2>${running ? "Running job" : "Latest job"}</h2><div id="job-panel">${jobPanel(j)}</div></div>
+    ${evalCard(ov.eval, ov.eval_heldout)}
     ${modelsCard(mdl)}
     ${hist.length > 1 ? `<div class="card" style="margin-top:16px"><h2>Jobs since the server started</h2><div class="scroll"><table>
       <tr><th>Started</th><th>Job</th><th>Model</th><th>Status</th><th class="num">Done</th><th class="num">Accepted</th><th class="num">Time</th></tr>
@@ -592,7 +558,7 @@ function modelsCard(m) {
   const a = lm.metrics && lm.metrics.heldout_all_pairs, nh = lm.metrics && lm.metrics.heldout_no_hard_evidence_pairs;
   const p10 = nh ? Object.keys(nh).find((k) => k.startsWith("precision_top") && k.endsWith("_model")) : null;
   const cm = cc.metrics;
-  return `<div class="card" style="margin-top:16px"><h2>Trained models</h2>
+  return `<details class="card" style="margin-top:16px"><summary>Trained models</summary>
     <p class="muted" style="margin-top:0">Both are trained on the development set only and tested once on the held-out set they never saw. Retrain with <code>python -m src.eval.train_models</code>.</p>
     <div class="grid two">
       <div><h3>Link model: logistic regression</h3>
@@ -615,7 +581,7 @@ function modelsCard(m) {
           ${Object.entries(cm.by_language).map(([k, v]) => `<tr><td class="muted">${esc(k)} (${v.n} FIRs): classifier vs rules</td><td class="num">${pct(v.classifier)} vs ${pct(v.rules)}</td></tr>`).join("")}
         </table>` : ""}
       </div>
-    </div></div>`;
+    </div></details>`;
 }
 
 // ---------------------------------------------------------------- add FIRs page
@@ -626,20 +592,12 @@ views.add = async () => {
   const field =(label, html, hint = "") => `<label class="fld"><span>${label}</span>${html}${hint ? `<small class="muted">${hint}</small>` : ""}</label>`;
   app.innerHTML = `
     <h1>Add FIRs</h1>
-    <p class="sub">New FIRs are validated, stored, rule-extracted and linked straight away. Run the language model on them from the <a href="#/model">Model</a> page. Use only fictional data.</p>
-    <div class="grid two">
-      <div class="card"><h2>Upload a file</h2>
-        <p class="muted" style="margin-top:0">A JSON array of FIR records in the same format as <code>src/data/firs.json</code>. Existing FIR ids are never overwritten.</p>
-        <input type="file" id="file" accept=".json,application/json">
-        <p id="file-info" class="muted"></p>
-        <div class="actions"><button id="upload" disabled>Validate and add</button></div>
-      </div>
-      <div class="card"><h2>What gets checked</h2><ul class="ev" style="font-size:13px">
-        <li>Required fields, valid dates (not in the future, reported after occurred) and HH:MM times</li>
-        <li>District and police station exist in the gazetteer</li>
-        <li>Complainant name, sensible age, property type and value</li>
-        <li>Narrative of at least 30 characters; FIR id not already used</li>
-        <li>Accused names like "Unknown" are stored as unknown and never used for linking</li></ul></div>
+    <p class="sub">New FIRs are checked and linked straight away. Use only fictional data.</p>
+    <div class="card"><h2>Upload a file</h2>
+      <p class="muted" style="margin-top:0">A JSON array of FIR records.</p>
+      <input type="file" id="file" accept=".json,application/json">
+      <p id="file-info" class="muted"></p>
+      <div class="actions"><button id="upload" disabled>Validate and add</button></div>
     </div>
     <div id="import-result"></div>
     <div class="card" style="margin-top:16px"><h2>Enter one FIR</h2>

@@ -10,7 +10,8 @@ from src.store import db
 def test_baseline_matches_original_prototype(fresh_db):
     _, out = fresh_db
     snap, ev = out["snapshot"], out["eval"]
-    assert snap["link_counts"] == {"total": 65, "strong": 39, "review": 24, "weak": 2}
+    # 64: one name-only pair whose fathers differ stopped counting as evidence
+    assert snap["link_counts"] == {"total": 64, "strong": 39, "review": 24, "weak": 1}
     assert len(snap["clusters"]) == 10 and len(snap["offenders"]) == 17
     assert ev["gangs_recovered"] == 10 and ev["none_in_clusters"] == 0
     assert ev["auto"]["precision"] == 1.0

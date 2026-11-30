@@ -104,6 +104,7 @@ CREATE TABLE IF NOT EXISTS summaries (
 -- Investigator decisions. The latest row per (entity_type, entity_id) wins.
 --   entity_type 'link'        entity_id 'FIR_A|FIR_B'   (sorted)
 --   entity_type 'suggestion'  entity_id 'ANCHOR_FIR|FIR' (anchor = cluster key)
+--   entity_type 'identifier'  entity_id 'phone|NUMBER' or 'upi|ID' (rejected = never links)
 CREATE TABLE IF NOT EXISTS decisions (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     entity_type TEXT NOT NULL,

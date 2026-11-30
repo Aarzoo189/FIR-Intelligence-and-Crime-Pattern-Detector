@@ -36,3 +36,18 @@ def test_api_decision_requires_analyst(client):
                                             "decision": "confirmed", "analyst": "SI Test"})
     assert r.status_code == 200 and r.json()["run"]["version"] == 2
 
+
+
+def test_excluding_an_identifier_breaks_its_links_and_can_be_undone(fresh_db):
+    from src import service
+    conn, _ = fresh_db
+    sig = next(o for o in service.list_offenders(conn, 500) if o["kind"] == "UPI ID")
+    uses = lambda: [o for o in service.list_offenders(conn, 500) if o["value"] == sig["value"]]
+    service.decide(conn, "identifier", "upi", sig["value"], "rejected", "shop account", "A", rerun=True)
+    assert uses() == []
+    assert service.excluded_identifiers(conn)[0]["value"] == sig["value"]
+    assert not any(sig["value"] in e["detail"] for l in service.snapshot(conn)["links"] for e in l["evidence"])
+    service.decide(conn, "identifier", "upi", sig["value"], "confirmed", "checked", "A", rerun=True)
+    assert uses() and service.excluded_identifiers(conn) == []
+    with pytest.raises(service.ServiceError):
+        service.decide(conn, "identifier", "upi", "nobody@ybl", "rejected", "", "A")

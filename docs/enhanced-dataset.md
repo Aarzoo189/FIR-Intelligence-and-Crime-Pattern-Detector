@@ -52,31 +52,30 @@ Rules and ML give the same linking result here, except where noted.
 | Measure | Stage 1 | Stage 2 (imperfect) |
 |---|---|---|
 | Crime type accuracy (rules / ML) | 0.697 / 0.983 | 0.697 / 0.983 |
-| Auto links: precision | 0.863 | 1.000 |
+| Auto links: precision | 1.000 | 1.000 |
 | Auto links: recall (rules / ML) | 0.423 / 0.423 | 0.197 / 0.188 |
-| Gangs recovered (pure) | 10 / 14 | 13 / 14 |
+| Gangs recovered (pure) | 13 / 14 | 13 / 14 |
 | Gang FIRs linked automatically (rules / ML) | 59 / 88 | 48 / 47 |
-| Unrelated FIRs put in a gang | **3** | 0 |
+| Unrelated FIRs put in a gang | 0 | 0 |
 
 Each kind of damage applied alone (ML mode; one run with one seed, so treat small gaps as noise):
 
 | Damage | Precision | Recall | Gang FIRs linked | Unrelated in a gang |
 |---|---|---|---|---|
-| none (stage 1) | 0.863 | 0.423 | 59 | 3 |
-| missing fields | 0.863 | 0.423 | 59 | 3 |
-| masked phones | 0.863 | 0.423 | 59 | 3 |
-| spelling | 0.934 | 0.238 | 53 | 1 |
-| identifier formats | 0.849 | 0.305 | 47 | 3 |
+| none (stage 1) | 1.000 | 0.423 | 59 | 0 |
+| missing fields | 0.902 | 0.423 | 59 | **2** |
+| masked phones | 1.000 | 0.423 | 59 | 0 |
+| spelling | 1.000 | 0.238 | 53 | 0 |
+| identifier formats | 1.000 | 0.305 | 47 | 0 |
 
 ## What it shows
 
-- **A precision failure.** Three `decoy_same_name` FIRs join gangs. A name-only match plus similar
-  wording of the same crime type is just enough to link, with no other evidence. On this set
-  "no unrelated FIR in a gang" does not hold.
-- **Recall falls by more than half with imperfect data**, from spelling variation and identifier
-  formats. Missing fields and masked phones made no difference to these scores.
-- **The higher precision in stage 2 is not an improvement.** Damage breaks the weak matches that
-  let decoys in, along with many true links.
+- **Namesakes (fixed).** At first, three `decoy_same_name` FIRs joined gangs: a name match plus similar
+  wording was enough to link. Two same-named accused with clearly different fathers are now treated as two
+  people (`FATHER_DIFFERENT` in `engine/config.py`), unless a recorded alias also matches.
+- **The fix depends on the father's name being recorded.** When it is missing, two of those wrong links
+  come back.
+- **Recall falls by more than half with imperfect data**, from spelling variation and identifier formats.
 - **Rule extraction limits.** Bank-handle UPI IDs (`@axisbank`, `@sbi`, `@hdfcbank`) are not read,
   so the `mule` gang E05 links nothing. Phones written as `700 005 6191` are not read, which leaves
   gang E12 with one linked pair. `ending in 1234` and `last four digits 1234` are not read by the plate rule.
@@ -118,9 +117,29 @@ By gang pattern (ML mode):
 | alias_only | 5 | 0 | a nickname alone is not evidence |
 | marked_man | 6 | 0 | physical descriptions are not read |
 
-The eight unrelated FIRs wrongly grouped are four quoting the same shop's UPI ID, two sharing a number
+The eight unrelated FIRs wrongly grouped were four quoting the same shop's UPI ID, two sharing a number
 reused more than a year later, and two namesakes of a gang member. The official helpline and the
 borrowed nickname created no links.
+
+### After the fixes
+
+The tables above are the first, independent scoring. The namesake and shared-identifier fixes came after
+it, so for those two errors this set is no longer unseen.
+
+| Measure | Rules | ML |
+|---|---|---|
+| Auto links: precision / recall | 0.889 / 0.409 | 0.889 / 0.409 |
+| Auto + suggestions: precision / recall | 0.341 / 0.423 | 0.413 / 0.467 |
+| Gangs recovered (pure) | 5 / 8 | 5 / 8 |
+| Unrelated FIRs put in a gang | 6 | 6 |
+
+The shop UPI ID cannot be told apart from a gang's mule account by the data alone, so it is not removed
+automatically. An investigator marks it **Not the accused's** on the Offenders or gang page; the decision
+is signed, logged and reversible, and the identifier stops linking FIRs. Doing that for the shop ID in
+this set gives precision 0.982 and 2 unrelated FIRs (the reused number), with the same recall.
+
+Review suggestions are poor here: only 1 is correct. (An earlier version of the scorer also counted
+unrelated FIRs suggested to a group of unrelated FIRs as correct.)
 
 ## Next
 

@@ -1,7 +1,7 @@
 {
  "label": "unseen_v1",
- "created": "2026-11-30T02:28:01+00:00",
- "git_commit": "cde4030",
+ "created": "2026-11-30T02:33:56+00:00",
+ "git_commit": "063b573",
  "frozen_hashes": {
   "development": {
    "firs.json": "7d59777935bf15ca319a83ec2c263873e0146660ad3f63c89c8dd2954bf76449",
@@ -27,22 +27,22 @@
       "hinglish": 0.697
      },
      "auto": {
-      "precision": 0.824,
+      "precision": 0.889,
       "recall": 0.409,
-      "f1": 0.546
+      "f1": 0.56
      },
      "with_suggestions": {
-      "precision": 0.271,
+      "precision": 0.341,
       "recall": 0.423,
-      "f1": 0.33
+      "f1": 0.378
      },
-     "suggestions_correct": 14,
-     "suggestions_total": 21,
-     "none_in_clusters": 8,
+     "suggestions_correct": 1,
+     "suggestions_total": 16,
+     "none_in_clusters": 6,
      "gang_firs_total": 50,
      "gang_firs_linked": 26,
      "gangs_total": 8,
-     "gangs_recovered": 4,
+     "gangs_recovered": 5,
      "extraction_stages": {
       "rule_baseline": 194,
       "unseeded_rules": 6
@@ -58,7 +58,7 @@
        "group_id": "U01",
        "crime": "cyber_fraud_kyc",
        "size": 7,
-       "cluster": "C06",
+       "cluster": "C05",
        "linked": 3,
        "linked_plus_suggested": 3,
        "impure": 0,
@@ -121,10 +121,10 @@
        "group_id": "U06",
        "crime": "vehicle_theft",
        "size": 5,
-       "cluster": "C05",
+       "cluster": "C07",
        "linked": 2,
        "linked_plus_suggested": 3,
-       "impure": 2,
+       "impure": 0,
        "signals_found": 1,
        "signals_total": 1,
        "missing_signals": []
@@ -499,18 +499,18 @@
       "hinglish": 0.934
      },
      "auto": {
-      "precision": 0.875,
+      "precision": 0.889,
       "recall": 0.409,
-      "f1": 0.557
+      "f1": 0.56
      },
      "with_suggestions": {
-      "precision": 0.388,
+      "precision": 0.413,
       "recall": 0.467,
-      "f1": 0.424
+      "f1": 0.438
      },
-     "suggestions_correct": 16,
-     "suggestions_total": 17,
-     "none_in_clusters": 8,
+     "suggestions_correct": 1,
+     "suggestions_total": 14,
+     "none_in_clusters": 6,
      "gang_firs_total": 50,
      "gang_firs_linked": 26,
      "gangs_total": 8,

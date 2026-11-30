@@ -9,7 +9,7 @@ import collections
 from src.engine.analytics import analytics, narrate
 from src.engine.cluster import build_clusters, signatures
 from src.engine.config import ENGINE_VERSION, W, STRONG, REVIEW
-from src.engine.link import apply_decisions, link
+from src.engine.link import apply_decisions, excluded_identifiers, link
 from src.engine.mo import mo_similarity
 from src.engine.workset import build_workset
 from src.store import db
@@ -60,7 +60,8 @@ def run_engine(conn, actor: str = ENGINE_VERSION) -> dict:
     decisions = db.latest_decisions(conn)
 
     sim = mo_similarity(firs)
-    pairs, hubs = link(firs, sim)
+    excluded = excluded_identifiers(decisions)
+    pairs, hubs = link(firs, sim, set(excluded))
     links, suppressed = apply_decisions(pairs, decisions, set(idx))
 
     rejected_sugg = set()
@@ -72,7 +73,7 @@ def run_engine(conn, actor: str = ENGINE_VERSION) -> dict:
     _score_with_link_model(firs, pairs, sim, links, [])        # before clustering: edges copy link data
     clusters = build_clusters(firs, links, sim, rejected_sugg)
     _score_with_link_model(firs, pairs, sim, [], clusters)     # suggestions exist only after clustering
-    offenders = [o for c in clusters for o in signatures(c, idx)]
+    offenders = [o for c in clusters for o in signatures(c, idx, set(excluded))]
     offenders.sort(key=lambda o: (-o["fir_count"], -len(o["districts"]), o["last_seen"]))
 
     months, stations = analytics(firs)
@@ -120,6 +121,10 @@ def run_engine(conn, actor: str = ENGINE_VERSION) -> dict:
         "suppressed_links": suppressed,
         "link_counts": link_counts,
         "hubs": sorted(list(h) for h in hubs),
+        "excluded_identifiers": [
+            {"kind": k[:-1], "value": v, "analyst": d["analyst"], "reason": d["reason"],
+             "firs": sorted(f["id"] for f in firs if v in f["x"][k])}
+            for (k, v), d in sorted(excluded.items())],
         "clusters": cl_out,
         "offenders": offenders,
         "stations": stations,

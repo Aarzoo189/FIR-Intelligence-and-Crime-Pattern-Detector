@@ -1,6 +1,6 @@
 """Linking rules on hand-built FIRs (no answer key, no store)."""
 from src.engine.cluster import build_clusters
-from src.engine.link import apply_decisions, link
+from src.engine.link import apply_decisions, excluded_identifiers, link
 
 
 def fir(i, crime="job_scam", phones=(), upis=(), vregs=(), last4=(), vdesc=None, accused=None,
@@ -80,3 +80,47 @@ def test_suggestion_is_review_only_and_rejection_sticks():
     assert cl[0]["suggested"][0]["fir"] == "F3" and cl[0]["suggested"][0]["closest"] == "F1"
     cl = build_clusters(fs, links, sim, rejected_suggestions={("F1", "F3")})
     assert cl[0]["suggested"] == []
+
+
+def person(name="Ravi Kumar", father=None, alias=None):
+    return [{"name": name, "alias": alias, "father": father, "phone": None}]
+
+
+def test_namesake_with_a_different_father_is_not_evidence():
+    sim = {("F1", "F2"): 0.99}
+    links, _ = links_of([fir(1, accused=person(father="Mohan Lal")), fir(2, accused=person(father="Suresh Yadav"))], sim)
+    assert links == []
+
+
+def test_name_match_survives_missing_or_misspelt_father():
+    for other in (None, "Mohan Lall"):
+        links, _ = links_of([fir(1, accused=person(father="Mohan Lal")), fir(2, accused=person(father=other))])
+        assert len(links) == 1, other
+
+
+def test_matching_alias_outweighs_a_father_mismatch():
+    links, _ = links_of([fir(1, accused=person(father="Mohan Lal", alias="Kallu")),
+                         fir(2, accused=person(father="Suresh Yadav", alias="Kallu"))])
+    assert links[0]["evidence"][0]["feature"] == "person_strong"
+
+
+def test_namesake_still_links_on_a_shared_phone():
+    links, _ = links_of([fir(1, phones=["9000011111"], accused=person(father="Mohan Lal")),
+                         fir(2, phones=["9000011111"], accused=person(father="Suresh Yadav"))])
+    assert [e["feature"] for e in links[0]["evidence"]] == ["phone"]
+
+
+def test_excluded_identifier_never_links():
+    fs = [fir(1, upis=["shop@paytm"]), fir(2, upis=["shop@paytm"])]
+    dec = {("identifier", "upi|shop@paytm"): {"decision": "rejected", "analyst": "A", "reason": "shop"}}
+    pairs, _ = link(fs, {}, set(excluded_identifiers(dec)))
+    assert pairs == {}
+    dec[("identifier", "upi|shop@paytm")]["decision"] = "confirmed"
+    assert excluded_identifiers(dec) == {}
+
+
+def test_cluster_results_do_not_depend_on_set_order():
+    """A tie between crime types in a gang is broken the same way every run."""
+    fs = [fir("1", crime="job_scam", phones=["9000011111"]), fir("2", crime="cyber_fraud_kyc", phones=["9000011111"])]
+    links, _ = links_of(fs)
+    assert build_clusters(fs, links, {})[0]["crime_type"] == "job_scam"

@@ -160,6 +160,26 @@ async function decide(payload, btn) {
   } catch (e) { toast("Error: " + e.message); btn && (btn.disabled = false); }
 }
 
+// A phone or UPI ID that is not the accused's (a shop, a helpline, a reused number) can be excluded from linking.
+const excludable = { Phone: "phone", "UPI ID": "upi" };
+const excludeBtn = (s) => excludable[s.kind]
+  ? `<button class="ghost" data-excl="${excludable[s.kind]}" data-v="${esc(s.value)}" title="A shop, helpline or reused number: stop it linking FIRs">Not the accused's</button>` : "";
+
+function bindIdentifierButtons() {
+  app.querySelectorAll("[data-excl], [data-restore]").forEach((b) => b.addEventListener("click", async () => {
+    const off = !!b.dataset.excl, kind = b.dataset.excl || b.dataset.restore;
+    const reason = prompt(off ? `Why is ${b.dataset.v} not the accused's? (shop, helpline, reused number)` : `Why use ${b.dataset.v} for linking again?`);
+    if (reason === null) return;
+    const a = analyst(); if (!a) return;
+    b.disabled = true;
+    try {
+      const r = await post("/api/decisions", { entity_type: "identifier", a: kind, b: b.dataset.v, decision: off ? "rejected" : "confirmed", reason, analyst: a, rerun: true });
+      toast(`${off ? "Excluded" : "Restored"} — ${r.takes_effect}`);
+      if (location.hash === "#/offenders") route(); else location.hash = "#/offenders";   // the gang may no longer exist
+    } catch (e) { toast("Error: " + e.message); b.disabled = false; }
+  }));
+}
+
 // ---------------------------------------------------------------- views
 const views = {};
 
@@ -249,7 +269,7 @@ async function clusterDetail(key) {
     <div class="grid two">
       <div class="card"><h2>Link network</h2>${network(c)}</div>
       <div class="card"><h2>Offender signatures</h2>
-        ${c.signatures.length ? `<table><tr><th>Kind</th><th>Value</th><th class="num">FIRs</th></tr>${c.signatures.map((s) => `<tr><td>${esc(s.kind)}</td><td class="mono">${esc(s.value)}</td><td class="num">${s.fir_count}</td></tr>`).join("")}</table>` : `<p class="muted">No identifier repeats inside this gang.</p>`}
+        ${c.signatures.length ? `<table><tr><th>Kind</th><th>Value</th><th class="num">FIRs</th><th></th></tr>${c.signatures.map((s) => `<tr><td>${esc(s.kind)}</td><td class="mono">${esc(s.value)}</td><td class="num">${s.fir_count}</td><td>${excludeBtn(s)}</td></tr>`).join("")}</table>` : `<p class="muted">No identifier repeats inside this gang.</p>`}
         <h3>Suggested additions (review only)</h3>
         ${c.suggested.length ? c.suggested.map((s) => `<div class="firbox" style="margin-bottom:8px">${firLink(s.fir)} <span class="muted">MO similarity ${s.mo_sim} to ${esc(s.closest)}</span>${s.ml_prob != null ? ` <span class="tag">model: ${pct(s.ml_prob)} same gang</span>` : ""}
           <div class="muted" style="font-size:12.5px">${s.reasons.map(esc).join(" · ")}</div>
@@ -266,6 +286,7 @@ async function clusterDetail(key) {
       ${c.victims.map((v) => `<tr><td>${firLink(v.fir)}</td><td>${esc(v.date)}</td><td>${esc(v.name)} <span class="muted">${esc(v.gender)} ${v.age ?? ""} · ${esc(v.occupation)}</span></td><td>${esc(v.station)}, ${esc(v.district)}</td><td class="num">${inr(v.loss)}</td></tr>`).join("")}
     </table></div></div>`;
   app.querySelectorAll(".node").forEach((n) => n.addEventListener("click", () => (location.hash = "#/firs/" + n.dataset.id)));
+  bindIdentifierButtons();
   app.querySelectorAll("[data-sugg]").forEach((b) => b.addEventListener("click", () =>
     decide({ entity_type: "suggestion", a: c.key, b: b.dataset.sugg, decision: b.dataset.d, reason: "from gang view" }, b)));
   app.querySelectorAll("[data-link]").forEach((b) => b.addEventListener("click", () => {
@@ -321,20 +342,23 @@ views.review = async () => {
 };
 
 views.offenders = async () => {
-  const rows = await api("/api/offenders?limit=500");
+  const [rows, excluded] = await Promise.all([api("/api/offenders?limit=500"), api("/api/identifiers/excluded")]);
   const kinds = [...new Set(rows.map((r) => r.kind))];
   const render = (k, t) => {
     const f = rows.filter((r) => (!k || r.kind === k) && (!t || r.value.toLowerCase().includes(t)));
     $("#off-body").innerHTML = f.map((o) => `<tr><td>${esc(o.kind)}</td><td class="mono">${esc(o.value)}</td>
       <td><a href="#/clusters/${encodeURIComponent(o.cluster_key)}">${esc(o.cluster)}</a></td><td class="num">${o.fir_count}</td>
       <td>${o.districts.map((d) => `<span class="tag">${esc(d)}</span>`).join("")}</td><td>${esc(o.last_seen)}</td><td class="num">${inr(o.loss_inr)}</td>
-      <td>${o.firs.map(firLink).join(" ")}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">No matches.</td></tr>`;
+      <td>${o.firs.map(firLink).join(" ")}</td><td>${excludeBtn(o)}</td></tr>`).join("") || `<tr><td colspan="9" class="muted">No matches.</td></tr>`;
+    bindIdentifierButtons();
   };
   app.innerHTML = `<h1>Repeat-offender signals</h1>
     <p class="sub">Identifiers seen in two or more FIRs of the same gang, ranked by FIR count, districts spanned and recency.</p>
     <div class="filters"><select id="kind"><option value="">All kinds</option>${kinds.map((k) => `<option>${esc(k)}</option>`).join("")}</select>
       <input type="search" id="otext" placeholder="Filter by value"></div>
-    <div class="card scroll"><table><thead><tr><th>Kind</th><th>Value</th><th>Gang</th><th class="num">FIRs</th><th>Districts</th><th>Last seen</th><th class="num">Loss</th><th>FIRs</th></tr></thead><tbody id="off-body"></tbody></table></div>`;
+    <div class="card scroll"><table><thead><tr><th>Kind</th><th>Value</th><th>Gang</th><th class="num">FIRs</th><th>Districts</th><th>Last seen</th><th class="num">Loss</th><th>FIRs</th><th></th></tr></thead><tbody id="off-body"></tbody></table></div>
+    ${excluded.length ? `<div class="card scroll" style="margin-top:16px"><h2>Excluded from linking</h2><table><tr><th>Kind</th><th>Value</th><th>FIRs</th><th>By</th><th>Reason</th><th></th></tr>
+      ${excluded.map((x) => `<tr><td>${esc(x.kind)}</td><td class="mono">${esc(x.value)}</td><td>${x.firs.map(firLink).join(" ")}</td><td>${esc(x.analyst)}</td><td class="muted">${esc(x.reason)}</td><td><button class="ghost" data-restore="${esc(x.kind)}" data-v="${esc(x.value)}">Use again</button></td></tr>`).join("")}</table></div>` : ""}`;
   const go = () => render($("#kind").value, $("#otext").value.trim().toLowerCase());
   $("#kind").onchange = go; $("#otext").oninput = go; go();
 };

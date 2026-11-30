@@ -33,7 +33,7 @@ def build_clusters(firs: list[dict], links: list[dict], sim: dict,
 
     clusters = []
     for i, c in enumerate(comps):
-        members = [idx[n] for n in c]
+        members = [idx[n] for n in sorted(c)]     # sorted: ties must not depend on set order
         clusters.append({
             "key": min(c),
             "label": f"C{i + 1:02d}",
@@ -72,21 +72,23 @@ def build_clusters(firs: list[dict], links: list[dict], sim: dict,
                    f"district {f['district']} already in cluster", f"MO wording similarity {s:.2f}"]
             if f["x"]["vehicle_desc"]:
                 why.append(f"same getaway vehicle: {f['x']['vehicle_desc']}")
-            closest = max(cl["members"], key=lambda n: sim.get((f["id"], n), 0))
+            closest = max(sorted(cl["members"]), key=lambda n: sim.get((f["id"], n), 0))
             cl["suggested"].append({"fir": f["id"], "mo_sim": round(s, 2), "closest": closest, "reasons": why})
 
     return clusters
 
 
-def signatures(cl: dict, idx: dict) -> list[dict]:
+def signatures(cl: dict, idx: dict, excluded=frozenset()) -> list[dict]:
     """Phones, UPI IDs, vehicles and persons seen in 2+ FIRs of one cluster."""
     sig = collections.defaultdict(set)
-    for n in cl["members"]:
+    for n in sorted(cl["members"]):
         x = idx[n]["x"]
         for p in x["phones"]:
-            sig[("Phone", p)].add(n)
+            if ("phones", p) not in excluded:
+                sig[("Phone", p)].add(n)
         for u in x["upis"]:
-            sig[("UPI ID", u)].add(n)
+            if ("upis", u) not in excluded:
+                sig[("UPI ID", u)].add(n)
         for v in x["vehicle_last4"]:
             prefix = (x["vehicle_desc"] + " ") if x["vehicle_desc"] else ""
             sig[("Vehicle", f"{prefix}ending {v}")].add(n)

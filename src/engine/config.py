@@ -23,6 +23,8 @@ REVIEW = 0.50          # score >= REVIEW  -> review-tier link (joins cluster, fl
 ATTACH_MO_MIN = 0.30   # min MO similarity to suggest attaching an unlinked FIR to a cluster
 HUB_MIN_TYPES = 3      # identifier seen across >= this many crime types is a hub
 HUB_FACTOR = 0.3       # hub identifiers count at 0.3x weight
+FATHER_SAME = 85       # father names at least this similar corroborate a name match
+FATHER_DIFFERENT = 70  # below this they are two different people with the same name
 
 ENGINE_VERSION = "engine_v2"
 

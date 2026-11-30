@@ -89,15 +89,15 @@ Two harder sets of 300 FIRs go further: `enhanced_v1` adds indirect, partial and
 
 | Measure (trained classifier, no LLM) | Held-out | Enhanced | Enhanced, imperfect | Unseen patterns |
 |---|---|---|---|---|
-| Precision of automatic links | 100% | 86% | 100% | 88% |
+| Precision of automatic links | 100% | 100% | 100% | 89% |
 | Recall of automatic links | 19% | 42% | 19% | 41% |
-| Unrelated FIRs wrongly put in a gang | 0 | 3 | 0 | 8 |
+| Unrelated FIRs wrongly put in a gang | 0 | 0 | 0 | 6 |
 
-`unseen_v1` (200 FIRs) is an independent test of new crime patterns, scored once. Wrong links come from same-name people, a shared shop UPI ID and a reused phone number; imperfect data more than halves recall. See [docs/enhanced-dataset.md](docs/enhanced-dataset.md).
+`unseen_v1` (200 FIRs) holds new crime patterns. Its first, independent score was 88% precision with 8 unrelated FIRs grouped; the figures above include later fixes. The remaining wrong links come from a shop's UPI ID, which an investigator can exclude from linking, and a reused phone number. Imperfect data more than halves recall. See [docs/enhanced-dataset.md](docs/enhanced-dataset.md).
 
 **What the numbers show**
 
-- **Precision holds on the development and held-out sets, but not everywhere.** No unrelated FIR was pulled into a gang on either, including the decoys and the spoofed number, because linking needs hard evidence. The harder sets above break this: a shared name, a shop's UPI ID or a reused phone number can be mistaken for that evidence.
+- **Precision holds on the development and held-out sets, but not everywhere.** No unrelated FIR was pulled into a gang on either, including the decoys and the spoofed number, because linking needs hard evidence. The unseen set breaks this: a shop's UPI ID or a reused phone number can be mistaken for that evidence.
 - **The rule classifier does not generalise.** Crime-type accuracy falls from 99.5% to 62% on new wording, because keyword rules only know the wording they were written for. The LLM fixes most of this: **93.5%** (116 / 124) on the held-out set, 96% for English and 89% for Hinglish narratives. 96 of the 124 model answers passed the validator; the other 28 FIRs kept the rule-based extraction.
 - **The LLM does not change the gangs.** Linking runs on hard identifiers, which the rules already find, so gang recovery and precision are identical with and without the model. The model's value is in classification and in the MO details it extracts for investigators.
 - **Recall is limited by design.** Gang FIRs that share no phone, UPI ID, vehicle or named accused with the rest of their gang are not linked automatically; they appear as review suggestions instead. Two held-out gangs (burglary and vehicle theft) leave no shared identifiers at all, so only named accused can connect them.
@@ -105,6 +105,7 @@ Two harder sets of 300 FIRs go further: `enhanced_v1` adds indirect, partial and
 
 ## Design decisions
 
+- **Not every identifier belongs to the accused.** Same-named people with different fathers are not linked, and an investigator can mark a shop, helpline or reused number as not the accused's.
 - **Hard evidence only.** An early version linked FIRs by similar wording and reached only 24% precision, because decoy FIRs copy gang wording. Wording is now supporting evidence and a source of review suggestions, never a link on its own.
 - **The model never writes directly.** Its output is schema-constrained JSON that must pass the validator. A rejected answer is retried once with the validator's reasons; after that the FIR keeps the rule-based extraction.
 - **Local model.** FIR data is sensitive, so extraction runs on the same machine through Ollama; no data leaves it and no API key is needed.

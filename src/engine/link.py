@@ -3,6 +3,10 @@
 Rule 2: only accused with a known name are blocked on.
 Rule 3: MO similarity is added only to pairs that already have hard evidence.
 Hubs:   phones / UPI IDs seen across >= HUB_MIN_TYPES crime types count at 0.3x.
+Names:  two accused with the same name but clearly different fathers are two
+        people: the name is not evidence (unless a recorded alias also matches).
+Shared: identifiers an investigator marked as not the accused's (a shop's UPI
+        ID, a helpline, a reused number) are ignored entirely.
 Theft:  vehicle_reg is skipped when either FIR is vehicle_theft (the plate is
         the victim's stolen vehicle, not an accused asset).
 
@@ -18,11 +22,35 @@ import re
 
 from rapidfuzz import fuzz
 
-from src.engine.config import ATTACH_MO_MIN, HUB_FACTOR, HUB_MIN_TYPES, W, tier
+from src.engine.config import (ATTACH_MO_MIN, FATHER_DIFFERENT, FATHER_SAME, HUB_FACTOR, HUB_MIN_TYPES,
+                               W, tier)
 
 
 def person_key(name: str) -> str:
     return re.sub(r"[^a-z ]", "", name.lower()).strip()
+
+
+def compare_accused(a: dict, b: dict) -> str | None:
+    """How far two same-named accused are the same person:
+    'strong' (father or alias agrees), 'name' (nothing else to go on), None (fathers differ)."""
+    fa, fb = person_key(a["father"] or ""), person_key(b["father"] or "")
+    father = fuzz.ratio(fa, fb) if fa and fb else None
+    alias = bool(a["alias"] and b["alias"] and fuzz.ratio(a["alias"].lower(), b["alias"].lower()) >= 85)
+    if alias or (father is not None and father >= FATHER_SAME):
+        return "strong"
+    if father is not None and father < FATHER_DIFFERENT:
+        return None
+    return "name"
+
+
+def excluded_identifiers(decisions: dict) -> dict:
+    """{('phones'|'upis', value): decision row} for identifiers currently marked as not the accused's."""
+    out = {}
+    for (etype, eid), d in decisions.items():
+        kind, _, value = eid.partition("|")
+        if etype == "identifier" and d["decision"] == "rejected" and kind in ("phone", "upi"):
+            out[(kind + "s", value)] = d
+    return out
 
 
 def _score(feats: dict) -> float:
@@ -37,23 +65,28 @@ def _to_link(a: str, b: str, feats: dict) -> dict:
     }
 
 
-def link(firs: list[dict], sim: dict) -> tuple[dict, set]:
-    """Return ({(a, b): feats}, hubs). feats maps feature -> (weight, detail)."""
+def link(firs: list[dict], sim: dict, excluded=frozenset()) -> tuple[dict, set]:
+    """Return ({(a, b): feats}, hubs). feats maps feature -> (weight, detail).
+
+    excluded: {("phones"|"upis", value)} that must not count as evidence."""
     idx = {f["id"]: f for f in firs}
 
     id_types = collections.defaultdict(set)
     for f in firs:
         for k in ("phones", "upis"):
             for v in f["x"][k]:
-                id_types[(k, v)].add(f["crime_type"])
+                if (k, v) not in excluded:
+                    id_types[(k, v)].add(f["crime_type"])
     hubs = {k for k, v in id_types.items() if len(v) >= HUB_MIN_TYPES}
 
     blocks = collections.defaultdict(set)
     for f in firs:
         for p in f["x"]["phones"]:
-            blocks[("phone", p)].add(f["id"])
+            if ("phones", p) not in excluded:
+                blocks[("phone", p)].add(f["id"])
         for u in f["x"]["upis"]:
-            blocks[("upi", u)].add(f["id"])
+            if ("upis", u) not in excluded:
+                blocks[("upi", u)].add(f["id"])
         for v in f["x"]["vehicle_regs"]:
             blocks[("vehicle_reg", v)].add(f["id"])
         for v in f["x"]["vehicle_last4"]:
@@ -89,10 +122,10 @@ def link(firs: list[dict], sim: dict) -> tuple[dict, set]:
                     add(a, b, "vehicle_last4", W["vehicle_last4"], f"vehicle ending {val}")
             else:
                 ca, cb = accused_named(fa, val), accused_named(fb, val)
-                strong = bool(
-                    (ca["father"] and cb["father"] and fuzz.ratio(ca["father"], cb["father"]) >= 85)
-                    or (ca["alias"] and cb["alias"] and fuzz.ratio(ca["alias"].lower(), cb["alias"].lower()) >= 85)
-                )
+                match = compare_accused(ca, cb)
+                if match is None:
+                    continue
+                strong = match == "strong"
                 feat = "person_strong" if strong else "person_name"
                 detail = (f"accused {ca['name']}"
                           + (f", father {ca['father']}" if strong and ca["father"] else "")

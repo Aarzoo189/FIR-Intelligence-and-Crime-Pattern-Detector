@@ -16,7 +16,7 @@ from src.engine import validator
 from src.engine.config import STRONG, REVIEW, tier
 from src.engine.run import run_engine
 from src.engine.summary_check import check_summary
-from src.ingest.normalize import normalize_fir
+from src.ingest.normalize import canon_phone, normalize_fir
 from src.settings import data_dir
 from src.store import db
 
@@ -247,7 +247,7 @@ def review_queue(conn) -> dict:
     items = sorted([{"type": "link", **l} for l in links] + [{"type": "suggestion", **s} for s in sugg],
                    key=lambda x: -x["priority"])
     return {"run_version": snap["version"], "items": items, "links": links, "suggestions": sugg,
-            "decided": len(dec), "pending_rerun": _decisions_since_run(conn, snap),
+            "decided": sum(etype != "identifier" for etype, _ in dec), "pending_rerun": _decisions_since_run(conn, snap),
             "priority_weights": PRIORITY_WEIGHTS, "model": _model_note()}
 
 
@@ -391,12 +391,18 @@ def submit_summary(conn, district: str, station: str, text: str, actor: str = "l
     return {"accepted": True, "run_version": snap["version"]}
 
 
+def excluded_identifiers(conn) -> list[dict]:
+    return snapshot(conn).get("excluded_identifiers", [])
+
+
 def decide(conn, entity_type: str, a: str, b: str, decision: str, reason: str = "",
            analyst: str = "analyst", rerun: bool = False) -> dict:
     """Record an investigator decision.
 
     entity_type 'link':        a, b = the two FIRs of a link
     entity_type 'suggestion':  a = cluster key (or label), b = the suggested FIR
+    entity_type 'identifier':  a = 'phone' or 'upi', b = the value. 'rejected' marks it as
+                               not the accused's (never links FIRs); 'confirmed' restores it
     """
     if decision not in ("confirmed", "rejected"):
         raise ServiceError("decision must be 'confirmed' or 'rejected'")
@@ -422,8 +428,15 @@ def decide(conn, entity_type: str, a: str, b: str, decision: str, reason: str = 
         else:
             anchor = cl["key"]
         eid = f"{anchor}|{b}"
+    elif entity_type == "identifier":
+        if a not in ("phone", "upi"):
+            raise ServiceError("identifier kind must be 'phone' or 'upi'")
+        value = b.strip().lower() if a == "upi" else (canon_phone(b) or b.strip())
+        if not any(value in f["identifiers"][a + "s"] for f in idx.values()):
+            raise ServiceError(f"{a} {b!r} not found in any FIR")
+        eid = f"{a}|{value}"
     else:
-        raise ServiceError("entity_type must be 'link' or 'suggestion'")
+        raise ServiceError("entity_type must be 'link', 'suggestion' or 'identifier'")
 
     did = db.add_decision(conn, entity_type, eid, decision, reason, analyst.strip())
     db.audit(conn, "decision", eid, True, {"type": entity_type, "decision": decision, "reason": reason}, analyst)

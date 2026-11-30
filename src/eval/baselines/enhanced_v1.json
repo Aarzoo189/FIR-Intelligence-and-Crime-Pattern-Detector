@@ -1,7 +1,7 @@
 {
  "label": "enhanced_v1",
- "created": "2026-11-30T02:15:47+00:00",
- "git_commit": "cde4030",
+ "created": "2026-11-30T02:31:48+00:00",
+ "git_commit": "063b573",
  "frozen_hashes": {
   "development": {
    "firs.json": "7d59777935bf15ca319a83ec2c263873e0146660ad3f63c89c8dd2954bf76449",
@@ -27,22 +27,22 @@
       "hinglish": 0.635
      },
      "auto": {
-      "precision": 0.863,
+      "precision": 1.0,
       "recall": 0.423,
-      "f1": 0.567
+      "f1": 0.594
      },
      "with_suggestions": {
-      "precision": 0.774,
+      "precision": 0.786,
       "recall": 0.431,
-      "f1": 0.554
+      "f1": 0.557
      },
      "suggestions_correct": 1,
-     "suggestions_total": 4,
-     "none_in_clusters": 3,
+     "suggestions_total": 7,
+     "none_in_clusters": 0,
      "gang_firs_total": 88,
      "gang_firs_linked": 59,
      "gangs_total": 14,
-     "gangs_recovered": 10,
+     "gangs_recovered": 13,
      "extraction_stages": {
       "rule_baseline": 300
      }
@@ -57,10 +57,10 @@
        "group_id": "E01",
        "crime": "cyber_fraud_kyc",
        "size": 7,
-       "cluster": "C04",
+       "cluster": "C06",
        "linked": 5,
        "linked_plus_suggested": 5,
-       "impure": 1,
+       "impure": 0,
        "signals_found": 3,
        "signals_total": 5,
        "missing_signals": [
@@ -75,7 +75,7 @@
        "cluster": "C02",
        "linked": 6,
        "linked_plus_suggested": 6,
-       "impure": 1,
+       "impure": 0,
        "signals_found": 5,
        "signals_total": 5,
        "missing_signals": []
@@ -142,7 +142,7 @@
        "group_id": "E07",
        "crime": "house_burglary",
        "size": 6,
-       "cluster": "C06",
+       "cluster": "C05",
        "linked": 5,
        "linked_plus_suggested": 5,
        "impure": 0,
@@ -154,10 +154,10 @@
        "group_id": "E08",
        "crime": "vehicle_theft",
        "size": 5,
-       "cluster": "C03",
+       "cluster": "C04",
        "linked": 5,
        "linked_plus_suggested": 5,
-       "impure": 1,
+       "impure": 0,
        "signals_found": 2,
        "signals_total": 2,
        "missing_signals": []
@@ -219,7 +219,7 @@
        "group_id": "E13",
        "crime": "job_scam",
        "size": 5,
-       "cluster": "C05",
+       "cluster": "C03",
        "linked": 5,
        "linked_plus_suggested": 5,
        "impure": 0,
@@ -710,22 +710,22 @@
       "hinglish": 0.969
      },
      "auto": {
-      "precision": 0.863,
+      "precision": 1.0,
       "recall": 0.423,
-      "f1": 0.567
+      "f1": 0.594
      },
      "with_suggestions": {
-      "precision": 0.774,
+      "precision": 0.805,
       "recall": 0.431,
-      "f1": 0.554
+      "f1": 0.561
      },
      "suggestions_correct": 1,
-     "suggestions_total": 4,
-     "none_in_clusters": 3,
+     "suggestions_total": 6,
+     "none_in_clusters": 0,
      "gang_firs_total": 88,
      "gang_firs_linked": 59,
      "gangs_total": 14,
-     "gangs_recovered": 10,
+     "gangs_recovered": 13,
      "extraction_stages": {
       "rule_baseline": 300
      }
@@ -740,10 +740,10 @@
        "group_id": "E01",
        "crime": "cyber_fraud_kyc",
        "size": 7,
-       "cluster": "C04",
+       "cluster": "C06",
        "linked": 5,
        "linked_plus_suggested": 5,
-       "impure": 1,
+       "impure": 0,
        "signals_found": 3,
        "signals_total": 5,
        "missing_signals": [
@@ -758,7 +758,7 @@
        "cluster": "C02",
        "linked": 6,
        "linked_plus_suggested": 6,
-       "impure": 1,
+       "impure": 0,
        "signals_found": 5,
        "signals_total": 5,
        "missing_signals": []
@@ -825,7 +825,7 @@
        "group_id": "E07",
        "crime": "house_burglary",
        "size": 6,
-       "cluster": "C06",
+       "cluster": "C05",
        "linked": 5,
        "linked_plus_suggested": 5,
        "impure": 0,
@@ -837,10 +837,10 @@
        "group_id": "E08",
        "crime": "vehicle_theft",
        "size": 5,
-       "cluster": "C03",
+       "cluster": "C04",
        "linked": 5,
        "linked_plus_suggested": 5,
-       "impure": 1,
+       "impure": 0,
        "signals_found": 2,
        "signals_total": 2,
        "missing_signals": []
@@ -902,7 +902,7 @@
        "group_id": "E13",
        "crime": "job_scam",
        "size": 5,
-       "cluster": "C05",
+       "cluster": "C03",
        "linked": 5,
        "linked_plus_suggested": 5,
        "impure": 0,

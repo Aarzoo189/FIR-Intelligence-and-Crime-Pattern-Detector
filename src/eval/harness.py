@@ -58,9 +58,9 @@ def evaluate(snapshot: dict, data_dir: Path | None = None) -> dict:
     withs.update({s["fir"]: c["label"] for c in clusters for s in c["suggested"]})
 
     def majority(c):
-        return collections.Counter(gt[n]["group_id"] for n in c["members"] if n in gt).most_common(1)[0][0]
+        return collections.Counter(gt[n]["group_id"] for n in c["firs"] if n in gt).most_common(1)[0][0]
 
-    sug_ok = sum(1 for c in clusters for s in c["suggested"] if s["fir"] in gt and gt[s["fir"]]["group_id"] == majority(c))
+    sug_ok = sum(1 for c in clusters for s in c["suggested"] if s["fir"] in gt and gt[s["fir"]]["group_id"] == majority(c) != "NONE")
     sug_total = sum(len(c["suggested"]) for c in clusters)
 
     per_gang = []

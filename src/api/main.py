@@ -70,6 +70,11 @@ def offenders(limit: int = 100, kind: str | None = None, conn=Depends(get_conn))
     return call(service.list_offenders, conn, limit, kind)
 
 
+@app.get("/api/identifiers/excluded")
+def excluded(conn=Depends(get_conn)):
+    return call(service.excluded_identifiers, conn)
+
+
 @app.get("/api/stations")
 def stations(conn=Depends(get_conn)):
     return call(service.list_stations, conn)
@@ -86,9 +91,9 @@ def activity(conn=Depends(get_conn)):
 
 
 class Decision(BaseModel):
-    entity_type: Literal["link", "suggestion"]
-    a: str = Field(description="link: first FIR; suggestion: cluster key or label")
-    b: str = Field(description="link: second FIR; suggestion: suggested FIR")
+    entity_type: Literal["link", "suggestion", "identifier"]
+    a: str = Field(description="link: first FIR; suggestion: cluster key or label; identifier: 'phone' or 'upi'")
+    b: str = Field(description="link: second FIR; suggestion: suggested FIR; identifier: its value")
     decision: Literal["confirmed", "rejected"]
     reason: str = ""
     analyst: str = Field(min_length=1, max_length=80)

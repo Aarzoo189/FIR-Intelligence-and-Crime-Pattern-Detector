@@ -399,6 +399,8 @@ def generate(seed=SEED):
 
 def write(out_dir: Path | None = None, seed=SEED) -> Path:
     out = Path(out_dir or settings.data_dir() / "heldout")
+    from src.eval.freeze import guard_write   # a frozen benchmark is never rewritten
+    guard_write(out)
     (out / "answer_key").mkdir(parents=True, exist_ok=True)
     firs, truth, gangs = generate(seed)
     (out / "firs.json").write_text(json.dumps(firs, ensure_ascii=False, indent=2), encoding="utf-8")

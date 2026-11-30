@@ -1,0 +1,690 @@
+{
+ "label": "unseen_v1",
+ "created": "2026-11-30T02:28:01+00:00",
+ "git_commit": "cde4030",
+ "frozen_hashes": {
+  "development": {
+   "firs.json": "7d59777935bf15ca319a83ec2c263873e0146660ad3f63c89c8dd2954bf76449",
+   "answer_key/ground_truth.csv": "0e57ab4718584c0354936d6745c75bb2c471a5b1a9416ad2b3e8775f4e9adbb1",
+   "answer_key/gang_profiles.json": "9be0d2e2962bb2773d574d88df11d940b7e565c735d2530915f1c99a1ade70bf"
+  },
+  "heldout": {
+   "heldout/firs.json": "d1a8d43de97742f632c70face224e4f35fc997d31888e78c2ed5f210d20ccb63",
+   "heldout/answer_key/ground_truth.csv": "0f240a0eaf82dbd8c9c770462eae653a78209c9986ed97dadf67fb723dda106b",
+   "heldout/answer_key/gang_profiles.json": "bbdd7b5cc9cbd61a68587fa32000155b7ab57a0e0e86288f8705441cdcc7ebeb"
+  }
+ },
+ "results": {
+  "unseen_v1": {
+   "rules": {
+    "metrics": {
+     "run_version": 1,
+     "n": 200,
+     "crime_type_accuracy": 0.67,
+     "crime_type_correct": 134,
+     "by_language": {
+      "en": 0.653,
+      "hinglish": 0.697
+     },
+     "auto": {
+      "precision": 0.824,
+      "recall": 0.409,
+      "f1": 0.546
+     },
+     "with_suggestions": {
+      "precision": 0.271,
+      "recall": 0.423,
+      "f1": 0.33
+     },
+     "suggestions_correct": 14,
+     "suggestions_total": 21,
+     "none_in_clusters": 8,
+     "gang_firs_total": 50,
+     "gang_firs_linked": 26,
+     "gangs_total": 8,
+     "gangs_recovered": 4,
+     "extraction_stages": {
+      "rule_baseline": 194,
+      "unseeded_rules": 6
+     }
+    },
+    "detail": {
+     "by_language": {
+      "en": 0.653,
+      "hinglish": 0.697
+     },
+     "per_gang": [
+      {
+       "group_id": "U01",
+       "crime": "cyber_fraud_kyc",
+       "size": 7,
+       "cluster": "C06",
+       "linked": 3,
+       "linked_plus_suggested": 3,
+       "impure": 0,
+       "signals_found": 4,
+       "signals_total": 6,
+       "missing_signals": [
+        "9123453580",
+        "7000041750"
+       ]
+      },
+      {
+       "group_id": "U02",
+       "crime": "job_scam",
+       "size": 6,
+       "cluster": "C02",
+       "linked": 6,
+       "linked_plus_suggested": 6,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 0,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U03",
+       "crime": "fake_police_call",
+       "size": 6,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 0,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U04",
+       "crime": "house_burglary",
+       "size": 5,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 0,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U05",
+       "crime": "job_scam+cyber_fraud_kyc+fake_police_call",
+       "size": 9,
+       "cluster": "C01",
+       "linked": 8,
+       "linked_plus_suggested": 8,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 2,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U06",
+       "crime": "vehicle_theft",
+       "size": 5,
+       "cluster": "C05",
+       "linked": 2,
+       "linked_plus_suggested": 3,
+       "impure": 2,
+       "signals_found": 1,
+       "signals_total": 1,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U07",
+       "crime": "atm_card_swap",
+       "size": 6,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 0,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U08",
+       "crime": "chain_snatching",
+       "size": 6,
+       "cluster": "C03",
+       "linked": 4,
+       "linked_plus_suggested": 4,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 1,
+       "missing_signals": []
+      }
+     ],
+     "misclassified": [
+      {
+       "fir": "AGR-TAJ-U001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-CHO-U001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-BAR-U002-2026",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-U001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-SWA-U001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-U002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-U001-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-TAJ-U002-2026",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-TAJ-U003-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-IND-U002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAL-U003-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-SWA-U004-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SAD-U001-2026",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-CHO-U002-2026",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-BAR-U004-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-HAR-U002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-ALI-U004-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-IND-U003-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-LAN-U001-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-LAN-U002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SAD-U002-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-HAR-U004-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "job_scam"
+      },
+      {
+       "fir": "VNS-CAN-U005-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAL-U005-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-U005-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-U006-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-SWA-U008-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAK-U003-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-LAN-U005-2025",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAL-U008-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-U007-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-GOM-U005-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SAD-U005-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-ALI-U009-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-BHE-U007-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-TAJ-U007-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-BAR-U007-2026",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-GOM-U006-2025",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SAD-U006-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAK-U007-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-U009-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-HAZ-U005-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-U010-2026",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-HAZ-U007-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-SAH-U006-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SAD-U009-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "job_scam"
+      },
+      {
+       "fir": "VNS-SAR-U011-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-U011-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-HAZ-U009-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-SAR-U012-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-IND-U005-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-CAN-U012-2026",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-BHE-U009-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-CHO-U007-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-TAJ-U011-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-KAL-U010-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-KAV-U004-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-BHE-U010-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "KNP-BAR-U012-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-GOM-U008-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-KAV-U005-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "AGR-SIK-U005-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "LKO-CHO-U010-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "job_scam"
+      },
+      {
+       "fir": "AGR-SAD-U010-2025",
+       "true": "vehicle_theft",
+       "pred": "other"
+      },
+      {
+       "fir": "GZB-IND-U008-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "other"
+      },
+      {
+       "fir": "VNS-LAN-U009-2025",
+       "true": "atm_card_swap",
+       "pred": "other"
+      }
+     ]
+    }
+   },
+   "ml": {
+    "metrics": {
+     "run_version": 1,
+     "n": 200,
+     "crime_type_accuracy": 0.945,
+     "crime_type_correct": 189,
+     "by_language": {
+      "en": 0.952,
+      "hinglish": 0.934
+     },
+     "auto": {
+      "precision": 0.875,
+      "recall": 0.409,
+      "f1": 0.557
+     },
+     "with_suggestions": {
+      "precision": 0.388,
+      "recall": 0.467,
+      "f1": 0.424
+     },
+     "suggestions_correct": 16,
+     "suggestions_total": 17,
+     "none_in_clusters": 8,
+     "gang_firs_total": 50,
+     "gang_firs_linked": 26,
+     "gangs_total": 8,
+     "gangs_recovered": 5,
+     "extraction_stages": {
+      "rule_baseline": 194,
+      "unseeded_rules": 6
+     }
+    },
+    "detail": {
+     "by_language": {
+      "en": 0.952,
+      "hinglish": 0.934
+     },
+     "per_gang": [
+      {
+       "group_id": "U01",
+       "crime": "cyber_fraud_kyc",
+       "size": 7,
+       "cluster": "C05",
+       "linked": 3,
+       "linked_plus_suggested": 3,
+       "impure": 0,
+       "signals_found": 4,
+       "signals_total": 6,
+       "missing_signals": [
+        "9123453580",
+        "7000041750"
+       ]
+      },
+      {
+       "group_id": "U02",
+       "crime": "job_scam",
+       "size": 6,
+       "cluster": "C02",
+       "linked": 6,
+       "linked_plus_suggested": 6,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 0,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U03",
+       "crime": "fake_police_call",
+       "size": 6,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 0,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U04",
+       "crime": "house_burglary",
+       "size": 5,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 0,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U05",
+       "crime": "job_scam+cyber_fraud_kyc+fake_police_call",
+       "size": 9,
+       "cluster": "C01",
+       "linked": 8,
+       "linked_plus_suggested": 9,
+       "impure": 0,
+       "signals_found": 2,
+       "signals_total": 2,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U06",
+       "crime": "vehicle_theft",
+       "size": 5,
+       "cluster": "C07",
+       "linked": 2,
+       "linked_plus_suggested": 2,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 1,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U07",
+       "crime": "atm_card_swap",
+       "size": 6,
+       "cluster": null,
+       "linked": 0,
+       "linked_plus_suggested": 0,
+       "impure": 0,
+       "signals_found": 0,
+       "signals_total": 0,
+       "missing_signals": []
+      },
+      {
+       "group_id": "U08",
+       "crime": "chain_snatching",
+       "size": 6,
+       "cluster": "C03",
+       "linked": 4,
+       "linked_plus_suggested": 4,
+       "impure": 0,
+       "signals_found": 1,
+       "signals_total": 1,
+       "missing_signals": []
+      }
+     ],
+     "misclassified": [
+      {
+       "fir": "LKO-HAZ-U001-2025",
+       "true": "vehicle_theft",
+       "pred": "chain_snatching"
+      },
+      {
+       "fir": "LKO-ALI-U002-2025",
+       "true": "vehicle_theft",
+       "pred": "chain_snatching"
+      },
+      {
+       "fir": "KNP-SWA-U004-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "fake_police_call"
+      },
+      {
+       "fir": "LKO-CHO-U002-2026",
+       "true": "vehicle_theft",
+       "pred": "chain_snatching"
+      },
+      {
+       "fir": "GZB-IND-U003-2025",
+       "true": "cyber_fraud_kyc",
+       "pred": "job_scam"
+      },
+      {
+       "fir": "LKO-ALI-U005-2025",
+       "true": "house_burglary",
+       "pred": "chain_snatching"
+      },
+      {
+       "fir": "AGR-SIK-U004-2025",
+       "true": "vehicle_theft",
+       "pred": "chain_snatching"
+      },
+      {
+       "fir": "KNP-KAK-U004-2026",
+       "true": "house_burglary",
+       "pred": "chain_snatching"
+      },
+      {
+       "fir": "LKO-GOM-U006-2025",
+       "true": "vehicle_theft",
+       "pred": "chain_snatching"
+      },
+      {
+       "fir": "KNP-KAK-U007-2026",
+       "true": "cyber_fraud_kyc",
+       "pred": "fake_police_call"
+      },
+      {
+       "fir": "AGR-SIK-U007-2025",
+       "true": "vehicle_theft",
+       "pred": "chain_snatching"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

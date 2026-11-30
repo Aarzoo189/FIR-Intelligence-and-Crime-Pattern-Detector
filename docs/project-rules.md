@@ -14,4 +14,6 @@ These rules apply to every task in this project. Never break them, even if a pro
 
 6. **Use only fictional data.** Never add real names, phone numbers, UPI IDs or account numbers.
 
-7. **Architecture reference:** see `README.md` and `docs/architecture.md`. Follow their layers, folder layout and data model. If a request conflicts with them, say so before writing code.
+7. **Frozen datasets.** The 200 development FIRs and the 124 held-out FIRs, with their answer keys, are locked by `src/data/frozen_manifest.json`. Never edit, regenerate or re-label them. Enhanced synthetic data goes in a new directory with its own answer key, and is never mixed into either frozen set. Never tune the tool on held-out scores. *(Enforced by `tests/test_benchmark.py`.)*
+
+8. **Architecture reference:** see `README.md` and `docs/architecture.md`. Follow their layers, folder layout and data model. If a request conflicts with them, say so before writing code.

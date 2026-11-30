@@ -45,6 +45,7 @@ python -m src.pipeline                        # ingest firs.json, rule baseline,
 python -m src.llm status                      # is Ollama reachable, which models
 python -m src.llm extract --n 20              # LLM extraction for 20 waiting FIRs, then re-link
 python -m src.llm summarize --district Agra   # LLM station summaries
+python -m src.eval                            # frozen datasets: rules and trained classifier
 python -m src.eval.harness                    # score the latest run on the development set
 python -m src.eval.heldout                    # score on the held-out set (rules only)
 python -m src.eval.heldout --llm              # ... and with the LLM (about 1 hour)

@@ -72,9 +72,32 @@ Two synthetic datasets with sealed answer keys, read only by `src/eval/`:
 
 LLM: `qwen2.5:7b` through Ollama on an RTX 4050 laptop GPU, about 30 s per FIR.
 
+### Frozen datasets and the evaluation command
+
+Both datasets are locked by `src/data/frozen_manifest.json` (SHA-256 of every FIR file and answer key, line endings normalised). The development set (200 FIRs) and the held-out benchmark (124 FIRs, with labels) must not change; enhanced synthetic data goes in a new directory.
+
+```powershell
+.venv\Scripts\python -m src.eval.freeze        # verify the datasets are intact
+.venv\Scripts\python -m src.eval               # score development + held-out (keyword rules and trained classifier)
+.venv\Scripts\python -m src.eval --llm         # also run the Ollama model (slow)
+.venv\Scripts\python -m src.eval --compare src\eval\baselines\baseline.json   # diff against the saved baseline
+```
+
+The command refuses to run if a frozen file changed, scores in scratch databases (the real `.db` files are never touched), and exits with code 1 if any metric is worse than the saved baseline. The saved baseline is `src/eval/baselines/baseline.json`; see [docs/baseline.md](docs/baseline.md).
+
+Two harder sets of 300 FIRs go further: `enhanced_v1` adds indirect, partial and overlapping gang connections and better decoys, and `enhanced_v1_imperfect` damages the same cases (missing fields, spelling variants, inconsistent identifiers). Score them with `python -m src.eval --dataset <name>`.
+
+| Measure (trained classifier, no LLM) | Held-out | Enhanced | Enhanced, imperfect | Unseen patterns |
+|---|---|---|---|---|
+| Precision of automatic links | 100% | 86% | 100% | 88% |
+| Recall of automatic links | 19% | 42% | 19% | 41% |
+| Unrelated FIRs wrongly put in a gang | 0 | 3 | 0 | 8 |
+
+`unseen_v1` (200 FIRs) is an independent test of new crime patterns, scored once. Wrong links come from same-name people, a shared shop UPI ID and a reused phone number; imperfect data more than halves recall. See [docs/enhanced-dataset.md](docs/enhanced-dataset.md).
+
 **What the numbers show**
 
-- **Precision holds on unseen data.** No unrelated FIR was pulled into a gang on either set, including the decoys and the spoofed number. This is the property that matters most for an investigative tool, and it comes from linking only on hard evidence.
+- **Precision holds on the development and held-out sets, but not everywhere.** No unrelated FIR was pulled into a gang on either, including the decoys and the spoofed number, because linking needs hard evidence. The harder sets above break this: a shared name, a shop's UPI ID or a reused phone number can be mistaken for that evidence.
 - **The rule classifier does not generalise.** Crime-type accuracy falls from 99.5% to 62% on new wording, because keyword rules only know the wording they were written for. The LLM fixes most of this: **93.5%** (116 / 124) on the held-out set, 96% for English and 89% for Hinglish narratives. 96 of the 124 model answers passed the validator; the other 28 FIRs kept the rule-based extraction.
 - **The LLM does not change the gangs.** Linking runs on hard identifiers, which the rules already find, so gang recovery and precision are identical with and without the model. The model's value is in classification and in the MO details it extracts for investigators.
 - **Recall is limited by design.** Gang FIRs that share no phone, UPI ID, vehicle or named accused with the rest of their gang are not linked automatically; they appear as review suggestions instead. Two held-out gangs (burglary and vehicle theft) leave no shared identifiers at all, so only named accused can connect them.

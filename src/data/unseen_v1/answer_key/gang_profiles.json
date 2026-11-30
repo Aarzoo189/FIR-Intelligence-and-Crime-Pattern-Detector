@@ -1,0 +1,173 @@
+[
+  {
+    "group_id": "U01",
+    "crime": "cyber_fraud_kyc",
+    "pattern": "phone_handover",
+    "districts": [
+      "Lucknow",
+      "Varanasi"
+    ],
+    "members": [],
+    "phones": [
+      "9123453580",
+      "9876599692",
+      "9876517960",
+      "7000041750",
+      "9123469567",
+      "6000061300"
+    ],
+    "upis": [],
+    "slots": {},
+    "vehicle_last4": null,
+    "window": [
+      "2025-06-30",
+      "2025-10-28"
+    ]
+  },
+  {
+    "group_id": "U02",
+    "crime": "job_scam",
+    "pattern": "bank_account",
+    "districts": [
+      "Lucknow",
+      "Varanasi"
+    ],
+    "members": [],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "account": "192966251679",
+      "ifsc": "FAKE0728206"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-05-01",
+      "2026-08-29"
+    ]
+  },
+  {
+    "group_id": "U03",
+    "crime": "fake_police_call",
+    "pattern": "call_handle",
+    "districts": [
+      "Agra",
+      "Kanpur Nagar",
+      "Varanasi"
+    ],
+    "members": [],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "handle": "live:ncb.desk.224"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-05-21",
+      "2025-09-18"
+    ]
+  },
+  {
+    "group_id": "U04",
+    "crime": "house_burglary",
+    "pattern": "alias_only",
+    "districts": [
+      "Ghaziabad",
+      "Lucknow"
+    ],
+    "members": [],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "alias": "Teda"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2025-02-22",
+      "2025-06-22"
+    ]
+  },
+  {
+    "group_id": "U05",
+    "crime": "job_scam+cyber_fraud_kyc+fake_police_call",
+    "pattern": "escalation",
+    "districts": [
+      "Ghaziabad",
+      "Kanpur Nagar"
+    ],
+    "members": [],
+    "phones": [
+      "9876541209"
+    ],
+    "upis": [
+      "earn52@okicici"
+    ],
+    "slots": {},
+    "vehicle_last4": null,
+    "window": [
+      "2025-12-13",
+      "2026-04-12"
+    ]
+  },
+  {
+    "group_id": "U06",
+    "crime": "vehicle_theft",
+    "pattern": "name_forms",
+    "districts": [
+      "Agra",
+      "Lucknow"
+    ],
+    "members": [
+      {
+        "name": "Ajay Nath Sharma"
+      }
+    ],
+    "phones": [],
+    "upis": [],
+    "slots": {},
+    "vehicle_last4": null,
+    "window": [
+      "2025-04-26",
+      "2025-08-24"
+    ]
+  },
+  {
+    "group_id": "U07",
+    "crime": "atm_card_swap",
+    "pattern": "marked_man",
+    "districts": [
+      "Kanpur Nagar",
+      "Lucknow"
+    ],
+    "members": [],
+    "phones": [],
+    "upis": [],
+    "slots": {
+      "mark": "a burn mark across the left hand"
+    },
+    "vehicle_last4": null,
+    "window": [
+      "2026-03-02",
+      "2026-06-30"
+    ]
+  },
+  {
+    "group_id": "U08",
+    "crime": "chain_snatching",
+    "pattern": "record_phone",
+    "districts": [
+      "Agra",
+      "Kanpur Nagar"
+    ],
+    "members": [],
+    "phones": [
+      "9876531436"
+    ],
+    "upis": [],
+    "slots": {},
+    "vehicle_last4": null,
+    "window": [
+      "2025-12-10",
+      "2026-04-09"
+    ]
+  }
+]

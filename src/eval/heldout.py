@@ -52,8 +52,13 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     if a.regenerate or not (HELDOUT_DIR / "firs.json").exists():
+        from src.eval.freeze import FrozenDatasetError
         from src.eval.generate_heldout import write
-        write(HELDOUT_DIR)
+        try:
+            write(HELDOUT_DIR)
+        except FrozenDatasetError as e:
+            print(e, file=sys.stderr)
+            return 2
         print(f"generated the held-out set in {HELDOUT_DIR}")
 
     if not a.resume:

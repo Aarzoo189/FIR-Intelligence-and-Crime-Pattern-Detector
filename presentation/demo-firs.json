@@ -1,0 +1,218 @@
+[
+  {
+    "fir_id": "AGR-HAR-D001-2025",
+    "district": "Agra",
+    "police_station": "Hariparwat",
+    "date_occurred": "2025-06-10",
+    "time_occurred": "11:30",
+    "date_reported": "2025-06-11",
+    "time_reported": "16:00",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Demo Complainant One",
+      "age": 27,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Agra",
+      "phone": null
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 45000
+    },
+    "language": "en",
+    "narrative": "On 10-06-2025 the complainant received a WhatsApp message from mobile number 90000 41111 offering a part time data entry job. A security deposit was demanded and Rs 45,000 was sent to UPI ID demojobs41@ybl, after which the number was switched off."
+  },
+  {
+    "fir_id": "LKO-ALI-D002-2025",
+    "district": "Lucknow",
+    "police_station": "Aliganj",
+    "date_occurred": "2025-06-14",
+    "time_occurred": "11:30",
+    "date_reported": "2025-06-15",
+    "time_reported": "16:00",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Demo Complainant Two",
+      "age": 34,
+      "gender": "M",
+      "occupation": "Private job",
+      "address": "Lucknow",
+      "phone": null
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 82000
+    },
+    "language": "en",
+    "narrative": "The complainant was offered a work from home task job on 14-06-2025 by a caller using 9000041111. After paying a registration fee and further task deposits totalling Rs 82,000 to UPI ID demotask77@okaxis, no payment was returned."
+  },
+  {
+    "fir_id": "VNS-BHE-D003-2025",
+    "district": "Varanasi",
+    "police_station": "Bhelupur",
+    "date_occurred": "2025-06-20",
+    "time_occurred": "11:30",
+    "date_reported": "2025-06-21",
+    "time_reported": "16:00",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Demo Complainant Three",
+      "age": 22,
+      "gender": "F",
+      "occupation": "Student",
+      "address": "Varanasi",
+      "phone": null
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 61000
+    },
+    "language": "hinglish",
+    "narrative": "Dinank 20-06-2025 ko pratibedak ko Telegram group par work from home job ka message mila. Security deposit ke naam par Rs 61,000 UPI ID demotask77@okaxis par bhej diye, uske baad group band ho gaya."
+  },
+  {
+    "fir_id": "GZB-IND-D004-2025",
+    "district": "Ghaziabad",
+    "police_station": "Indirapuram",
+    "date_occurred": "2025-06-24",
+    "time_occurred": "11:30",
+    "date_reported": "2025-06-24",
+    "time_reported": "16:00",
+    "sections": [
+      "BNS 308(2)",
+      "BNS 318(4)"
+    ],
+    "complainant": {
+      "name": "Demo Complainant Four",
+      "age": 58,
+      "gender": "M",
+      "occupation": "Retired government employee",
+      "address": "Ghaziabad",
+      "phone": null
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 150000
+    },
+    "language": "en",
+    "narrative": "On 24-06-2025 a man calling from 98765 29973 claimed to be a CBI officer, said the complainant's Aadhaar was linked to a money laundering case and kept him on a video call. Rs 150,000 was transferred out of fear."
+  },
+  {
+    "fir_id": "KNP-BAR-D005-2025",
+    "district": "Kanpur Nagar",
+    "police_station": "Barra",
+    "date_occurred": "2025-06-25",
+    "time_occurred": "11:30",
+    "date_reported": "2025-06-26",
+    "time_reported": "16:00",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Demo Complainant Five",
+      "age": 29,
+      "gender": "F",
+      "occupation": "Teacher",
+      "address": "Kanpur Nagar",
+      "phone": null
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 12000
+    },
+    "language": "en",
+    "narrative": "On 25-06-2025 the complainant received a WhatsApp message from mobile number 90000 52222 offering a part time data entry job. A security deposit was demanded and Rs 12,000 was sent to UPI ID otherjobs52@ybl, after which the number was switched off."
+  },
+  {
+    "fir_id": "AGR-HAR-D006-2025",
+    "district": "Agra",
+    "police_station": "Hariparwat",
+    "date_occurred": "2025-06-20",
+    "time_occurred": "11:30",
+    "date_reported": "2025-06-12",
+    "time_reported": "16:00",
+    "sections": [
+      "BNS 318(4)",
+      "IT Act 66D"
+    ],
+    "complainant": {
+      "name": "Demo Complainant Six",
+      "age": 40,
+      "gender": "M",
+      "occupation": "Clerk",
+      "address": "Agra",
+      "phone": null
+    },
+    "accused": [
+      {
+        "name": "Unknown",
+        "alias": null,
+        "father_name": null,
+        "phone": null,
+        "status": "unknown"
+      }
+    ],
+    "property": {
+      "type": "cash (online transfer)",
+      "value_inr": 5000
+    },
+    "language": "en",
+    "narrative": "This record is deliberately wrong: its report date is earlier than the date of occurrence, to show that validation rejects it."
+  }
+]
